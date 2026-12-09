@@ -46,11 +46,11 @@ export function FeaturedProjects({ projects }: { projects: ProjectSummary[] }) {
         ))}
       </div>
       <div className="flex justify-center mt-12">
-        <Link href="/projects">
-          <Button variant="outline" size="lg" className="gap-2">
+        <Button asChild variant="outline" size="lg" className="gap-2">
+          <Link href="/projects">
             View All Projects <ArrowRight className="h-4 w-4" />
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </section>
   );

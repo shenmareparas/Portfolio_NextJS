@@ -55,24 +55,25 @@ export default function Home() {
             {profile.description}
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
-            <Link href="/projects">
-              <Button size="lg" className="w-full sm:w-auto gap-2">
+            <Button asChild size="lg" className="w-full sm:w-auto gap-2">
+              <Link href="/projects">
                 View Projects <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <a
-              href={profile.resumeLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              </Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="w-full sm:w-auto gap-2"
             >
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto gap-2"
+              <a
+                href={profile.resumeLink}
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 View My CV <FileText className="h-4 w-4" />
-              </Button>
-            </a>
+              </a>
+            </Button>
           </div>
         </div>
 

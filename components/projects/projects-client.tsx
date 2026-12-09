@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { projects as projectsData } from "@/data/projects";
+import { ProjectSummary } from "@/types/project";
 import { ProjectCard } from "@/components/projects/project-card";
 import { useNavigation } from "@/components/providers/navigation-provider";
 import { useCardGridNav } from "@/hooks/use-card-grid-nav";
 
-export function ProjectsClient() {
+export function ProjectsClient({ projects }: { projects: ProjectSummary[] }) {
   const { previousPath } = useNavigation();
   const hasMountedRef = useRef(false);
   const [isRestoring, setIsRestoring] = useState(
@@ -93,7 +93,7 @@ export function ProjectsClient() {
         </p>
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projectsData.map((project, index) => (
+        {projects.map((project, index) => (
           <ProjectCard
             key={project.slug}
             project={project}

@@ -23,7 +23,7 @@ export default function AboutPage() {
       {/* Bio Section */}
       <section className="space-y-4">
         <h1 className="text-4xl font-bold tracking-tight">About Me</h1>
-        <div className="prose dark:prose-invert max-w-none text-muted-foreground text-lg leading-relaxed">
+        <div className="max-w-none space-y-4 text-muted-foreground text-lg leading-relaxed">
           {profile.bio.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -34,110 +34,42 @@ export default function AboutPage() {
       <section className="space-y-6">
         <h2 className="text-3xl font-bold tracking-tight">Skills & Tools</h2>
         <div className="grid gap-8 md:grid-cols-2">
-          {/* Languages */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold">Languages</h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.languages.map((skill) => (
-                <Badge
-                  key={skill.name}
-                  variant="secondary"
-                  shape="pill"
-                  size="lg"
-                  className="gap-2"
-                >
-                  {skill.icon && (
-                    <RenderedIcon icon={skill.icon} className="h-4 w-4" />
-                  )}
-                  {skill.name}
-                </Badge>
-              ))}
+          {[
+            { title: "Languages", items: skills.languages },
+            { title: "Mobile Development", items: skills.mobile },
+            { title: "Web Development", items: skills.web },
+            { title: "Backend & Services", items: skills.backend },
+            {
+              title: "Tools & Technologies",
+              items: skills.tools,
+              fullWidth: true,
+            },
+          ].map((category) => (
+            <div
+              key={category.title}
+              className={
+                category.fullWidth ? "space-y-4 md:col-span-2" : "space-y-4"
+              }
+            >
+              <h3 className="text-xl font-semibold">{category.title}</h3>
+              <div className="flex flex-wrap gap-2">
+                {category.items.map((skill) => (
+                  <Badge
+                    key={skill.name}
+                    variant="secondary"
+                    shape="pill"
+                    size="lg"
+                    className="gap-2"
+                  >
+                    {skill.icon && (
+                      <RenderedIcon icon={skill.icon} className="h-4 w-4" />
+                    )}
+                    {skill.name}
+                  </Badge>
+                ))}
+              </div>
             </div>
-          </div>
-
-          {/* Mobile Development */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold">Mobile Development</h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.mobile.map((skill) => (
-                <Badge
-                  key={skill.name}
-                  variant="secondary"
-                  shape="pill"
-                  size="lg"
-                  className="gap-2"
-                >
-                  {skill.icon && (
-                    <RenderedIcon icon={skill.icon} className="h-4 w-4" />
-                  )}
-                  {skill.name}
-                </Badge>
-              ))}
-            </div>
-          </div>
-
-          {/* Web Development */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold">Web Development</h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.web.map((skill) => (
-                <Badge
-                  key={skill.name}
-                  variant="secondary"
-                  shape="pill"
-                  size="lg"
-                  className="gap-2"
-                >
-                  {skill.icon && (
-                    <RenderedIcon icon={skill.icon} className="h-4 w-4" />
-                  )}
-                  {skill.name}
-                </Badge>
-              ))}
-            </div>
-          </div>
-
-          {/* Backend & Services */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold">Backend & Services</h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.backend.map((skill) => (
-                <Badge
-                  key={skill.name}
-                  variant="secondary"
-                  shape="pill"
-                  size="lg"
-                  className="gap-2"
-                >
-                  {skill.icon && (
-                    <RenderedIcon icon={skill.icon} className="h-4 w-4" />
-                  )}
-                  {skill.name}
-                </Badge>
-              ))}
-            </div>
-          </div>
-
-          {/* Tools & Technologies */}
-          <div className="space-y-4 md:col-span-2">
-            <h3 className="text-xl font-semibold">Tools & Technologies</h3>
-            <div className="flex flex-wrap gap-2">
-              {skills.tools.map((skill) => (
-                <Badge
-                  key={skill.name}
-                  variant="secondary"
-                  shape="pill"
-                  size="lg"
-                  className="gap-2"
-                >
-                  {skill.icon && (
-                    <RenderedIcon icon={skill.icon} className="h-4 w-4" />
-                  )}
-                  {skill.name}
-                </Badge>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 

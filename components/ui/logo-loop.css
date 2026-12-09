@@ -35,9 +35,12 @@
   z-index: 0;
   display: flex;
   width: max-content;
-  will-change: transform;
   user-select: none;
   -webkit-user-select: none;
+}
+
+.logoloop[data-dragging] .logoloop__track {
+  will-change: transform;
 }
 
 .logoloop--vertical .logoloop__track {

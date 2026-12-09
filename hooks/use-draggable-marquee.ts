@@ -1,11 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-const DRAG_THRESHOLD = 5;
-const SMOOTH_TAU = 0.25;
-const GLIDE_TAU = 0.8;
-const MAX_FLING = 3000;
+import {
+  DRAG_THRESHOLD,
+  SMOOTH_TAU,
+  GLIDE_TAU,
+  parseMarqueeDuration,
+  measureMarqueePeriod,
+  wrapMarqueeOffset,
+  computeFlingVelocity,
+} from "./draggable-marquee-helpers";
 
 interface UseDraggableMarqueeOptions {
   draggable?: boolean;
@@ -38,11 +42,7 @@ export function useDraggableMarquee({
 
     let rafId = 0;
 
-    const durationMatch =
-      typeof className === "string"
-        ? className.match(/--duration:\s*(\d+(?:\.\d+)?)s/i)
-        : null;
-    const parsedDuration = durationMatch ? parseFloat(durationMatch[1]) : 40;
+    const parsedDuration = parseMarqueeDuration(className);
 
     let offset = 0;
     let velocity = 0;
@@ -64,19 +64,9 @@ export function useDraggableMarquee({
     let dragSamples: [number, number][] = [];
 
     const measure = () => {
-      const lists = track.children;
-      if (lists.length < 2) {
-        if (lists.length === 1) {
-          const r = lists[0].getBoundingClientRect();
-          period = vertical ? r.height : r.width;
-        }
-        return;
-      }
-      const r0 = lists[0].getBoundingClientRect();
-      const r1 = lists[1].getBoundingClientRect();
-      const p = vertical ? r1.top - r0.top : r1.left - r0.left;
-      if (p > 0) {
-        period = p;
+      const nextPeriod = measureMarqueePeriod(track, vertical);
+      if (nextPeriod > 0) {
+        period = nextPeriod;
       }
     };
 
@@ -114,9 +104,7 @@ export function useDraggableMarquee({
         }
       }
 
-      if (P > 0) {
-        offset = ((offset % P) + P) % P;
-      }
+      offset = wrapMarqueeOffset(offset, P);
 
       const px = -offset;
       track.style.transform = vertical
@@ -213,17 +201,10 @@ export function useDraggableMarquee({
         isDragging = false;
         suppressUntil = performance.now() + 350;
 
-        const now = performance.now();
-        const sm = dragSamples;
-        if (sm.length >= 2) {
-          const [t0, p0] = sm[0];
-          const [t1, p1] = sm[sm.length - 1];
-          const dt = t1 - t0;
-          if (dt > 10 && now - t1 < 80) {
-            const v = -((p1 - p0) / dt) * 1000;
-            velocity = Math.min(MAX_FLING, Math.max(-MAX_FLING, v));
-            isGliding = Math.abs(velocity) > 30;
-          }
+        const fling = computeFlingVelocity(dragSamples, performance.now());
+        if (fling !== null) {
+          velocity = fling;
+          isGliding = Math.abs(velocity) > 30;
         }
       }
 

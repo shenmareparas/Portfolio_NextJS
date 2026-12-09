@@ -1,9 +1,4 @@
-export interface ExpertiseItem {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-}
+import { ExpertiseItem } from "@/types/expertise";
 
 export const expertise: ExpertiseItem[] = [
   {

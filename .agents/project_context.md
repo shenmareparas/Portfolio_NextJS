@@ -12,8 +12,8 @@ This is a modern, high-performance portfolio website built using **Next.js 16 (A
 
 ## Technology Stack
 
-- **Framework**: Next.js 16.4.6 (App Router, Server & Client Components, `experimental.inlineCss`)
-- **Runtime & Package Manager**: Bun v1.4.4
+- **Framework**: Next.js 16.5.1 (App Router, Server & Client Components, `experimental.inlineCss`)
+- **Runtime & Package Manager**: Bun
 - **UI Library**: React 19.3.1
 - **Styling**: Tailwind CSS v4.3.5 + PostCSS
 - **Animations**: Framer Motion v12.43.0 (`LazyMotion` + `domAnimation`)
@@ -46,19 +46,19 @@ This is a modern, high-performance portfolio website built using **Next.js 16 (A
 │   ├── projects/            # Full project list & dynamic [slug] project details page
 │   └── qr/                  # Digital QR Business Card / Contact Card
 ├── components/              # Modular UI components
-│   ├── ui/                  # Reusable controls (Button, Toast, CommandPalette, KeyboardShortcuts, Preloader, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel, VerticalGallery, LogoLoop)
+│   ├── ui/                  # Reusable controls (Button, Toast, CommandPalette + command-palette/, KeyboardShortcuts, Preloader, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel + coverflow-carousel/, VerticalGallery + vertical-gallery/, LogoLoop + logo-loop/)
 │   ├── layout/              # Header (Minimalist Spotlight Pill + SSR desktop/mobile navs), Footer, ClientLayout
-│   ├── providers/           # ThemeProvider, NavigationProvider, LoadingProvider, KeyboardProvider
+│   ├── providers/           # ThemeProvider, NavigationProvider, KeyboardProvider (+ use-global-keyboard-shortcuts.ts)
 │   ├── motion/              # Client-navigation-aware FadeIn reveal wrapper
 │   ├── home/                # Homepage sections (FeaturedProjects, TechStackLoop, Expertise, Testimonials)
-│   ├── projects/            # ProjectCard, ProjectsClient
+│   ├── projects/            # ProjectCard, ProjectsClient, ProjectLinks & ProjectNavigation (project-detail-parts.tsx)
 │   ├── experience/          # ExperienceTimeline
 │   ├── contact/             # ContactForm, ContactCard
 │   └── about/               # CredentialsSection, CertificationCard, AchievementCard
-├── hooks/                   # Custom React hooks (useCardGridNav, useDraggableMarquee, useMobileHaptics, useScrollLock, useIsWindows, useToast)
+├── hooks/                   # Custom React hooks (useCardGridNav, useDraggableMarquee + draggable-marquee-helpers, useMobileHaptics, useScrollLock, useIsWindows, useToast)
 ├── data/                    # Source of truth for portfolio content & static configuration (projects, skills, tech-logos, etc.)
 ├── lib/                     # Utilities (`cn` class merger)
-├── types/                   # Shared TypeScript interface & type definitions
+├── types/                   # Shared TypeScript interface & type definitions (project, experience, education, profile, skill, testimonial, expertise)
 ├── next.config.ts           # Inline CSS, optimizePackageImports, and HTTP security headers
 └── public/                  # Static assets (images, PDFs, documents, icons)
 ```
@@ -122,7 +122,7 @@ To update or manage portfolio content, edit files in `data/` rather than hardcod
 - **Format**: `bun fmt`
 - **Type Check**: `bunx tsc --noEmit`
 - **Lint Check**: `bun run lint`
-- **React Doctor Audit**: `react-doctor` v0.9.22 scans `0` issues across all 85 files (plus optional UI design audits via `design`):
+- **React Doctor Audit**: `react-doctor` v0.9.23 scans `0` issues across all 103 files (plus optional UI design audits via `design`):
 
   ```bash
   bun run doctor -- --yes --verbose
@@ -136,7 +136,7 @@ To update or manage portfolio content, edit files in `data/` rather than hardcod
 - **Immediate Above-the-Fold LCP Delivery**: `app/template.tsx`, `FadeIn`, and `ProjectCard` skip `opacity: 0` on initial SSR (`previousPath === null`) so hero headings and text paint immediately without hydration or animation render delay.
 - **Inline Critical CSS & Package Tree-Shaking**: `next.config.ts` enables `experimental.inlineCss: true` (removing render-blocking CSS requests) and `optimizePackageImports` alongside direct `simple-icons/icons` imports.
 - **HTTP Security Headers (`next.config.ts`)**: Configures `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `Permissions-Policy`, and `Content-Security-Policy: frame-ancestors 'none'`.
-- **Image Priority Discipline**: Below-the-fold homepage project cards omit `priority`, and `/projects` caps `priority` preloads at the first two cards (`index < 2`).
+- **Image Priority & Bundle Discipline**: Below-the-fold homepage project cards omit `priority`, `/projects` caps `priority` preloads at the first two cards (`index < 2`) and passes trimmed `ProjectSummary[]` payloads from the Server Component, and `/projects/[slug]` lazy-loads `CoverflowCarousel` and `VerticalGallery` via `next/dynamic` per `galleryLayout`.
 - **Compositor-Only Preloader & Reduced Motion**: `Preloader` uses pure CSS `@keyframes` (`scaleX` + `opacity`) without JS timers; `<MotionConfig reducedMotion="user">` and targeted `@media (prefers-reduced-motion: reduce)` CSS rules respect user preferences without global `0.01ms` hacks.
 - **Off-Screen Layout Deferral & SVG Reuse**: `.defer-offscreen-section` applies `content-visibility: auto; contain-intrinsic-size: auto 560px` to off-screen `Testimonials`, and star icons reuse a single `<symbol>`.
 - **WCAG AA Contrast, Mobile Ergonomics & Accessibility Tree Hygiene**: Light (`--muted-foreground: #636363`) and dark (`--muted-foreground: #a3a3a3`) tokens, all 11 theme-aware project accents (`>= 4.70:1`), `aria-hidden="true"` decorative SVGs (`SimpleIconComponent`, `JavaIcon`, `AzureIcon`), distinct `<nav>` landmark labels, `aria-keyshortcuts`, `inert` on collapsed/cloned regions, `text-base` (`16px`) search input sizing to prevent mobile iOS zoom (`CommandPalette`), and `min-h-dvh` viewport sizing on `/qr` ensure full accessibility compliance.

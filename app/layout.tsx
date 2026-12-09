@@ -6,7 +6,6 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { NavigationProvider } from "@/components/providers/navigation-provider";
-import { LoadingProvider } from "@/components/providers/loading-provider";
 import { KeyboardProvider } from "@/components/providers/keyboard-provider";
 import { ClientLayout } from "@/components/layout/client-layout";
 import { Toaster } from "@/components/ui/toaster";
@@ -82,7 +81,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-screen flex flex-col`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-dvh flex flex-col`}
       >
         <ThemeProvider
           attribute="class"
@@ -93,13 +92,11 @@ export default function RootLayout({
           <LazyMotion features={domAnimation} strict>
             <MotionConfig reducedMotion="user">
               <NavigationProvider>
-                <LoadingProvider>
-                  <KeyboardProvider>
-                    <Preloader />
-                    <ClientLayout>{children}</ClientLayout>
-                    <Toaster />
-                  </KeyboardProvider>
-                </LoadingProvider>
+                <KeyboardProvider>
+                  <Preloader />
+                  <ClientLayout>{children}</ClientLayout>
+                  <Toaster />
+                </KeyboardProvider>
               </NavigationProvider>
             </MotionConfig>
           </LazyMotion>

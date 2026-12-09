@@ -18,12 +18,12 @@ export default function NotFound() {
           might have been moved or doesn&apos;t exist.
         </p>
         <div className="mt-8">
-          <Link href="/">
-            <Button size="lg" className="gap-2">
+          <Button asChild size="lg" className="gap-2">
+            <Link href="/">
               <ArrowLeft className="h-4 w-4" />
               Return Home
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </div>
       </FadeIn>
     </div>
