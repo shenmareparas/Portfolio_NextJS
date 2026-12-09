@@ -1,8 +1,28 @@
-# Paras Shenmare — Portfolio
+<!-- markdownlint-disable MD033 MD041 -->
+<div align="center">
+  <a href="https://shenmareparas.vercel.app">
+    <img src="public/logo.png" alt="Paras Shenmare Portfolio Logo" width="84" height="84" />
+  </a>
+
+  <h1>Paras Shenmare — Portfolio</h1>
+
+  <p>
+    <a href="https://shenmareparas.vercel.app">
+      <img src="https://img.shields.io/badge/Live_Site-shenmareparas.vercel.app-000000?style=flat-square&logo=vercel&logoColor=white" alt="Live Site" />
+    </a>
+  </p>
+
+  <p>
+    <img src="https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16" />
+    <img src="https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+    <img src="https://img.shields.io/badge/Bun-Runtime-000000?style=flat-square&logo=bun&logoColor=white" alt="Bun" />
+  </p>
+</div>
+<!-- markdownlint-enable MD033 MD041 -->
 
 Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4. Designed to showcase mobile and web engineering work with interactive project galleries, keyboard-first navigation, and fast server-rendered pages.
-
-**Live Site:** [shenmareparas.vercel.app](https://shenmareparas.vercel.app)
 
 ---
 
