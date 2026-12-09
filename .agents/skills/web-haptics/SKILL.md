@@ -7,11 +7,13 @@ metadata:
   version: "1.2"
 ---
 
+# Web Haptics
+
 Install `web-haptics` (`bun add web-haptics`) and add haptic feedback to the app following these rules:
 
 ## Package: web-haptics
 
-Repository: https://github.com/lochie/web-haptics | License: MIT | Zero dependencies (installed: `0.0.6`)
+Repository: <https://github.com/lochie/web-haptics> | License: MIT | Zero dependencies (installed: `0.0.6`)
 Uses the Web Vibration API (`navigator.vibrate`) on supported Android/mobile browsers and falls back to an injected `<input switch>` toggle click on unsupported mobile platforms like iOS Safari. Silently no-ops on non-vibrating desktop hardware unless debug audio is enabled. No error handling or feature detection is required before triggering.
 
 ## Trigger Types & Presets
@@ -166,6 +168,7 @@ haptics.trigger("success");
 5. Synchronize perfectly. Fire haptic at the exact instant the visual change occurs.
 6. Respect conventions. success=positive, error=negative, warning=cautionary, selection=discrete ticks only.
 7. For async ops, trigger when the RESULT arrives, synced with the visual state change:
+
    ```js
    try {
      await submit();
@@ -194,7 +197,7 @@ Payment confirmed = "success"
 - "heavy" for minor interactions (jarring)
 - Long continuous vibrations (web haptics = brief transient pulses)
 
-## Before implementing, confirm with the user:
+## Before implementing, confirm with the user
 
 - Which interactive elements to target
 - Whether to add at shared component level or individual call sites
