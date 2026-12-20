@@ -13,7 +13,7 @@ This is a modern, high-performance portfolio website built using **Next.js 16 (A
 ## Technology Stack
 
 - **Framework**: Next.js 16.5.1 (App Router, Server & Client Components, `experimental.inlineCss`)
-- **Runtime & Package Manager**: Bun
+- **Runtime & Package Manager**: Bun 1.5 (with native `bun check`, `bun lint`, and `bun fmt`)
 - **UI Library**: React 19.3.1
 - **Styling**: Tailwind CSS v4.3.5 + PostCSS
 - **Animations**: Framer Motion v12.43.0 (`LazyMotion` + `domAnimation`)
@@ -59,7 +59,7 @@ This is a modern, high-performance portfolio website built using **Next.js 16 (A
 ├── data/                    # Source of truth for portfolio content & static configuration (projects, skills, tech-logos, etc.)
 ├── lib/                     # Utilities (`cn` class merger)
 ├── types/                   # Shared TypeScript interface & type definitions (project, experience, education, profile, skill, testimonial, expertise)
-├── next.config.ts           # Inline CSS, optimizePackageImports, and HTTP security headers
+├── next.config.ts           # Inline CSS, optimizePackageImports, security headers, and static asset noindex headers
 └── public/                  # Static assets (images, PDFs, documents, icons)
 ```
 
@@ -119,9 +119,10 @@ To update or manage portfolio content, edit files in `data/` rather than hardcod
 
 - **Dev Server**: `bun dev` (runs on `localhost:3000`)
 - **Production Build**: `bun run build` (or `bun --bun node_modules/.bin/next build --webpack` when `node` is not installed)
-- **Format**: `bun fmt`
-- **Type Check**: `bunx tsc --noEmit`
-- **Lint Check**: `bun run lint`
+- **Format**: `bun fmt` (`bun fmt --check` to verify, `--staged` for staged files)
+- **Type Check**: `bun check` (or `bun run check`; native Bun 1.5 type checker reading `tsconfig.json`)
+- **Lint Check**: `bun lint` (or `bun run lint`; native Bun 1.5 linter reading `eslint.config.mjs` — 58 native rules + 28 JS rules from `@next/eslint-plugin-next` and `eslint-config-next`)
+- **Pre-Commit Hook**: `.git/hooks/pre-commit` runs `react-doctor --staged --blocking warning`, `bun check`, and `bun lint --staged`
 - **React Doctor Audit**: `react-doctor` v0.9.23 scans `0` issues across all 103 files (plus optional UI design audits via `design`):
 
   ```bash
@@ -135,7 +136,7 @@ To update or manage portfolio content, edit files in `data/` rather than hardcod
 
 - **Immediate Above-the-Fold LCP Delivery**: `app/template.tsx`, `FadeIn`, and `ProjectCard` skip `opacity: 0` on initial SSR (`previousPath === null`) so hero headings and text paint immediately without hydration or animation render delay.
 - **Inline Critical CSS & Package Tree-Shaking**: `next.config.ts` enables `experimental.inlineCss: true` (removing render-blocking CSS requests) and `optimizePackageImports` alongside direct `simple-icons/icons` imports.
-- **HTTP Security Headers (`next.config.ts`)**: Configures `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `Permissions-Policy`, and `Content-Security-Policy: frame-ancestors 'none'`.
+- **HTTP Security & Indexing Headers (`next.config.ts`)**: Configures `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `Permissions-Policy`, and `Content-Security-Policy: frame-ancestors 'none'`. Also sets `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` so Googlebot can still crawl icons and build assets for rendering without indexing them (never disallow them in `app/robots.ts`).
 - **Image Priority & Bundle Discipline**: Below-the-fold homepage project cards omit `priority`, `/projects` caps `priority` preloads at the first two cards (`index < 2`) and passes trimmed `ProjectSummary[]` payloads from the Server Component, and `/projects/[slug]` lazy-loads `CoverflowCarousel` and `VerticalGallery` via `next/dynamic` per `galleryLayout`.
 - **Compositor-Only Preloader & Reduced Motion**: `Preloader` uses pure CSS `@keyframes` (`scaleX` + `opacity`) without JS timers; `<MotionConfig reducedMotion="user">` and targeted `@media (prefers-reduced-motion: reduce)` CSS rules respect user preferences without global `0.01ms` hacks.
 - **Off-Screen Layout Deferral & SVG Reuse**: `.defer-offscreen-section` applies `content-visibility: auto; contain-intrinsic-size: auto 560px` to off-screen `Testimonials`, and star icons reuse a single `<symbol>`.

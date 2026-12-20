@@ -9,14 +9,14 @@ This document outlines the development guidelines, constraints, and conventions 
 3. **Animations**: Framer Motion. Keep animations smooth, subtle, and responsive.
 4. **Haptics**: `web-haptics` (local skill in `.agents/skills/web-haptics`) should be used for interactive elements targeting mobile viewports (e.g., buttons, toggles, form submissions, `/qr` actions). Always use `@/hooks/use-mobile-haptics`, which wraps `useWebHaptics` with `useSyncExternalStore` on `(max-width: 768px)` and forwards optional `WebHapticsOptions` plus the full `(input?: HapticInput, options?: TriggerOptions)` API. Refer to [web-haptics SKILL.md](skills/web-haptics/SKILL.md) for trigger details.
 5. **UI Components**: Built using Shadcn UI primitives (`components/ui/`) and Radix UI.
-6. **Code Health & Quality Audits**: React Doctor (`^0.9.23`) is installed locally and enforced via pre-commit git hooks and `bun run doctor`. AI agents must follow [react-doctor SKILL.md](skills/react-doctor/SKILL.md) before committing or wrapping up features to maintain a `0`-issue score (plus optional `design` audits).
+6. **Code Health & Quality Audits**: React Doctor (`^0.9.23`) is installed locally and enforced via pre-commit git hooks (alongside `bun check` and `bun lint --staged`) and `bun run doctor`. AI agents must follow [react-doctor SKILL.md](skills/react-doctor/SKILL.md) before committing or wrapping up features to maintain a `0`-issue score (plus optional `design` audits).
 
 ---
 
 ## Codebase & Folder Conventions
 
 - **Pages and Routing**: All routing is under `app/` using Next.js App Router (`page.tsx` serves Hero, Featured Projects, Expertise, and Testimonials; `/about` serves Bio, Skills, Experience Timeline, Education, and Credentials).
-- **Next.js Config (`next.config.ts`)**: Enables `experimental.inlineCss: true` (inlines styles in `<head>` to eliminate render-blocking stylesheet roundtrips), `experimental.optimizePackageImports`, and HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Strict-Transport-Security`, `Permissions-Policy`, `Content-Security-Policy: frame-ancestors 'none'`).
+- **Next.js Config (`next.config.ts`)**: Enables `experimental.inlineCss: true` (inlines styles in `<head>` to eliminate render-blocking stylesheet roundtrips), `experimental.optimizePackageImports`, HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`, `Strict-Transport-Security`, `Permissions-Policy`, `Content-Security-Policy: frame-ancestors 'none'`), and `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` (keeps static assets crawlable for rendering/icons without indexing them).
 - **Components**:
   - `components/ui/`: Low-level reusable UI components (buttons, inputs, tooltips, dialogs, `command-palette.tsx` + `command-palette/`, `keyboard-shortcuts-dialog.tsx`, `preloader.tsx`, `marquee.tsx`, `simple-icon.tsx`, `rendered-icon.tsx`, `azure-icon.tsx`, `java-icon.tsx`, `portrait-lock.tsx`, `go-to-top.tsx`, `coverflow-carousel.tsx` + `coverflow-carousel/`, `vertical-gallery.tsx` + `vertical-gallery/`, `logo-loop.tsx` + `logo-loop/`).
   - `components/layout/`: Global structure components (SSR-rendered `Header` with Minimalist Spotlight Search Pill `[ Search... ⌘K ]` / `aria-keyshortcuts` and desktop `Primary` + mobile `Mobile` `<nav>` landmarks without `createPortal`, `Footer`, `ClientLayout`).
@@ -66,9 +66,9 @@ This document outlines the development guidelines, constraints, and conventions 
 
 - **Run Dev Server**: `bun dev`
 - **Build Production**: `bun run build` (or `bun --bun node_modules/.bin/next build --webpack` in Bun-only environments without `node`)
-- **Format Code**: `bun fmt`
-- **Type Check**: `bunx tsc --noEmit`
-- **Lint Code**: `bun run lint`
+- **Format Code**: `bun fmt` (`bun fmt --check` to verify, `--staged` for staged files)
+- **Type Check**: `bun check` (or `bun run check`; Bun 1.5 native type checker reading `tsconfig.json`)
+- **Lint Code**: `bun lint` (or `bun run lint`; Bun 1.5 native linter reading `eslint.config.mjs` — supports `--staged`, `--changed`, and `--doctor`)
 - **React Doctor Audit**: `bun run doctor -- --yes --verbose` (or `bun --bun node_modules/.bin/react-doctor design --verbose` for focused UI design diagnostics)
 - **Install Dependencies**: `bun install`
 

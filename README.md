@@ -47,7 +47,7 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 | Animation         | [Framer Motion](https://www.framer.com/motion/)                                                                               |
 | Forms             | [React Hook Form](https://react-hook-form.com/), [Zod](https://zod.dev/)                                                      |
 | Icons & Haptics   | [Lucide](https://lucide.dev/), [Simple Icons](https://simpleicons.org/), [web-haptics](https://github.com/lochie/web-haptics) |
-| Runtime & Tooling | [Bun](https://bun.sh/), ESLint, [React Doctor](https://react.doctor/)                                                         |
+| Runtime & Tooling | [Bun 1.5](https://bun.com/) (`check`, `lint`, `fmt`), [React Doctor](https://react.doctor/)                                   |
 | Analytics         | Vercel Analytics & Speed Insights                                                                                             |
 
 ---
@@ -71,15 +71,15 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ### Scripts
 
-| Command             | Description                        |
-| :------------------ | :--------------------------------- |
-| `bun dev`           | Start the local development server |
-| `bun run build`     | Create a production build          |
-| `bun start`         | Run the production server          |
-| `bun fmt`           | Format source files with Bun       |
-| `bun run lint`      | Run ESLint                         |
-| `bunx tsc --noEmit` | Run TypeScript type checking       |
-| `bun run doctor`    | Run React Doctor static analysis   |
+| Command          | Description                                 |
+| :--------------- | :------------------------------------------ |
+| `bun dev`        | Start the local development server          |
+| `bun run build`  | Create a production build                   |
+| `bun start`      | Run the production server                   |
+| `bun fmt`        | Format source files with Bun                |
+| `bun lint`       | Lint with Bun (reads `eslint.config.mjs`)   |
+| `bun check`      | Type check with Bun (reads `tsconfig.json`) |
+| `bun run doctor` | Run React Doctor static analysis            |
 
 ---
 
