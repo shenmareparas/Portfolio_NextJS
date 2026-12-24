@@ -80,6 +80,7 @@ export const projects: Project[] = [
       "/project/chess/8.webp",
       "/project/chess/9.webp",
       "/project/chess/10.webp",
+      "/project/chess/11.webp",
     ],
   },
   {
@@ -206,10 +207,6 @@ export const projects: Project[] = [
       {
         light: "/project/vitbmess/8a.webp",
         dark: "/project/vitbmess/8b.webp",
-      },
-      {
-        light: "/project/vitbmess/9a.webp",
-        dark: "/project/vitbmess/9b.webp",
       },
     ],
   },

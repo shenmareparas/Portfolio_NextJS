@@ -8,21 +8,21 @@ version: "1.2.0"
 
 Scans React codebases for security, performance, correctness, and architecture issues. Outputs a 0–100 health score.
 
-## After making React code changes:
+## After making React code changes
 
 Run `bunx react-doctor@latest --verbose --scope changed` and check the score did not regress.
 
 If the score dropped, fix the regressions before committing.
 
-## For general cleanup or code improvement:
+## For general cleanup or code improvement
 
 Run `bunx react-doctor@latest --verbose` (the default `--scope full`) to scan the full codebase. Fix issues by severity — errors first, then warnings.
 
-## For a focused UI design audit:
+## For a focused UI design audit
 
 Run `bunx react-doctor@latest design --verbose`. This selects only design-tagged UI composition, typography, interaction, accessibility, and motion rules, including focused rules that remain opt-in during a general health scan.
 
-## For runtime performance problems:
+## For runtime performance problems
 
 Run `bunx react-doctor@latest scan <url> --format json` in an interactive terminal (or `--format text` / `--format jsonl`, plus `--trace-out <path>` to pick where the compressed trace is written). React Doctor opens an isolated system Chrome profile, records a DevTools trace while the user reproduces the slow interaction, and flashes purple outlines with component names as React renders. It stops when they press Enter. Read the structured summary first, then inspect the returned local `.json.gz` trace for CPU, browser, and React component evidence.
 
