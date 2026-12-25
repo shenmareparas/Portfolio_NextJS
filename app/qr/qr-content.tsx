@@ -97,7 +97,7 @@ export function QrContent() {
   };
 
   const handleShare = async () => {
-    const shareUrl = `${window.location.origin}/qr`;
+    const shareUrl = "https://shenmareparas.tech";
     if (navigator.share) {
       triggerHaptic("light");
       try {
@@ -169,9 +169,9 @@ export function QrContent() {
         <ThemeSwitcher className="h-10 w-10 bg-background/70 ring-1 ring-border/50 backdrop-blur-md" />
       </div>
 
-      {/* Interactive 3D ID Lanyard (scrolls with page, behind foreground text) */}
+      {/* Interactive 3D ID Lanyard (on top, scrolls with page) */}
       <div
-        className="absolute inset-x-0 top-0 z-0 h-[100svh] w-screen select-none"
+        className="absolute inset-x-0 top-0 z-20 h-[62svh] w-screen select-none"
         role="img"
         aria-label={`Interactive 3D developer badge for ${profile.fullName}. Drag to swing or tap to flip.`}
       >
@@ -289,7 +289,7 @@ export function QrContent() {
               className="flex w-full items-center justify-center gap-2.5 rounded-full bg-primary px-6 py-4 text-primary-foreground shadow-sm transition-[opacity,transform] hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Globe className="h-4 w-4" aria-hidden="true" />
-              <span className="text-[15px] font-semibold">View Portfolio</span>
+              <span className="text-[15px] font-semibold">Explore My Work</span>
             </Link>
 
             <a
