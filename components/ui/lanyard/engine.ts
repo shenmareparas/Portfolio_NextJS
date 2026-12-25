@@ -648,7 +648,9 @@ export function createLanyardEngine(
       flip(press.point);
     }
     press = null;
-    canvas.releasePointerCapture?.(event.pointerId);
+    if (canvas.hasPointerCapture?.(event.pointerId)) {
+      canvas.releasePointerCapture(event.pointerId);
+    }
     setCursor(hovering && event.pointerType !== "touch" ? "grab" : "");
     start();
   };

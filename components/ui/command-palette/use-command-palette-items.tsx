@@ -229,11 +229,11 @@ export function useCommandPaletteItems({
         id: "act-linkedin",
         category: "Actions",
         title: "Open LinkedIn Profile",
-        subtitle: "linkedin.com/in/parasshenmare",
+        subtitle: "linkedin.com/in/shenmareparas",
         icon: Linkedin,
         keywords: ["linkedin", "social", "network", "connect"],
         onSelect: () =>
-          window.open("https://www.linkedin.com/in/parasshenmare", "_blank"),
+          window.open("https://www.linkedin.com/in/shenmareparas", "_blank"),
       },
       {
         id: "act-shortcuts",

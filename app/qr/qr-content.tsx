@@ -147,7 +147,7 @@ export function QrContent() {
       {/* Subtle top-left interaction hint */}
       <p
         aria-hidden="true"
-        className="pointer-events-none fixed left-4 top-[max(1.5rem,calc(env(safe-area-inset-top,0px)+0.5rem))] z-40 text-[11px] font-mono tracking-wider text-muted-foreground whitespace-nowrap"
+        className="pointer-events-none fixed left-4 top-[max(1.5rem,calc(env(safe-area-inset-top,0px)+0.5rem))] z-10 text-[11px] font-mono tracking-wider text-muted-foreground whitespace-nowrap"
       >
         Drag · Tap to flip
       </p>
@@ -169,9 +169,9 @@ export function QrContent() {
         <ThemeSwitcher className="h-10 w-10 bg-background/70 ring-1 ring-border/50 backdrop-blur-md" />
       </div>
 
-      {/* Interactive 3D ID Lanyard (on top, scrolls with page) */}
+      {/* Interactive 3D ID Lanyard (on top, full viewport height so stretching never clips) */}
       <div
-        className="absolute inset-x-0 top-0 z-20 h-[62svh] w-screen select-none"
+        className="absolute inset-x-0 top-0 z-20 h-[100svh] w-screen select-none"
         role="img"
         aria-label={`Interactive 3D developer badge for ${profile.fullName}. Drag to swing or tap to flip.`}
       >

@@ -4,7 +4,7 @@ import { Linkedin } from "lucide-react";
 export const socials = [
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/parasshenmare",
+    href: "https://www.linkedin.com/in/shenmareparas",
     icon: Linkedin,
   },
   {

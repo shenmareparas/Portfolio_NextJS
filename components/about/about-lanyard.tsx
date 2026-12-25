@@ -51,13 +51,13 @@ export function AboutLanyard() {
   }, [mounted]);
 
   return (
-    <div
-      className="absolute top-16 left-0 right-0 h-[calc(100svh-4rem)] w-screen z-0 select-none lg:fixed lg:h-[calc(100dvh-4rem)]"
-      role="img"
-      aria-label="Interactive 3D developer badge for Paras Shenmare. Drag to swing or click to flip."
-    >
-      {textures && (
-        <>
+    <>
+      <div
+        className="absolute top-16 left-0 right-0 h-[calc(100svh-4rem)] w-screen z-20 select-none lg:fixed lg:z-20 lg:h-[calc(100dvh-4rem)]"
+        role="img"
+        aria-label="Interactive 3D developer badge for Paras Shenmare. Drag to swing or click to flip."
+      >
+        {textures && (
           <Lanyard
             frontImage={textures.front}
             backImage={textures.back}
@@ -76,14 +76,16 @@ export function AboutLanyard() {
             interactive
             intro
           />
-          <p
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-[54dvh] lg:top-auto lg:bottom-[15dvh] lg:left-[80%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
-          >
-            {isDesktop ? "Drag · Click to flip" : "Drag · Tap to flip"}
-          </p>
-        </>
+        )}
+      </div>
+      {textures && (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute z-10 left-1/2 -translate-x-1/2 top-[calc(4rem+54dvh)] lg:fixed lg:top-auto lg:bottom-[15dvh] lg:left-[80%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
+        >
+          {isDesktop ? "Drag · Click to flip" : "Drag · Tap to flip"}
+        </p>
       )}
-    </div>
+    </>
   );
 }
