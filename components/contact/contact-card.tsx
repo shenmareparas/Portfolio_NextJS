@@ -2,12 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { WarmTooltip } from "@/components/ui/warm-tooltip";
 
 import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
@@ -82,31 +77,30 @@ export function ContactCard({
           <p className="text-sm text-muted-foreground truncate">{value}</p>
         </div>
       </a>
-      <TooltipProvider delayDuration={0}>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                e.preventDefault();
-                onCopy();
-              }}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-3 rounded-md hover:bg-background/50 text-muted-foreground transition-colors z-10 touch-manipulation"
-              aria-label="Copy to clipboard"
-            >
-              {hasCopied ? (
-                <Check className="h-4 w-4" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
-            </button>
-          </TooltipTrigger>
-          <TooltipContent>
-            <p>Copy to clipboard</p>
-          </TooltipContent>
-        </Tooltip>
-      </TooltipProvider>
+      <div className="absolute right-2 top-1/2 -translate-y-1/2 z-10">
+        <WarmTooltip
+          content={hasCopied ? "Copied" : "Copy to clipboard"}
+          delay={0}
+          side="top"
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              e.preventDefault();
+              onCopy();
+            }}
+            className="p-3 rounded-md hover:bg-background/50 text-muted-foreground transition-colors touch-manipulation"
+            aria-label="Copy to clipboard"
+          >
+            {hasCopied ? (
+              <Check className="h-4 w-4" />
+            ) : (
+              <Copy className="h-4 w-4" />
+            )}
+          </button>
+        </WarmTooltip>
+      </div>
     </div>
   );
 }

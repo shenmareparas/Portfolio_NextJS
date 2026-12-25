@@ -23,7 +23,7 @@ export default function AboutPage() {
     <>
       <AboutLanyard />
       <div className="relative z-10 container mx-auto px-4 pointer-events-none">
-        <FadeIn className="max-w-4xl lg:w-[calc(100%-340px)] xl:w-[calc(100%-380px)] lg:mx-0 pt-[62dvh] sm:pt-[58dvh] lg:pt-12 pb-12 space-y-16">
+        <FadeIn className="max-w-4xl lg:w-[calc(100%-340px)] xl:w-[calc(100%-380px)] lg:mx-0 pt-[62svh] sm:pt-[58svh] lg:pt-12 pb-12 space-y-16">
           {/* Bio Section */}
           <section className="space-y-4 pointer-events-auto">
             <h1 className="text-4xl font-bold tracking-tight">About Me</h1>

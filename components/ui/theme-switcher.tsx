@@ -5,12 +5,7 @@ import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { WarmTooltip } from "@/components/ui/warm-tooltip";
 
 const subscribe = () => () => {};
 const getSnapshot = () => true;
@@ -53,34 +48,22 @@ export function ThemeSwitcher({ className }: { className?: string }) {
   };
 
   return (
-    <TooltipProvider>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className={cn(
-              "flex items-center justify-center rounded-full p-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-              className,
-            )}
-            aria-label="Toggle theme (t)"
-          >
-            {mounted && resolvedTheme === "dark" ? (
-              <Moon className="h-5 w-5" />
-            ) : (
-              <Sun className="h-5 w-5" />
-            )}
-          </button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>
-            Theme{" "}
-            <kbd className="ml-1 text-[10px] text-muted-foreground font-mono px-1 py-0.5 rounded bg-muted">
-              T
-            </kbd>
-          </p>
-        </TooltipContent>
-      </Tooltip>
-    </TooltipProvider>
+    <WarmTooltip content="Theme" shortcut="T" side="bottom" delay={250}>
+      <button
+        type="button"
+        onClick={toggleTheme}
+        className={cn(
+          "flex items-center justify-center rounded-full p-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          className,
+        )}
+        aria-label="Toggle theme (t)"
+      >
+        {mounted && resolvedTheme === "dark" ? (
+          <Moon className="h-5 w-5" />
+        ) : (
+          <Sun className="h-5 w-5" />
+        )}
+      </button>
+    </WarmTooltip>
   );
 }

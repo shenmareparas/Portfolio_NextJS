@@ -3,12 +3,7 @@
 import { usePathname } from "next/navigation";
 import { socials } from "@/data/socials";
 import { siteConfig } from "@/data/config";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { WarmTooltip, WarmTooltipGroup } from "@/components/ui/warm-tooltip";
 import { cn } from "@/lib/utils";
 import { RenderedIcon } from "@/components/ui/rendered-icon";
 
@@ -42,26 +37,21 @@ export function Footer() {
             isContactPage && "hidden md:flex",
           )}
         >
-          {socials.map((social) => (
-            <TooltipProvider key={social.name}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                    aria-label={social.name}
-                  >
-                    <RenderedIcon icon={social.icon} className="h-5 w-5" />
-                  </a>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{social.name}</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-          ))}
+          <WarmTooltipGroup delay={250} warmWindow={350} travel={280} lean={7}>
+            {socials.map((social) => (
+              <WarmTooltip key={social.name} content={social.name} side="top">
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                  aria-label={social.name}
+                >
+                  <RenderedIcon icon={social.icon} className="h-5 w-5" />
+                </a>
+              </WarmTooltip>
+            ))}
+          </WarmTooltipGroup>
         </div>
       </div>
     </footer>

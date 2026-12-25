@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod/mini";
-import { Loader2 } from "lucide-react";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-
-import { Button } from "@/components/ui/button";
+import { FoldSend } from "@/components/ui/fold-send";
 import {
   Form,
   FormControl,
@@ -19,6 +17,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { siteConfig } from "@/data/config";
+import { useIsMobile, useIsWindows } from "@/hooks/use-is-windows";
 
 const formSchema = z.object({
   name: z.string().check(
@@ -41,11 +41,8 @@ const formSchema = z.object({
   ),
 });
 
-import { siteConfig } from "@/data/config";
-import { useIsMobile, useIsWindows } from "@/hooks/use-is-windows";
-
 export function ContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const sendButtonRef = useRef<HTMLButtonElement>(null);
   const { toast } = useToast();
   const haptic = useMobileHaptics();
   const isMobile = useIsMobile();
@@ -61,47 +58,56 @@ export function ContactForm() {
     },
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsSubmitting(true);
-    try {
-      const response = await fetch(siteConfig.contactFormUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(values),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to send message");
-      }
-
-      toast({
-        title: "Message sent!",
-        description: "Thank you for reaching out. I'll get back to you soon.",
-        variant: "success",
-      });
-      haptic.trigger("success");
-      form.reset();
-    } catch {
-      toast({
-        title: "Error",
-        description: "Something went wrong. Please try again later.",
-        variant: "destructive",
-      });
+  async function handleSend() {
+    const valid = await form.trigger();
+    if (!valid) {
       haptic.trigger("error");
-    } finally {
-      setIsSubmitting(false);
+      const firstErrorKey = Object.keys(form.formState.errors)[0];
+      if (firstErrorKey) {
+        const el = document.getElementById(firstErrorKey);
+        el?.focus();
+      }
+      throw new Error("Validation failed");
+    }
+
+    const values = form.getValues();
+    const response = await fetch(siteConfig.contactFormUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(values),
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to send message");
     }
   }
 
-  function onError(errors: Record<string, unknown>) {
-    haptic.trigger("error");
-    const firstErrorKey = Object.keys(errors)[0];
-    if (firstErrorKey) {
-      const el = document.getElementById(firstErrorKey);
-      el?.focus();
+  function handleSendSuccess() {
+    toast({
+      title: "Message sent!",
+      description: "Thank you for reaching out. I'll get back to you soon.",
+      variant: "success",
+    });
+    haptic.trigger("success");
+    form.reset();
+  }
+
+  function handleSendError(reason: unknown) {
+    if (reason instanceof Error && reason.message === "Validation failed") {
+      return;
     }
+    toast({
+      title: "Error",
+      description: "Something went wrong. Please try again later.",
+      variant: "destructive",
+    });
+    haptic.trigger("error");
+  }
+
+  function triggerSend() {
+    sendButtonRef.current?.click();
   }
 
   const handleTextareaKeyDown = (
@@ -109,16 +115,13 @@ export function ContactForm() {
   ) => {
     if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
       e.preventDefault();
-      form.handleSubmit(onSubmit, onError)();
+      sendButtonRef.current?.click();
     }
   };
 
   return (
     <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit, onError)}
-        className="space-y-6"
-      >
+      <form action={triggerSend} className="space-y-6">
         <div className="grid gap-4 md:grid-cols-2">
           <FormField
             control={form.control}
@@ -197,20 +200,22 @@ export function ContactForm() {
             </FormItem>
           )}
         />
-        <Button
-          type="submit"
-          className="w-full cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Sending...
-            </>
-          ) : (
-            <>Submit Message</>
-          )}
-        </Button>
+        <div className="flex justify-start">
+          <FoldSend
+            buttonRef={sendButtonRef}
+            onSend={handleSend}
+            onSuccess={handleSendSuccess}
+            onError={handleSendError}
+            label="Send message"
+            pendingLabel="Sending"
+            successLabel="Sent"
+            retryLabel="Try again"
+            width={166}
+            height={48}
+            radius={12}
+            resetDelay={4000}
+          />
+        </div>
       </form>
     </Form>
   );

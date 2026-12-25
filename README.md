@@ -33,7 +33,8 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 - **Command Palette & Keyboard Navigation**: Global `Cmd+K` / `Ctrl+K` / `/` search palette for jumping to pages, projects, and actions, plus Vim-style chords (`g h`, `g p`, `g a`, `g c`), numeric shortcuts (`1`–`4`), theme toggle (`t`), and a shortcuts modal (`?`).
 - **System-Aware Theme**: Light and dark mode via `next-themes` with theme-matched project accent colors and `{ light, dark }` screenshot pairs.
 - **Data-Driven Content**: Profile, projects, experience, education, skills, testimonials, and socials live in `data/` so content updates require no page edits.
-- **Contact & Digital Card**: Formspree-backed contact form at `/contact` (validated with React Hook Form + Zod) and a shareable QR contact card with vCard download at `/qr`.
+- **Contact & Digital Card**: Formspree-backed contact form at `/contact` (validated with React Hook Form + Zod) featuring an animated `<FoldSend />` submit button, swipe-to-dismiss `<SwipeToast />` notifications with a burning fuse timer, and a shareable QR contact card with vCard download at `/qr`.
+- **Interactive Tooltips**: Grouped `<WarmTooltip />` / `<WarmTooltipGroup />` tooltips that smoothly glide between icons with spring physics, keyboard shortcut keycaps, and touch long-press support.
 - **Mobile Haptics & SEO**: Tactile feedback on mobile viewports via `web-haptics`, automated `sitemap.xml` / `robots.txt`, and per-project Open Graph metadata.
 
 ---
