@@ -124,82 +124,108 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       : project.accentColor;
 
   return (
-    <div className="container mx-auto py-12 px-4 space-y-12 pb-24 md:pb-12">
-      {/* Back Button */}
-      <FadeIn>
-        <BackButton
-          href="/projects"
-          className="inline-flex items-center text-sm text-muted-foreground hover:text-primary transition-colors"
-        >
-          <ArrowLeft className="mr-2 h-4 w-4" /> Back to Projects
-        </BackButton>
-      </FadeIn>
-
-      <div className="grid gap-8 xl:grid-cols-2">
+    <div className="container mx-auto px-4 pt-8 pb-36 md:pb-12 xl:py-8 xl:min-h-[calc(100dvh-4rem)] xl:flex xl:flex-col">
+      <div className="grid gap-8 xl:grid-cols-2 xl:flex-1">
         {/* Content Column */}
-        <FadeIn className="space-y-6" delay={0.1}>
-          <Image
-            src={project.logo}
-            alt={`${project.title} logo`}
-            width={80}
-            height={80}
-            loading="lazy"
-            className="mb-4 rounded-2xl w-20 h-20 object-contain"
-          />
-          <h1 className="text-4xl font-bold tracking-tight">{project.title}</h1>
-          <div className="flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <Badge
-                key={tag}
-                variant="accented"
-                shape="pill"
-                style={
-                  project.accentColor
-                    ? ({
-                        "--accent-light": accentLight,
-                        "--accent-dark": accentDark,
-                        "--accent-light-bg": `${accentLight}15`,
-                        "--accent-dark-bg": `${accentDark}15`,
-                      } as React.CSSProperties)
-                    : undefined
-                }
-              >
-                {tag}
-              </Badge>
-            ))}
-          </div>
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            {project.fullDescription}
-          </p>
+        <div className="flex flex-col gap-6 xl:gap-4 xl:justify-between xl:pr-8">
+          {/* Back Button */}
+          <FadeIn>
+            <BackButton
+              href="/projects"
+              className="inline-flex items-center text-sm text-muted-foreground hover:text-primary transition-colors"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" /> Back to
+              Projects
+            </BackButton>
+          </FadeIn>
 
-          <div className="grid grid-cols-2 gap-4 py-4 border-y border-border/40">
-            <div>
-              <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">
-                Role
-              </h3>
-              <p className="mt-1 font-medium">{project.role}</p>
+          <FadeIn className="space-y-5 xl:my-auto xl:py-4" delay={0.1}>
+            <div className="flex items-center gap-4">
+              <Image
+                src={project.logo}
+                alt={`${project.title} logo`}
+                width={64}
+                height={64}
+                loading="lazy"
+                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-2xl object-contain"
+              />
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
+                {project.title}
+              </h1>
             </div>
-            <div>
-              <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">
-                Timeline
-              </h3>
-              <p className="mt-1 font-medium">{project.timeline}</p>
-            </div>
-          </div>
 
-          <ProjectLinks links={project.links} />
-        </FadeIn>
+            <div className="flex flex-wrap gap-1.5">
+              {project.tags.map((tag) => (
+                <Badge
+                  key={tag}
+                  variant="accented"
+                  shape="pill"
+                  style={
+                    project.accentColor
+                      ? ({
+                          "--accent-light": accentLight,
+                          "--accent-dark": accentDark,
+                          "--accent-light-bg": `${accentLight}15`,
+                          "--accent-dark-bg": `${accentDark}15`,
+                        } as React.CSSProperties)
+                      : undefined
+                  }
+                >
+                  {tag}
+                </Badge>
+              ))}
+            </div>
+
+            <p className="text-base xl:text-[15.5px] 2xl:text-lg text-muted-foreground leading-relaxed">
+              {project.fullDescription}
+            </p>
+
+            <div className="grid grid-cols-2 gap-4 py-3 border-y border-border/40">
+              <div>
+                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">
+                  Role
+                </h3>
+                <p className="mt-1 text-sm sm:text-base font-medium">
+                  {project.role}
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">
+                  Timeline
+                </h3>
+                <p className="mt-1 text-sm sm:text-base font-medium">
+                  {project.timeline}
+                </p>
+              </div>
+            </div>
+
+            <ProjectLinks links={project.links} />
+          </FadeIn>
+
+          {/* Desktop Project Navigation anchored to bottom of left column */}
+          <div className="hidden xl:block pt-4">
+            <ProjectNavigation
+              prevProject={prevProject}
+              nextProject={nextProject}
+            />
+          </div>
+        </div>
 
         {/* Media Column */}
-        <div className="w-full mx-auto xl:fixed xl:top-16 xl:right-0 xl:h-[calc(100vh-8rem)] xl:w-1/2 xl:flex xl:items-center xl:justify-center pointer-events-none xl:pointer-events-auto">
+        <div className="w-full mx-auto xl:fixed xl:top-16 xl:right-0 xl:h-[calc(100dvh-4rem)] xl:w-1/2 xl:flex xl:items-center xl:justify-center pointer-events-none xl:pointer-events-auto">
           <FadeIn className="pointer-events-auto w-full h-full" delay={0.1}>
             <ProjectMedia project={project} />
           </FadeIn>
         </div>
       </div>
 
-      {/* Project Navigation */}
-      <ProjectNavigation prevProject={prevProject} nextProject={nextProject} />
+      {/* Mobile/Tablet Project Navigation below media */}
+      <div className="mt-10 xl:hidden">
+        <ProjectNavigation
+          prevProject={prevProject}
+          nextProject={nextProject}
+        />
+      </div>
     </div>
   );
 }

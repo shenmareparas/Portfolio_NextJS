@@ -27,6 +27,10 @@ export const siteConfig = {
   url: "https://shenmareparas.vercel.app",
   contactFormUrl: "https://formspree.io/f/manwypwk",
   footer: {
+    ctaHeading: "Let's build something sharp.",
+    ctaDescription:
+      "Open to thoughtful product engineering, mobile craft, and interesting collaborations.",
+    wordmark: "PARAS SHENMARE",
     get copyright() {
       return `© ${new Date().getFullYear()} Paras Shenmare. All rights reserved.`;
     },

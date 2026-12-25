@@ -82,7 +82,7 @@ export function ProjectsClient({ projects }: { projects: ProjectSummary[] }) {
 
   return (
     <div
-      className={`container mx-auto py-12 px-4 space-y-8 pb-24 md:pb-12 transition-opacity duration-300 ${
+      className={`container mx-auto py-12 px-4 space-y-8 transition-opacity duration-300 ${
         isRestoring ? "opacity-0" : "opacity-100"
       }`}
     >

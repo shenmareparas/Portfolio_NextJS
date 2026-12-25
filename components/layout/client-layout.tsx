@@ -2,12 +2,24 @@
 
 import { usePathname } from "next/navigation";
 import { Header } from "./header";
-import { Footer } from "./footer";
+import { Footer, type FooterProjectLink } from "./footer";
 import { GoToTop } from "@/components/ui/go-to-top";
 
-export function ClientLayout({ children }: { children: React.ReactNode }) {
+interface ClientLayoutProps {
+  children: React.ReactNode;
+  featuredProjects: FooterProjectLink[];
+  projectCount: number;
+}
+
+export function ClientLayout({
+  children,
+  featuredProjects,
+  projectCount,
+}: ClientLayoutProps) {
   const pathname = usePathname();
   const isQrPage = pathname === "/qr";
+  const isProjectDetailPage =
+    pathname.startsWith("/projects/") && pathname !== "/projects";
 
   if (isQrPage) {
     return (
@@ -42,11 +54,16 @@ export function ClientLayout({ children }: { children: React.ReactNode }) {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 flex flex-col pt-16 pb-20 md:pb-16 focus:outline-none"
+        className="flex-1 flex flex-col pt-16 focus:outline-none"
       >
         {children}
       </main>
-      <Footer />
+      {!isProjectDetailPage && (
+        <Footer
+          featuredProjects={featuredProjects}
+          projectCount={projectCount}
+        />
+      )}
     </>
   );
 }

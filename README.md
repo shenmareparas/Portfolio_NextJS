@@ -35,6 +35,7 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 - **Data-Driven Content**: Profile, projects, experience, education, skills, testimonials, and socials live in `data/` so content updates require no page edits.
 - **Contact & Digital Card**: Formspree-backed contact form at `/contact` (validated with React Hook Form + Zod) featuring an animated `<FoldSend />` submit button, swipe-to-dismiss `<SwipeToast />` notifications with a burning fuse timer, and a mobile-first QR business card at `/qr` with the interactive 3D ID badge, quick Call/Email/Save actions (vCard download), native share/copy link, and expandable links (`shenmareparas.tech`).
 - **Interactive Tooltips**: Grouped `<WarmTooltip />` / `<WarmTooltipGroup />` tooltips that smoothly glide between icons with spring physics, keyboard shortcut keycaps, and touch long-press support.
+- **Editorial Footer**: Full-width in-flow footer with a conversion CTA and zero-shift click-to-copy email button, 4-column navigation/featured-work/social grid (with `g`-chord hints), interactive pointer-spotlight wordmark, and desktop back-to-top bar. Compact variant on `/contact`; omitted on `/projects/[slug]` and `/qr`.
 - **Mobile Haptics & SEO**: Shared singleton mobile/touch haptic feedback engine (`lib/haptics.ts`) built on `web-haptics` with coarse-pointer support, burst deduplication, and Android `selection` calibration; automated `sitemap.xml` / `robots.txt`, and per-project Open Graph metadata.
 
 ---

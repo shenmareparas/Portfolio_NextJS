@@ -1,0 +1,30 @@
+.footer-wordmark-wrap {
+  --fx: 50%;
+  --fy: 50%;
+  --spot-opacity: 0;
+}
+
+.footer-wordmark-wrap[data-active="true"] {
+  --spot-opacity: 1;
+}
+
+.footer-wordmark-spotlight {
+  opacity: var(--spot-opacity);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-mask-image: radial-gradient(
+    280px circle at var(--fx) var(--fy),
+    #000 0%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    280px circle at var(--fx) var(--fy),
+    #000 0%,
+    transparent 72%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-wordmark-spotlight {
+    display: none;
+  }
+}

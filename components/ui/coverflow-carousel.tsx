@@ -250,7 +250,7 @@ export function CoverflowCarousel({
         className,
       )}
     >
-      <div className="relative w-full h-[800px] xl:h-auto xl:flex-1 xl:min-h-0 flex items-center justify-center [perspective:500px] [transform-style:preserve-3d] overflow-hidden">
+      <div className="relative w-full h-[640px] sm:h-[700px] xl:h-auto xl:flex-1 xl:min-h-0 xl:pb-7 flex items-center justify-center [perspective:500px] [transform-style:preserve-3d] overflow-hidden">
         <NavigationButton
           direction="left"
           onClick={() => {
@@ -270,7 +270,7 @@ export function CoverflowCarousel({
               active={effectiveActive}
               total={images.length}
               onClick={handleCardClick}
-              className="w-[260px] xl:w-auto xl:h-[80%] aspect-[1320/2868]"
+              className="w-[260px] sm:w-[290px] xl:w-auto xl:h-[85%] aspect-[1320/2868]"
             />
           );
         })}
@@ -288,7 +288,7 @@ export function CoverflowCarousel({
           <ThemeToggle currentTheme={currentTheme} toggleTheme={toggleTheme} />
         )}
 
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-50">
+        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2 z-50">
           {images.map((img, idx) => {
             const dotKey = typeof img === "string" ? img : img.light;
             return (

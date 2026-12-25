@@ -75,9 +75,9 @@ export function ProjectNavigation({
   nextProject?: Project;
 }) {
   return (
-    <div className="xl:w-1/2">
+    <div className="w-full">
       <FadeIn delay={0.2}>
-        <div className="flex flex-row justify-between items-start gap-4 pt-12 border-t border-border/40">
+        <div className="flex flex-row justify-between items-start gap-4 pt-6 border-t border-border/40">
           {prevProject ? (
             <Button
               asChild

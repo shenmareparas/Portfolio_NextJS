@@ -83,7 +83,7 @@ export default function Home() {
         </div>
 
         {/* Scroll Hint */}
-        <div className="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-20 left-0 right-0 flex justify-center animate-bounce pointer-events-none [@media(max-height:500px)]:hidden md:[@media(max-height:750px)]:hidden">
+        <div className="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-8 left-0 right-0 flex justify-center animate-bounce pointer-events-none [@media(max-height:500px)]:hidden md:[@media(max-height:750px)]:hidden">
           <Mouse
             className="h-7 w-7 text-muted-foreground opacity-50"
             aria-hidden="true"

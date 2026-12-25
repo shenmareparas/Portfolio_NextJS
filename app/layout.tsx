@@ -11,6 +11,7 @@ import { ClientLayout } from "@/components/layout/client-layout";
 import { Toaster } from "@/components/ui/toaster";
 import { Preloader } from "@/components/ui/preloader";
 import { siteConfig } from "@/data/config";
+import { projects } from "@/data/projects";
 import { PortraitLock } from "@/components/ui/portrait-lock";
 
 const inter = Inter({
@@ -77,6 +78,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const featured = projects.filter((p) => p.featured);
+  const featuredProjects = (
+    featured.length > 0 ? featured : projects.slice(0, 3)
+  )
+    .slice(0, 3)
+    .map(({ slug, title }) => ({ slug, title }));
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body
@@ -94,7 +102,12 @@ export default function RootLayout({
               <NavigationProvider>
                 <KeyboardProvider>
                   <Preloader />
-                  <ClientLayout>{children}</ClientLayout>
+                  <ClientLayout
+                    featuredProjects={featuredProjects}
+                    projectCount={projects.length}
+                  >
+                    {children}
+                  </ClientLayout>
                   <Toaster />
                 </KeyboardProvider>
               </NavigationProvider>

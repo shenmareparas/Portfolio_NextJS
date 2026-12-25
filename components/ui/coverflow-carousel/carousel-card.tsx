@@ -81,7 +81,7 @@ export const CarouselCard = React.memo(
               alt={`Slide ${index + 1}`}
               fill
               className="object-cover"
-              sizes="(max-width: 1280px) 100vw, 320px"
+              sizes="(max-width: 1280px) 100vw, 420px"
               loading={isActive ? "eager" : "lazy"}
               priority={isActive}
               draggable={false}
@@ -112,8 +112,8 @@ export const NavigationButton = ({
       className={cn(
         "absolute z-50 h-12 w-12 flex items-center justify-center rounded-full shadow-lg backdrop-blur supports-[backdrop-filter]:bg-background/60 bg-background/60 border border-border/40 text-foreground hover:bg-background/80 transition-[background-color,transform] hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background touch-manipulation select-none opacity-100 visible",
         isLeft
-          ? "left-4 xl:left-[calc(50%-250px)]"
-          : "right-4 xl:right-[calc(50%-250px)]",
+          ? "left-4 xl:left-[calc(50%-280px)]"
+          : "right-4 xl:right-[calc(50%-280px)]",
       )}
       onClick={(e) => {
         e.preventDefault();

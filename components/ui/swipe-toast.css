@@ -8,7 +8,7 @@
   --st-slide: 400ms;
   --st-gap: 10px;
   --st-offset: 24px;
-  --st-bottom-offset: 76px;
+  --st-bottom-offset: 24px;
   --st-z: 1000;
   --st-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -29,10 +29,15 @@
   width: min(var(--st-w), calc(100vw - 2 * var(--st-offset)));
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .swipe-toast[data-inline="false"] {
     --st-offset: 16px;
-    --st-bottom-offset: 84px;
+    --st-bottom-offset: 140px;
+    right: var(--st-offset);
+    left: var(--st-offset);
+    width: auto;
+    max-width: var(--st-w);
+    margin-inline: auto;
   }
 }
 
