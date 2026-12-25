@@ -36,13 +36,7 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["10.71.167.177", "localhost:3000"],
   experimental: {
     inlineCss: true,
-    optimizePackageImports: [
-      "lucide-react",
-      "framer-motion",
-      "simple-icons",
-      "@radix-ui/react-tooltip",
-      "@radix-ui/react-toast",
-    ],
+    optimizePackageImports: ["lucide-react", "framer-motion", "simple-icons"],
   },
   async headers() {
     return [
