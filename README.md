@@ -28,7 +28,8 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 
 ## Features
 
-- **Project Showcases**: Dedicated `/projects` index and `/projects/[slug]` detail pages with two layout modes: a 3D Coverflow phone carousel for mobile apps and a vertical screenshot gallery with a zoom/pan lightbox for desktop and web apps.
+- **Project Showcases**: Dedicated `/projects` index and `/projects/[slug]` detail pages with two layout modes: a 3D Coverflow phone carousel for mobile apps and a single-column Masonry screenshot gallery (`lift` hover, spotlight dimming, drag-to-reorder, and FLIP-zoom `<dialog>` lightbox) for desktop and web apps.
+- **Interactive 3D Developer Badge**: Physics-driven Three.js `<Lanyard />` ID badge on `/about` (lazy-loaded and isolated to the route bundle) with a B&W cutout portrait, embossed strap pattern, and drag-to-swing / click-to-flip interactions. Fixed full-viewport behind the left-aligned content on desktop and scrollable above the content on mobile.
 - **Command Palette & Keyboard Navigation**: Global `Cmd+K` / `Ctrl+K` / `/` search palette for jumping to pages, projects, and actions, plus Vim-style chords (`g h`, `g p`, `g a`, `g c`), numeric shortcuts (`1`–`4`), theme toggle (`t`), and a shortcuts modal (`?`).
 - **System-Aware Theme**: Light and dark mode via `next-themes` with theme-matched project accent colors and `{ light, dark }` screenshot pairs.
 - **Data-Driven Content**: Profile, projects, experience, education, skills, testimonials, and socials live in `data/` so content updates require no page edits.
@@ -44,7 +45,7 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 | Framework         | [Next.js 16](https://nextjs.org/) (App Router), [React 19](https://react.dev/)                                                |
 | Language          | [TypeScript](https://www.typescriptlang.org/)                                                                                 |
 | Styling           | [Tailwind CSS v4](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/)                                            |
-| Animation         | [Framer Motion](https://www.framer.com/motion/)                                                                               |
+| Animation & 3D    | [Framer Motion](https://www.framer.com/motion/), [Three.js](https://threejs.org/)                                             |
 | Forms             | [React Hook Form](https://react-hook-form.com/), [Zod](https://zod.dev/)                                                      |
 | Icons & Haptics   | [Lucide](https://lucide.dev/), [Simple Icons](https://simpleicons.org/), [web-haptics](https://github.com/lochie/web-haptics) |
 | Runtime & Tooling | [Bun 1.5](https://bun.com/) (`check`, `lint`, `fmt`), [React Doctor](https://react.doctor/)                                   |
@@ -87,12 +88,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ```text
 ├── app/                # Next.js App Router pages, metadata routes, and global styles
-├── components/         # UI primitives, layout, home sections, and media galleries
+├── components/         # UI primitives, layout, home sections, Masonry gallery, and 3D Lanyard badge
 ├── data/               # Portfolio content (projects, profile, experience, skills, config)
 ├── hooks/              # Custom React hooks (keyboard grid nav, marquee, haptics, OS detection)
 ├── lib/                # Shared utilities
 ├── types/              # TypeScript interfaces
-├── public/             # Static assets, project media, and resume PDF
+├── public/             # Static assets, project media, portrait cutouts, and resume PDF
 └── next.config.ts      # Next.js configuration and HTTP security headers
 ```
 

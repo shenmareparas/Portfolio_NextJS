@@ -16,8 +16,8 @@ import { Project } from "@/types/project";
 const CoverflowCarousel = dynamic(() =>
   import("@/components/ui/coverflow-carousel").then((m) => m.CoverflowCarousel),
 );
-const VerticalGallery = dynamic(() =>
-  import("@/components/ui/vertical-gallery").then((m) => m.VerticalGallery),
+const MasonryGallery = dynamic(() =>
+  import("@/components/ui/masonry-gallery").then((m) => m.MasonryGallery),
 );
 
 interface ProjectPageProps {
@@ -91,7 +91,7 @@ function ProjectMedia({ project }: { project: Project }) {
           ? [project.image]
           : [];
 
-    return <VerticalGallery images={images} title={project.title} />;
+    return <MasonryGallery images={images} title={project.title} />;
   }
 
   return (
