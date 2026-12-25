@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { m, useReducedMotion } from "framer-motion";
+import { triggerMobileHaptic } from "@/lib/haptics";
 import "./fold-send.css";
 
 type FoldStage = "ready" | "fold" | "wait" | "fly" | "done" | "error";
@@ -344,6 +345,7 @@ function useFoldSendState({
 
   const send = () => {
     if (disabled || lockRef.current) return;
+    triggerMobileHaptic("medium");
     lockRef.current = true;
     const token = ++versionRef.current;
     const active = () => token === versionRef.current;

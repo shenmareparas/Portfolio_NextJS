@@ -45,7 +45,7 @@ export function MasonryGallery({
   );
 
   const handleItemClick = useCallback(() => {
-    trigger("selection");
+    trigger("medium");
   }, [trigger]);
 
   if (!images || images.length === 0) return null;

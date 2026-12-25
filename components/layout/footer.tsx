@@ -6,6 +6,7 @@ import { siteConfig } from "@/data/config";
 import { WarmTooltip, WarmTooltipGroup } from "@/components/ui/warm-tooltip";
 import { cn } from "@/lib/utils";
 import { RenderedIcon } from "@/components/ui/rendered-icon";
+import { triggerMobileHaptic } from "@/lib/haptics";
 
 export function Footer() {
   const pathname = usePathname();
@@ -44,6 +45,7 @@ export function Footer() {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => triggerMobileHaptic("light")}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
                   aria-label={social.name}
                 >

@@ -3,6 +3,7 @@
 import { useEffect, useRef, type MutableRefObject } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { triggerMobileHaptic } from "@/lib/haptics";
 import { animateLightboxOpen, frameFor, useIsoLayoutEffect } from "./layout";
 import type { LightboxFrame, MasonryItem } from "./types";
 
@@ -53,7 +54,10 @@ function LightboxControls({
         data-box-fade=""
         data-box-close=""
         aria-label="Close"
-        onClick={onClose}
+        onClick={() => {
+          triggerMobileHaptic("light");
+          onClose();
+        }}
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -64,7 +68,10 @@ function LightboxControls({
             className="masonry-lightbox__button masonry-lightbox__prev"
             data-box-fade=""
             aria-label="Previous"
-            onClick={() => onStep(-1)}
+            onClick={() => {
+              triggerMobileHaptic("selection");
+              onStep(-1);
+            }}
           >
             <ArrowLeft className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -73,7 +80,10 @@ function LightboxControls({
             className="masonry-lightbox__button masonry-lightbox__next"
             data-box-fade=""
             aria-label="Next"
-            onClick={() => onStep(1)}
+            onClick={() => {
+              triggerMobileHaptic("selection");
+              onStep(1);
+            }}
           >
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -166,7 +176,10 @@ export function MasonryLightbox({
         type="button"
         className="masonry-lightbox__backdrop"
         data-box-backdrop=""
-        onClick={onClose}
+        onClick={() => {
+          triggerMobileHaptic("light");
+          onClose();
+        }}
         aria-label="Close lightbox"
         tabIndex={-1}
       />
@@ -184,7 +197,10 @@ export function MasonryLightbox({
           background: "transparent",
           cursor: "zoom-out",
         }}
-        onClick={onClose}
+        onClick={() => {
+          triggerMobileHaptic("light");
+          onClose();
+        }}
         aria-label={`Close ${openItem.title || openItem.alt || "image"}`}
         tabIndex={-1}
       >

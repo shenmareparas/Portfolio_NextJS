@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useCardGridNav } from "@/hooks/use-card-grid-nav";
+import { triggerMobileHaptic } from "@/lib/haptics";
 
 export function FeaturedProjects({ projects }: { projects: ProjectSummary[] }) {
   const {
@@ -47,7 +48,7 @@ export function FeaturedProjects({ projects }: { projects: ProjectSummary[] }) {
       </div>
       <div className="flex justify-center mt-12">
         <Button asChild variant="outline" size="lg" className="gap-2">
-          <Link href="/projects">
+          <Link href="/projects" onClick={() => triggerMobileHaptic("medium")}>
             View All Projects <ArrowRight className="h-4 w-4" />
           </Link>
         </Button>

@@ -6,6 +6,7 @@ import { m } from "framer-motion";
 import { useNavigation } from "@/components/providers/navigation-provider";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { triggerMobileHaptic } from "@/lib/haptics";
 
 import {
   Card,
@@ -124,6 +125,7 @@ export function ProjectCard({
 
         <Link
           href={`/projects/${project.slug}`}
+          onClick={() => triggerMobileHaptic("light")}
           onFocus={onFocus}
           onBlur={onBlur}
           className="absolute inset-0 z-10 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--project-accent)] dark:focus-visible:ring-[var(--project-accent-dark)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"

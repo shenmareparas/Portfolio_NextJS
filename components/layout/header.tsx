@@ -33,6 +33,7 @@ export function Header() {
               href="/"
               prefetch={false}
               onMouseEnter={() => router.prefetch("/")}
+              onClick={() => haptic.trigger("light")}
               className="flex items-center space-x-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
             >
               <span className="text-xl font-bold">Paras Shenmare</span>
@@ -125,7 +126,7 @@ export function Header() {
               const isActive = pathname === item.href;
 
               const handleClick = (e: React.MouseEvent) => {
-                haptic.trigger("selection");
+                haptic.trigger(isActive ? "light" : "selection");
                 if (isActive) {
                   e.preventDefault();
                   window.scrollTo({

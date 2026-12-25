@@ -1,5 +1,6 @@
 import type { MutableRefObject } from "react";
 import * as THREE from "three";
+import { triggerMobileHaptic } from "@/lib/haptics";
 import {
   buildBandGeometry,
   buildCardGeometry,
@@ -586,6 +587,7 @@ export function createLanyardEngine(
     }
     sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
     body.angular.addScaledVector(up, FLIP_SPIN * direction);
+    triggerMobileHaptic("medium");
   };
 
   const onPointerDown = (event: PointerEvent) => {
@@ -593,6 +595,7 @@ export function createLanyardEngine(
     toPointer(event);
     const hit = pickCard();
     if (!hit) return;
+    triggerMobileHaptic("light");
     sim.grab = {
       local: hit.point
         .clone()

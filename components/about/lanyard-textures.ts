@@ -94,18 +94,27 @@ function drawBack(): string {
   drawWatermarkMark(
     ctx,
     CARD_W / 2,
-    CARD_H / 2 - 20,
+    CARD_H / 2 - 90,
     320,
     "rgba(0, 0, 0, 0.35)",
   );
 
-  // Clean bottom-center role label
-  ctx.fillStyle = "#3f3f46";
+  ctx.strokeStyle = "rgba(0, 0, 0, 0.14)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(CARD_W * 0.16, CARD_H - 258);
+  ctx.lineTo(CARD_W * 0.84, CARD_H - 258);
+  ctx.stroke();
+
+  ctx.fillStyle = "#18181b";
   ctx.font =
-    "500 40px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
+    "600 46px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(profile.title, CARD_W / 2, CARD_H - 118);
+  ctx.fillText(profile.phone, CARD_W / 2, CARD_H - 178);
+  ctx.font =
+    "500 42px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
+  ctx.fillText(profile.email, CARD_W / 2, CARD_H - 106);
 
   return canvas.toDataURL("image/png");
 }

@@ -17,6 +17,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { X } from "lucide-react";
+import { triggerMobileHaptic } from "@/lib/haptics";
 import "./swipe-toast.css";
 
 export type SwipeToastCloseReason =
@@ -250,6 +251,7 @@ function useSwipeToastController({
   }, [syncFuse]);
 
   const swipeOut = (dy: number, v: number) => {
+    triggerMobileHaptic("light");
     animRef.current?.pause();
     leavingRef.current = true;
     pendingCloseRef.current = null;
@@ -398,11 +400,13 @@ function useSwipeToastController({
   );
 
   const onActionClick = useCallback(() => {
+    triggerMobileHaptic("medium");
     latestRef.current.onAction?.();
     close("action");
   }, [close]);
 
   const onCloseClick = useCallback(() => {
+    triggerMobileHaptic("light");
     close("close");
   }, [close]);
 

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { HapticSlot } from "@/components/ui/haptic-slot";
 import { ArrowRight, FileText, Mouse } from "lucide-react";
 import { Metadata } from "next";
 import { profile } from "@/data/profile";
@@ -56,9 +57,11 @@ export default function Home() {
           </p>
           <div className="flex flex-col gap-4 sm:flex-row">
             <Button asChild size="lg" className="w-full sm:w-auto gap-2">
-              <Link href="/projects">
-                View Projects <ArrowRight className="h-4 w-4" />
-              </Link>
+              <HapticSlot haptic="medium">
+                <Link href="/projects">
+                  View Projects <ArrowRight className="h-4 w-4" />
+                </Link>
+              </HapticSlot>
             </Button>
             <Button
               asChild
@@ -66,13 +69,15 @@ export default function Home() {
               size="lg"
               className="w-full sm:w-auto gap-2"
             >
-              <a
-                href={profile.resumeLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View My CV <FileText className="h-4 w-4" />
-              </a>
+              <HapticSlot haptic="light">
+                <a
+                  href={profile.resumeLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View My CV <FileText className="h-4 w-4" />
+                </a>
+              </HapticSlot>
             </Button>
           </div>
         </div>

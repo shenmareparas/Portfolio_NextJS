@@ -29,13 +29,13 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 ## Features
 
 - **Project Showcases**: Dedicated `/projects` index and `/projects/[slug]` detail pages with two layout modes: a 3D Coverflow phone carousel for mobile apps and a single-column Masonry screenshot gallery (`lift` hover, spotlight dimming, drag-to-reorder, and FLIP-zoom `<dialog>` lightbox) for desktop and web apps.
-- **Interactive 3D Developer Badge**: Physics-driven Three.js `<Lanyard />` ID badge on `/about` (lazy-loaded and isolated to the route bundle) with a B&W cutout portrait, embossed strap pattern, and drag-to-swing / click-to-flip interactions. Fixed full-viewport behind the left-aligned content on desktop and scrollable above the content on mobile.
+- **Interactive 3D Developer Badge**: Physics-driven Three.js `<Lanyard />` ID badge on `/about` and `/qr` (lazy-loaded and isolated from the main bundle) with a B&W cutout portrait, embossed strap pattern, phone/email contact details on the back, and drag-to-swing / tap-to-flip interactions. Fixed full-viewport behind the left-aligned content on desktop and scrollable above the content on mobile.
 - **Command Palette & Keyboard Navigation**: Global `Cmd+K` / `Ctrl+K` / `/` search palette for jumping to pages, projects, and actions, plus Vim-style chords (`g h`, `g p`, `g a`, `g c`), numeric shortcuts (`1`–`4`), theme toggle (`t`), and a shortcuts modal (`?`).
 - **System-Aware Theme**: Light and dark mode via `next-themes` with theme-matched project accent colors and `{ light, dark }` screenshot pairs.
 - **Data-Driven Content**: Profile, projects, experience, education, skills, testimonials, and socials live in `data/` so content updates require no page edits.
-- **Contact & Digital Card**: Formspree-backed contact form at `/contact` (validated with React Hook Form + Zod) featuring an animated `<FoldSend />` submit button, swipe-to-dismiss `<SwipeToast />` notifications with a burning fuse timer, and a shareable QR contact card with vCard download at `/qr`.
+- **Contact & Digital Card**: Formspree-backed contact form at `/contact` (validated with React Hook Form + Zod) featuring an animated `<FoldSend />` submit button, swipe-to-dismiss `<SwipeToast />` notifications with a burning fuse timer, and a mobile-first QR business card at `/qr` with the interactive 3D ID badge, quick Call/Email/Save actions (vCard download), native share/copy link, and expandable links (`shenmareparas.tech`).
 - **Interactive Tooltips**: Grouped `<WarmTooltip />` / `<WarmTooltipGroup />` tooltips that smoothly glide between icons with spring physics, keyboard shortcut keycaps, and touch long-press support.
-- **Mobile Haptics & SEO**: Tactile feedback on mobile viewports via `web-haptics`, automated `sitemap.xml` / `robots.txt`, and per-project Open Graph metadata.
+- **Mobile Haptics & SEO**: Shared singleton mobile/touch haptic feedback engine (`lib/haptics.ts`) built on `web-haptics` with coarse-pointer support, burst deduplication, and Android `selection` calibration; automated `sitemap.xml` / `robots.txt`, and per-project Open Graph metadata.
 
 ---
 
@@ -92,7 +92,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ├── components/         # UI primitives, layout, home sections, Masonry gallery, and 3D Lanyard badge
 ├── data/               # Portfolio content (projects, profile, experience, skills, config)
 ├── hooks/              # Custom React hooks (keyboard grid nav, marquee, haptics, OS detection)
-├── lib/                # Shared utilities
+├── lib/                # Shared utilities and singleton mobile haptics engine
 ├── types/              # TypeScript interfaces
 ├── public/             # Static assets, project media, portrait cutouts, and resume PDF
 └── next.config.ts      # Next.js configuration and HTTP security headers

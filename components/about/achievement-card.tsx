@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { siAndroid } from "simple-icons/icons";
 import { RenderedIcon } from "@/components/ui/rendered-icon";
+import { HapticSlot } from "@/components/ui/haptic-slot";
 import { cn } from "@/lib/utils";
 
 function getAchievementIcon(achievement: Achievement) {
@@ -79,15 +80,17 @@ export function AchievementCard({ achievement }: { achievement: Achievement }) {
 
   if (achievement.link) {
     return (
-      <a
-        href={achievement.link}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={achievement.title}
-        className="block group rounded-xl no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
-      >
-        {cardInner}
-      </a>
+      <HapticSlot haptic="light">
+        <a
+          href={achievement.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={achievement.title}
+          className="block group rounded-xl no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
+        >
+          {cardInner}
+        </a>
+      </HapticSlot>
     );
   }
 

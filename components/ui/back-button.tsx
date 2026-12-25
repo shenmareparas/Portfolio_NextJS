@@ -24,7 +24,7 @@ export function BackButton({
   const haptic = useMobileHaptics();
 
   const handleBack = (e: React.MouseEvent) => {
-    haptic.trigger("medium");
+    haptic.trigger("light");
     if (href && previousPath === href) {
       e.preventDefault();
       router.back();
@@ -55,7 +55,7 @@ export function BackButton({
       variant="ghost"
       className={cn("pl-0 hover:bg-transparent hover:text-primary", className)}
       onClick={() => {
-        haptic.trigger("medium");
+        haptic.trigger("light");
         router.back();
       }}
       {...props}

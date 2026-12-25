@@ -1,47 +1,71 @@
 "use client";
 
-import { useWebHaptics } from "web-haptics/react";
-import { useCallback, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
 import type {
   HapticInput,
   TriggerOptions,
+  WebHaptics,
   WebHapticsOptions,
 } from "web-haptics";
-
-const subscribeMobile = (callback: () => void) => {
-  const mq = window.matchMedia("(max-width: 768px)");
-  mq.addEventListener("change", callback);
-  return () => mq.removeEventListener("change", callback);
-};
-
-const getMobileSnapshot = () => window.matchMedia("(max-width: 768px)").matches;
-const getServerSnapshot = () => false;
+import {
+  cancelMobileHaptic,
+  createCustomWebHaptics,
+  getMobileHapticsServerSnapshot,
+  getMobileHapticsSnapshot,
+  isMobileHapticSupported,
+  subscribeMobileHaptics,
+  triggerMobileHaptic,
+} from "@/lib/haptics";
 
 /**
- * Wraps `useWebHaptics` with an SSR-safe `(max-width: 768px)` viewport guard
- * so haptic feedback triggers only on mobile viewports.
+ * Wraps `web-haptics` with a shared module-level singleton and an SSR-safe
+ * mobile/coarse-pointer guard (`(max-width: 768px), (hover: none) and (pointer: coarse)`).
+ * Only allocates a dedicated instance when custom `webHapticsOptions` are supplied.
  */
 export function useMobileHaptics(webHapticsOptions?: WebHapticsOptions) {
-  const {
-    trigger: triggerWebHaptic,
-    cancel,
-    isSupported,
-  } = useWebHaptics(webHapticsOptions);
-  const isMobile = useSyncExternalStore(
-    subscribeMobile,
-    getMobileSnapshot,
-    getServerSnapshot,
+  const hasCustomOptions =
+    webHapticsOptions?.debug !== undefined ||
+    webHapticsOptions?.showSwitch !== undefined;
+  const debug = webHapticsOptions?.debug;
+  const showSwitch = webHapticsOptions?.showSwitch;
+  const customInstanceRef = useRef<WebHaptics | null>(null);
+
+  useEffect(() => {
+    if (!hasCustomOptions) return undefined;
+    const instance = createCustomWebHaptics({ debug, showSwitch });
+    customInstanceRef.current = instance;
+    return () => {
+      instance?.destroy();
+      customInstanceRef.current = null;
+    };
+  }, [hasCustomOptions, debug, showSwitch]);
+
+  useSyncExternalStore(
+    subscribeMobileHaptics,
+    getMobileHapticsSnapshot,
+    getMobileHapticsServerSnapshot,
   );
 
   const trigger = useCallback(
     (input?: HapticInput, options?: TriggerOptions) => {
-      if (isMobile) {
-        return triggerWebHaptic(input, options);
-      }
-      return undefined;
+      return triggerMobileHaptic(
+        input,
+        options,
+        hasCustomOptions ? customInstanceRef.current : undefined,
+      );
     },
-    [isMobile, triggerWebHaptic],
+    [hasCustomOptions],
   );
 
-  return { trigger, cancel, isSupported };
+  const cancel = useCallback(() => {
+    cancelMobileHaptic(
+      hasCustomOptions ? customInstanceRef.current : undefined,
+    );
+  }, [hasCustomOptions]);
+
+  return {
+    trigger,
+    cancel,
+    isSupported: isMobileHapticSupported(),
+  };
 }

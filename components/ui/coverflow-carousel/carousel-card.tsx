@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
-import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 
 export const MAX_VISIBILITY = 2;
 
@@ -102,11 +101,9 @@ CarouselCard.displayName = "CarouselCard";
 export const NavigationButton = ({
   direction,
   onClick,
-  haptic,
 }: {
   direction: "left" | "right";
   onClick: () => void;
-  haptic: { trigger: ReturnType<typeof useMobileHaptics>["trigger"] };
 }) => {
   const isLeft = direction === "left";
   return (
@@ -121,7 +118,6 @@ export const NavigationButton = ({
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();
-        haptic.trigger("selection");
         onClick();
       }}
       aria-label={isLeft ? "Previous slide" : "Next slide"}

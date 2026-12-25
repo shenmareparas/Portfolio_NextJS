@@ -26,7 +26,7 @@ export function ContactCard({
   const haptic = useMobileHaptics();
 
   const onCopy = async () => {
-    haptic.trigger("success");
+    let copied = true;
     try {
       if (navigator?.clipboard?.writeText) {
         await navigator.clipboard.writeText(value);
@@ -44,17 +44,22 @@ export function ContactCard({
       textArea.focus();
       textArea.select();
       try {
-        document.execCommand("copy");
+        copied = document.execCommand("copy");
       } catch (e) {
+        copied = false;
         console.error("Copy failed", e);
       }
       textArea.remove();
     }
 
-    setHasCopied(true);
-    setTimeout(() => {
-      setHasCopied(false);
-    }, 2000);
+    if (copied) {
+      setHasCopied(true);
+      setTimeout(() => {
+        setHasCopied(false);
+      }, 2000);
+    } else {
+      haptic.trigger("error");
+    }
   };
 
   return (
@@ -66,7 +71,10 @@ export function ContactCard({
     >
       <a
         href={href}
-        onClick={onCopy}
+        onClick={() => {
+          haptic.trigger("light");
+          onCopy();
+        }}
         className="flex items-center gap-4 p-4 pr-14 w-full cursor-copy"
       >
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
@@ -88,6 +96,7 @@ export function ContactCard({
             onClick={(e) => {
               e.stopPropagation();
               e.preventDefault();
+              haptic.trigger("success");
               onCopy();
             }}
             className="p-3 rounded-md hover:bg-background/50 text-muted-foreground transition-colors touch-manipulation"

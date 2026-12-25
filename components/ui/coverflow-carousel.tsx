@@ -158,7 +158,7 @@ export function CoverflowCarousel({
     };
 
     const handleTouchEnd = () => {
-      if (!touchStart.current || !touchEnd.current) return;
+      if (touchStart.current === null || touchEnd.current === null) return;
       const distance = touchStart.current - touchEnd.current;
       if (Math.abs(distance) > minSwipeDistance) {
         haptic.trigger("selection");
@@ -253,8 +253,8 @@ export function CoverflowCarousel({
       <div className="relative w-full h-[800px] xl:h-auto xl:flex-1 xl:min-h-0 flex items-center justify-center [perspective:500px] [transform-style:preserve-3d] overflow-hidden">
         <NavigationButton
           direction="left"
-          haptic={haptic}
           onClick={() => {
+            haptic.trigger("selection");
             triggerInteractionPause();
             dispatch({ type: "PREV_SLIDE", total: images.length });
           }}
@@ -277,8 +277,8 @@ export function CoverflowCarousel({
 
         <NavigationButton
           direction="right"
-          haptic={haptic}
           onClick={() => {
+            haptic.trigger("selection");
             triggerInteractionPause();
             dispatch({ type: "NEXT_SLIDE", total: images.length });
           }}
@@ -297,6 +297,9 @@ export function CoverflowCarousel({
                 type="button"
                 onClick={(e) => {
                   e.preventDefault();
+                  if (idx !== normalizedActive) {
+                    haptic.trigger("selection");
+                  }
                   triggerInteractionPause();
                   dispatch({ type: "SET_ACTIVE", payload: idx });
                 }}

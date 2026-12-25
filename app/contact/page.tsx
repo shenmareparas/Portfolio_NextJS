@@ -2,6 +2,7 @@ import { ContactForm } from "@/components/contact/contact-form";
 import { ContactCard } from "@/components/contact/contact-card";
 import { Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HapticSlot } from "@/components/ui/haptic-slot";
 import { socials } from "@/data/socials";
 import { FadeIn } from "@/components/motion/fade-in";
 import { WarmTooltip, WarmTooltipGroup } from "@/components/ui/warm-tooltip";
@@ -94,17 +95,19 @@ export default function ContactPage() {
                         className="h-12 w-12 rounded-full"
                         asChild
                       >
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={social.name}
-                        >
-                          <RenderedIcon
-                            icon={social.icon}
-                            className="h-5 w-5"
-                          />
-                        </a>
+                        <HapticSlot haptic="light">
+                          <a
+                            href={social.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={social.name}
+                          >
+                            <RenderedIcon
+                              icon={social.icon}
+                              className="h-5 w-5"
+                            />
+                          </a>
+                        </HapticSlot>
                       </Button>
                     </WarmTooltip>
                   ))}
