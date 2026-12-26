@@ -19,6 +19,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
 - Blog conventions in [posts.ts](../data/posts.ts):
   - `draft?: boolean` controls the `Draft` badge and excludes unpublished posts from `app/sitemap.ts`.
   - Optional `header?: BlogHeaderConfig` configures each post's `GradientASCII` hero (`shape`, `colors`, `characters`, `variation`).
+  - Optional `brief?: BlogPostBrief` (`angle`, `cover`, `visuals`) renders inside `/blog/[slug]` only while `draft` is `true` — keep `/blog` index rows clean as a minimal editorial list (`divide-y divide-border/60`, Server Component only).
 - Project conventions in [projects.ts](../data/projects.ts):
   - `featured?: boolean` controls the 3 homepage featured cards; pass trimmed `ProjectSummary[]` from Server Components.
   - `image: "/project/<slug>/banner.webp"`, `galleryLayout: "carousel" | "vertical"`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` (`>= 4.70:1` WCAG AA).
@@ -55,5 +56,5 @@ Development guidelines, constraints, and conventions for AI agents working on th
 - Back links on `/projects/[slug]` and `/blog/[slug]` share the minimal inline style (`group inline-flex w-fit items-center gap-2 rounded-md`, arrow slide on hover, `underline-offset-4 group-hover:underline`) without boxed pill chrome.
 - Avoid mount-time forced reflows: guard redundant inline style resets before layout reads in `LogoLoop` (`components/ui/logo-loop/engine.ts`) and defer initial marquee measurement to `ResizeObserver` in `useDraggableMarquee` (`hooks/use-draggable-marquee.ts`).
 
-13. **Off-Screen Deferral & Reduced Motion**: Apply `.defer-offscreen-section` to heavy below-the-fold sections, cap `Marquee` at `repeat={2}` with `inert` on the clone, and scope `@media (prefers-reduced-motion: reduce)` per animation.
-14. **Next.js Config**: Maintain `experimental.inlineCss: true`, security headers, and `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` in `next.config.ts`. Keep canonical URLs consistent across `app/layout.tsx`, routes, and `app/sitemap.ts`.
+1.  **Off-Screen Deferral & Reduced Motion**: Apply `.defer-offscreen-section` to heavy below-the-fold sections, cap `Marquee` at `repeat={2}` with `inert` on the clone, and scope `@media (prefers-reduced-motion: reduce)` per animation.
+2.  **Next.js Config**: Maintain `experimental.inlineCss: true`, security headers, and `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` in `next.config.ts`. Keep canonical URLs consistent across `app/layout.tsx`, routes, and `app/sitemap.ts`.

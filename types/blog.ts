@@ -13,6 +13,12 @@ export interface BlogSection {
   bullets?: string[];
 }
 
+export interface BlogPostBrief {
+  angle: string;
+  cover: string;
+  visuals: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -22,6 +28,7 @@ export interface BlogPost {
   tags: string[];
   draft?: boolean;
   header?: BlogHeaderConfig;
+  brief?: BlogPostBrief;
   sections: BlogSection[];
 }
 

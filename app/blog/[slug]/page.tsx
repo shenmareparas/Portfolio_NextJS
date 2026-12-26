@@ -80,6 +80,37 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
 
       <div className="container mx-auto max-w-3xl px-4 pt-12 space-y-10">
+        {post.draft && post.brief && (
+          <aside
+            aria-label="Draft brief"
+            className="rounded-xl border border-border/60 bg-muted/30 p-5 sm:p-6 space-y-4"
+          >
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              Post Brief (Draft)
+            </h2>
+            <dl className="grid gap-4 text-sm sm:text-base">
+              <div>
+                <dt className="font-semibold text-foreground">Angle</dt>
+                <dd className="mt-0.5 text-muted-foreground">
+                  {post.brief.angle}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-foreground">Cover</dt>
+                <dd className="mt-0.5 text-muted-foreground leading-relaxed">
+                  {post.brief.cover}
+                </dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-foreground">Visuals</dt>
+                <dd className="mt-0.5 text-muted-foreground">
+                  {post.brief.visuals}
+                </dd>
+              </div>
+            </dl>
+          </aside>
+        )}
+
         <div className="space-y-8">
           {post.sections.map((section) => (
             <section key={section.heading} className="space-y-3">

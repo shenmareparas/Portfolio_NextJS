@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { posts } from "@/data/posts";
 
@@ -23,63 +23,64 @@ function formatDate(isoDate: string): string {
 
 export default function BlogPage() {
   return (
-    <div className="container mx-auto max-w-4xl py-12 px-4 space-y-8">
-      <div className="flex flex-col gap-4">
-        <h1 className="text-4xl font-bold tracking-tight">Blog</h1>
-        <p className="text-xl text-muted-foreground">
-          Stories, app analytics, milestones, and engineering notes.
+    <div className="container mx-auto max-w-3xl py-12 md:py-16 px-4 space-y-10">
+      <header className="space-y-2 border-b border-border/60 pb-8">
+        <h1 className="font-heading text-4xl font-bold tracking-tight">Blog</h1>
+        <p className="text-lg text-muted-foreground">
+          Writing on mobile apps, analytics, milestones, and engineering craft.
         </p>
-      </div>
+      </header>
 
-      <div className="grid gap-6">
+      <ul className="divide-y divide-border/60">
         {posts.map((post) => (
-          <Link
-            key={post.slug}
-            href={`/blog/${post.slug}`}
-            className="group block rounded-xl border border-border/60 bg-card p-6 transition-colors hover:border-primary/40 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
-          >
-            <div className="flex flex-col gap-3">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          <li key={post.slug}>
+            <Link
+              href={`/blog/${post.slug}`}
+              className="group grid gap-3 py-7 transition-colors sm:grid-cols-[7.5rem_1fr_auto] sm:items-start sm:gap-6 rounded-xl -mx-3 px-3 hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
+            >
+              <div className="flex items-center gap-2 text-xs text-muted-foreground sm:flex-col sm:items-start sm:gap-1 sm:pt-1.5 font-mono">
                 <time dateTime={post.publishedAt}>
                   {formatDate(post.publishedAt)}
                 </time>
-                <span aria-hidden="true">•</span>
+                <span aria-hidden="true" className="sm:hidden">
+                  •
+                </span>
                 <span>{post.readingTime}</span>
-                {post.draft && (
-                  <Badge variant="outline" shape="pill" className="ml-auto">
-                    Draft
-                  </Badge>
-                )}
               </div>
 
-              <h2 className="text-2xl font-semibold tracking-tight text-foreground group-hover:text-primary transition-colors">
-                {post.title}
-              </h2>
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg sm:text-xl font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
+                    {post.title}
+                  </h2>
+                  {post.draft && (
+                    <Badge variant="outline" shape="pill">
+                      Draft
+                    </Badge>
+                  )}
+                </div>
 
-              <p className="text-muted-foreground leading-relaxed">
-                {post.description}
-              </p>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  {post.description}
+                </p>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1.5 pt-1">
                   {post.tags.map((tag) => (
                     <Badge key={tag} variant="secondary" shape="pill">
                       {tag}
                     </Badge>
                   ))}
                 </div>
-                <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-                  Read post
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </span>
               </div>
-            </div>
-          </Link>
+
+              <ArrowUpRight
+                className="hidden sm:block h-4 w-4 shrink-0 mt-1.5 text-muted-foreground transition-[transform,color] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
+                aria-hidden="true"
+              />
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }

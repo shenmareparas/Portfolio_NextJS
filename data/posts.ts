@@ -15,6 +15,12 @@ export const posts: BlogPost[] = [
       colors: ["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"],
       variation: 0,
     },
+    brief: {
+      angle: "Origin story + launch lessons.",
+      cover:
+        "Why you built it, tech stack choices, key design decisions, and what surprised you in the first 30 days.",
+      visuals: "Early prototype screenshot vs. final app UI.",
+    },
     sections: [
       {
         heading: "Why I built it",
@@ -54,6 +60,12 @@ export const posts: BlogPost[] = [
       shape: "pinch",
       colors: ["#0f766e", "#f0fdfa", "#5eead4", "#14b8a6"],
       variation: 1,
+    },
+    brief: {
+      angle: "Data-driven breakdown (high engagement).",
+      cover:
+        "Downloads, active users, retention, top regions, and which features got used vs. ignored. Include monetization lessons and revenue milestones/ranges if you're comfortable sharing.",
+      visuals: "2–3 clean analytics charts with short takeaways under each.",
     },
     sections: [
       {
@@ -95,6 +107,12 @@ export const posts: BlogPost[] = [
       colors: ["#b45309", "#fffbeb", "#fcd34d", "#f59e0b"],
       variation: 2,
     },
+    brief: {
+      angle: "Achievements with honesty and reflection.",
+      cover:
+        "Biggest wins, things that didn't go as planned, skills you leveled up, and goals for 2027.",
+      visuals: "A simple timeline or highlight cards.",
+    },
     sections: [
       {
         heading: "Biggest wins",
@@ -130,6 +148,12 @@ export const posts: BlogPost[] = [
       colors: ["#4338ca", "#eef2ff", "#a5b4fc", "#6366f1"],
       variation: 3,
     },
+    brief: {
+      angle: "Engineering craft (great for recruiters & SEO).",
+      cover:
+        "Real optimizations you did here — eliminating forced reflows, compositor-only animations, lazy-loading heavy UI, WCAG AA contrast, and clean architecture.",
+      visuals: "Lighthouse score screenshot + 1–2 short code snippets.",
+    },
     sections: [
       {
         heading: "Eliminating forced reflows",
@@ -164,6 +188,12 @@ export const posts: BlogPost[] = [
       shape: "horizon",
       colors: ["#be185d", "#fdf2f8", "#f9a8d4", "#ec4899"],
       variation: 4,
+    },
+    brief: {
+      angle: "Quick, visual, easy-to-share post.",
+      cover:
+        "Tactile haptics, smooth micro-animations, and thoughtful edge-case handling (empty states, gestures, loading feel) from your iOS/Android work.",
+      visuals: "Short screen recordings or before/after GIFs.",
     },
     sections: [
       {
