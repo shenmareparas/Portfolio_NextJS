@@ -6,11 +6,12 @@ export interface BadgeTextures {
   strap: string;
 }
 
-const CARD_W = 1024;
-const CARD_H = 1440;
+const CARD_W = 640;
+const CARD_H = 900;
 const PORTRAIT_SRC = "/paras-portrait.png";
 
 let portraitPromise: Promise<HTMLImageElement | null> | null = null;
+let texturesPromise: Promise<BadgeTextures> | null = null;
 
 function loadPortrait(): Promise<HTMLImageElement | null> {
   if (typeof window === "undefined") return Promise.resolve(null);
@@ -53,19 +54,19 @@ function drawFront(portrait: HTMLImageElement | null): string {
   ctx.fillStyle = "#fafafa";
   ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-  // Hole geometry in 1024x1440 space: left ≈ 399px, top ≈ 56px, center ≈ 83px, right ≈ 625px
+  // Hole geometry in 640x900 space (scaled proportionally from 1024x1440)
   ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
-  ctx.font = "800 164px 'Futura', 'Avenir Next', 'Trebuchet MS', sans-serif";
+  ctx.font = "800 102px 'Futura', 'Avenir Next', 'Trebuchet MS', sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "top";
-  ctx.fillText("PS", 199, 56);
+  ctx.fillText("PS", 124, 35);
 
   ctx.fillStyle = "#27272a";
   ctx.font =
-    "500 38px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
+    "500 24px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
   ctx.textAlign = "right";
   ctx.textBaseline = "middle";
-  ctx.fillText("@shenmareparas", CARD_W - 60, 85);
+  ctx.fillText("@shenmareparas", CARD_W - 38, 53);
 
   // Large B&W cutout portrait rising from the bottom edge
   if (portrait && portrait.naturalWidth > 0) {
@@ -76,7 +77,7 @@ function drawFront(portrait: HTMLImageElement | null): string {
     ctx.drawImage(portrait, drawX, drawY, drawW, drawH);
   }
 
-  return canvas.toDataURL("image/png");
+  return canvas.toDataURL("image/webp", 0.92);
 }
 
 function drawBack(): string {
@@ -94,29 +95,29 @@ function drawBack(): string {
   drawWatermarkMark(
     ctx,
     CARD_W / 2,
-    CARD_H / 2 - 90,
-    320,
+    CARD_H / 2 - 56,
+    200,
     "rgba(0, 0, 0, 0.35)",
   );
 
   ctx.strokeStyle = "rgba(0, 0, 0, 0.14)";
-  ctx.lineWidth = 3;
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(CARD_W * 0.16, CARD_H - 258);
-  ctx.lineTo(CARD_W * 0.84, CARD_H - 258);
+  ctx.moveTo(CARD_W * 0.16, CARD_H - 161);
+  ctx.lineTo(CARD_W * 0.84, CARD_H - 161);
   ctx.stroke();
 
   ctx.fillStyle = "#18181b";
   ctx.font =
-    "600 46px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
+    "600 29px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
   ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(profile.phone, CARD_W / 2, CARD_H - 178);
+  ctx.fillText(profile.phone, CARD_W / 2, CARD_H - 111);
   ctx.font =
-    "500 42px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
-  ctx.fillText(profile.email, CARD_W / 2, CARD_H - 106);
+    "500 26px 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace";
+  ctx.fillText(profile.email, CARD_W / 2, CARD_H - 66);
 
-  return canvas.toDataURL("image/png");
+  return canvas.toDataURL("image/webp", 0.92);
 }
 
 function drawStrap(): string {
@@ -165,14 +166,16 @@ function drawStrap(): string {
   ctx.arc(cx, cy, 6, 0, Math.PI * 2);
   ctx.fill();
 
-  return canvas.toDataURL("image/png");
+  return canvas.toDataURL("image/webp", 0.92);
 }
 
-export async function createBadgeTextures(): Promise<BadgeTextures> {
-  const portrait = await loadPortrait();
-  return {
-    front: drawFront(portrait),
-    back: drawBack(),
-    strap: drawStrap(),
-  };
+export function createBadgeTextures(): Promise<BadgeTextures> {
+  if (!texturesPromise) {
+    texturesPromise = loadPortrait().then((portrait) => ({
+      front: drawFront(portrait),
+      back: drawBack(),
+      strap: drawStrap(),
+    }));
+  }
+  return texturesPromise;
 }

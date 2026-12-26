@@ -25,7 +25,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
   - `image: "/project/<slug>/banner.webp"`, `galleryLayout: "carousel" | "vertical"`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` (`>= 4.70:1` WCAG AA).
   - Crop window screenshots flush to the frame so light/dark themes share clean alpha-hugging `filter: drop-shadow(...)` elevation.
 - Favicons/app icons use Next.js metadata files (`app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`) plus fallback `public/favicon.ico`.
-- Keep standalone SVG icons (`AzureIcon`, `JavaIcon`) in `components/ui/` for Fast Refresh compliance, and mark decorative SVGs `aria-hidden="true"`.
+- Keep standalone SVG icons (`AntigravityIcon`, `AzureIcon`, `JavaIcon`, `VscodeIcon`) in `components/ui/` for Fast Refresh compliance, and mark decorative SVGs `aria-hidden="true"`.
 
 ## Key Commands
 
@@ -55,6 +55,9 @@ Development guidelines, constraints, and conventions for AI agents working on th
 - On `/qr` and `/blog/[slug]`, keep full-screen hero layouts matched on `svh` (`min-h-svh` / `h-[100svh]`, `w-full` not `w-screen`) and clear the fixed mobile bottom nav with `env(safe-area-inset-bottom,0px)` so mobile browser-chrome collapse/expand never causes jitter or hides cues.
 - Back links on `/projects/[slug]` and `/blog/[slug]` share the minimal inline style (`group inline-flex w-fit items-center gap-2 rounded-md`, arrow slide on hover, `underline-offset-4 group-hover:underline`) without boxed pill chrome.
 - Avoid mount-time forced reflows: guard redundant inline style resets before layout reads in `LogoLoop` (`components/ui/logo-loop/engine.ts`) and defer initial marquee measurement to `ResizeObserver` in `useDraggableMarquee` (`hooks/use-draggable-marquee.ts`).
+- `FooterWordmark` uses `container-type: inline-size` with `clamp(0.75rem, 9.4cqi, 9.5rem)` so the full wordmark never clips on narrow viewports. Keep the footer in the primary sans-serif font (no `font-mono` on headings, chord `<kbd>` hints, or the copy email button).
+- `FoldSend` animates its surface with compositor-only `clip-path: inset(... round ...)` so corners stay crisp when collapsed and `"Sent"` / `"Try again"` expand cleanly to full button width.
+- `AboutLanyard` preloads the Three.js chunk in parallel with cached `640×900` WebP canvas textures (`FACE_WIDTH = 640`, `SAMPLES = 48`) and anchors at `0.85` on desktop with `lg:w-[68%] xl:w-[66%]` content clearance on `/about`.
 
 1.  **Off-Screen Deferral & Reduced Motion**: Apply `.defer-offscreen-section` to heavy below-the-fold sections, cap `Marquee` at `repeat={2}` with `inert` on the clone, and scope `@media (prefers-reduced-motion: reduce)` per animation.
 2.  **Next.js Config**: Maintain `experimental.inlineCss: true`, security headers, and `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` in `next.config.ts`. Keep canonical URLs consistent across `app/layout.tsx`, routes, and `app/sitemap.ts`.

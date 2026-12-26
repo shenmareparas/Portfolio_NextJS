@@ -86,7 +86,10 @@ export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
       const touch = e.changedTouches[0];
       const dx = touch.clientX - start.x;
       const dy = touch.clientY - start.y;
-      if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (
+        Math.abs(dx) >= SWIPE_THRESHOLD &&
+        Math.abs(dx) > Math.abs(dy) * 1.2
+      ) {
         if (dx < 0) handleNext();
         else handlePrev();
       }

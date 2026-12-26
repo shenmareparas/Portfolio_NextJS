@@ -5,7 +5,7 @@ import { siteConfig } from "@/data/config";
 import "./footer.css";
 
 const WORDMARK_STYLE = {
-  fontSize: "clamp(1.95rem, 10.4vw, 9.75rem)",
+  fontSize: "clamp(0.75rem, 9.4cqi, 9.5rem)",
 } as const;
 
 export function FooterWordmark() {

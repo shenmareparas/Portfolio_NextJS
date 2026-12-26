@@ -102,22 +102,18 @@ function getSrStatus(
   return "";
 }
 
-function getSurfaceScaleX(
+function getSurfaceClipPath(
   pending: boolean,
-  done: boolean,
   width: number,
   height: number,
-  successLabel: string,
-): number {
-  if (pending) return (height + 12) / width;
-  if (done) {
-    const doneWidth = Math.min(
-      width,
-      height + 37 + successLabel.length * height * 0.145,
-    );
-    return doneWidth / width;
+  radius: number,
+): string {
+  const baseRadius = Math.min(height / 2, radius);
+  if (pending) {
+    const rightInset = Math.max(0, width - height);
+    return `inset(0px ${rightInset}px 0px 0px round ${height / 2}px)`;
   }
-  return 1;
+  return `inset(0px 0px 0px 0px round ${baseRadius}px)`;
 }
 
 function FoldSendStatusIcon({
@@ -476,6 +472,7 @@ function deriveFoldView(
   disabled: boolean,
   width: number,
   height: number,
+  radius: number,
   fold: number,
   label: string,
   pendingLabel: string,
@@ -491,13 +488,7 @@ function deriveFoldView(
   const collapseDelay = pending ? weight * 0.22 : 0;
   const waiting = stage === "wait" && !reduce;
   const travel = Math.min(width * 0.78, height * 2.35);
-  const surfaceScaleX = getSurfaceScaleX(
-    pending,
-    done,
-    width,
-    height,
-    successLabel,
-  );
+  const surfaceClipPath = getSurfaceClipPath(pending, width, height, radius);
   const isInteractive = !(disabled || pending || done || reduce);
   const text = getButtonText(
     stage,
@@ -526,7 +517,7 @@ function deriveFoldView(
     collapseDelay,
     waiting,
     travel,
-    surfaceScaleX,
+    surfaceClipPath,
     isInteractive,
     text,
     srStatus,
@@ -575,12 +566,15 @@ export function FoldSend({
     disabled,
     width,
     height,
+    radius,
     fold,
     label,
     pendingLabel,
     successLabel,
     retryLabel,
   );
+
+  const pendingPad = Math.round((height - view.glyph) / 2);
 
   return (
     <m.button
@@ -593,15 +587,18 @@ export function FoldSend({
       aria-disabled={disabled || view.pending || view.done}
       aria-busy={view.pending}
       onClick={send}
-      style={{
-        color,
-        width,
-        height,
-        borderRadius: Math.min(height / 2, radius),
-        fontSize: Math.min(18, Math.max(13, height * 0.295)),
-        cursor: view.cursor,
-        opacity: disabled ? 0.5 : 1,
-      }}
+      style={
+        {
+          color,
+          width,
+          height,
+          borderRadius: Math.min(height / 2, radius),
+          fontSize: Math.min(18, Math.max(13, height * 0.295)),
+          cursor: view.cursor,
+          opacity: disabled ? 0.5 : 1,
+          "--fold-send-pad": `${pendingPad}px`,
+        } as React.CSSProperties
+      }
       initial={false}
       whileTap={view.isInteractive ? { scale: 0.965 } : undefined}
       transition={{ scale: { type: "spring", stiffness: 520, damping: 27 } }}
@@ -611,11 +608,10 @@ export function FoldSend({
         className="fold-send__surface"
         style={{
           background,
-          width: "100%",
           borderRadius: Math.min(height / 2, radius),
         }}
         initial={false}
-        animate={{ scaleX: view.surfaceScaleX }}
+        animate={{ clipPath: view.surfaceClipPath }}
         transition={{
           duration: view.weight,
           ease: EASE,

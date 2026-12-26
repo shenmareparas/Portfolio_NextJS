@@ -2,6 +2,7 @@
   --fx: 50%;
   --fy: 50%;
   --spot-opacity: 0;
+  container-type: inline-size;
 }
 
 .footer-wordmark-wrap[data-active="true"] {

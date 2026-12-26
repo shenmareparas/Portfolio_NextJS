@@ -149,11 +149,11 @@ export const buildCardGeometry = (
     bevelEnabled: true,
     bevelThickness: BEVEL,
     bevelSize: BEVEL,
-    bevelSegments: 5,
-    curveSegments: 24,
+    bevelSegments: 3,
+    curveSegments: 16,
   });
   body.translate(0, 0, -THICKNESS / 2);
-  const face = new THREE.ShapeGeometry(outline, 24);
+  const face = new THREE.ShapeGeometry(outline, 16);
   const position = face.getAttribute("position");
   const uv = face.getAttribute("uv");
   for (let i = 0; i < position.count; i++) {
@@ -183,8 +183,8 @@ export const buildClampGeometry = (width: number): THREE.ExtrudeGeometry => {
     bevelEnabled: true,
     bevelThickness: 0.014,
     bevelSize: 0.014,
-    bevelSegments: 6,
-    curveSegments: 10,
+    bevelSegments: 4,
+    curveSegments: 8,
   });
   geometry.translate(0, 0, -0.01);
   return geometry;

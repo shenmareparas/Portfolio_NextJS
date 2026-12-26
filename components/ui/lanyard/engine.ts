@@ -84,7 +84,7 @@ export function createLanyardEngine(
   canvas.setAttribute("aria-hidden", "true");
   container.appendChild(canvas);
 
-  const anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
   const scene = new THREE.Scene();
   const environment = buildEnvironment(renderer);
   scene.environment = environment.texture;

@@ -42,6 +42,8 @@ export function AboutLanyard() {
   useEffect(() => {
     if (!mounted) return undefined;
     let cancelled = false;
+    // Start loading the Three.js chunk in parallel with texture generation
+    void import("@/components/ui/lanyard");
     createBadgeTextures().then((result) => {
       if (!cancelled) setTextures(result);
     });
@@ -68,10 +70,10 @@ export function AboutLanyard() {
             metal="silver"
             orientation="portrait"
             cornerRadius={0.28}
-            size={isDesktop ? 0.44 : 0.34}
+            size={isDesktop ? 0.38 : 0.32}
             strapLength={isDesktop ? 0.56 : 0.16}
             strapWidth={0.65}
-            anchor={isDesktop ? 0.8 : "center"}
+            anchor={isDesktop ? 0.85 : "center"}
             breeze={0.4}
             interactive
             intro
@@ -81,7 +83,7 @@ export function AboutLanyard() {
       {textures && (
         <p
           aria-hidden="true"
-          className="pointer-events-none absolute z-10 left-1/2 -translate-x-1/2 top-[calc(4rem+54dvh)] lg:fixed lg:top-auto lg:bottom-[15dvh] lg:left-[80%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
+          className="pointer-events-none absolute z-10 left-1/2 -translate-x-1/2 top-[calc(4rem+54dvh)] lg:fixed lg:top-auto lg:bottom-[15dvh] lg:left-[85%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
         >
           {isDesktop ? "Drag · Click to flip" : "Drag · Tap to flip"}
         </p>

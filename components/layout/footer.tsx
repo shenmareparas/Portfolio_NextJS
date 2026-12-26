@@ -49,18 +49,10 @@ export function Footer({ featuredProjects, projectCount }: FooterProps) {
           )}
         >
           {/* Identity Colophon */}
-          <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
-            <div className="inline-flex w-fit items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-foreground font-mono text-xs font-bold tracking-tight text-background"
-              >
-                PS
-              </span>
-              <span className="text-base font-bold tracking-tight text-foreground">
-                {profile.fullName}
-              </span>
-            </div>
+          <div className="col-span-2 flex flex-col gap-3 lg:col-span-1">
+            <span className="text-base font-bold tracking-tight text-foreground">
+              {profile.fullName}
+            </span>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               Software developer crafting mobile apps, web interfaces, and
               native macOS tools.
@@ -69,7 +61,7 @@ export function Footer({ featuredProjects, projectCount }: FooterProps) {
 
           {/* Navigation */}
           <nav aria-label="Footer navigation" className="space-y-4">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
               Navigate
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -97,7 +89,7 @@ export function Footer({ featuredProjects, projectCount }: FooterProps) {
                       {item.chord && (
                         <kbd
                           aria-hidden="true"
-                          className="hidden rounded border border-border/70 bg-muted/50 px-1 py-0.5 font-mono text-[10px] leading-none text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:inline-block"
+                          className="hidden rounded border border-border/70 bg-muted/50 px-1 py-0.5 text-[10px] leading-none text-muted-foreground opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 md:inline-block"
                         >
                           {item.chord}
                         </kbd>
@@ -129,7 +121,7 @@ export function Footer({ featuredProjects, projectCount }: FooterProps) {
 
           {/* Selected Work */}
           <div className="space-y-4">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
               Selected Work
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -168,7 +160,7 @@ export function Footer({ featuredProjects, projectCount }: FooterProps) {
 
           {/* Connect */}
           <div className="col-span-2 space-y-4 lg:col-span-1">
-            <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
               Connect
             </h3>
             <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm lg:grid-cols-1">

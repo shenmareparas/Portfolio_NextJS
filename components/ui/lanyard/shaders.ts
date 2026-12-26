@@ -25,14 +25,14 @@ export const JOINTS = 4;
 export const NODE_WEIGHT = 1 / 0.05;
 export const MAX_STEP = 1 / 960;
 export const ITERATIONS = 2;
-export const SAMPLES = 72;
+export const SAMPLES = 48;
 export const FOV = 24;
 export const STRAP_WIDTH = 0.36;
 export const RING_RADIUS = 0.095;
 export const RING_TUBE = 0.0135;
 export const EYELET_RADIUS = 0.036;
 export const CLAMP_BODY = 0.15;
-export const FACE_WIDTH = 1024;
+export const FACE_WIDTH = 640;
 
 export const FINISHES: Record<LanyardFinish, FinishPreset> = {
   glossy: {

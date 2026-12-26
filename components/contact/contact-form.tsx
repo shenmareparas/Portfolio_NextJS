@@ -265,7 +265,7 @@ export function ContactForm() {
               width={166}
               height={48}
               radius={12}
-              resetDelay={4000}
+              resetDelay={2200}
             />
 
             {!isMobile && (

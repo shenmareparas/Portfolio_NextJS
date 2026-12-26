@@ -1,7 +1,9 @@
 import { SimpleIconComponent } from "@/components/ui/simple-icon";
 import { LogoItem } from "@/components/ui/logo-loop";
+import { AntigravityIcon } from "@/components/ui/antigravity-icon";
 import { AzureIcon } from "@/components/ui/azure-icon";
 import { JavaIcon } from "@/components/ui/java-icon";
+import { VscodeIcon } from "@/components/ui/vscode-icon";
 import {
   siReact,
   siNextdotjs,
@@ -27,8 +29,9 @@ import {
   siGit,
   siLinux,
   siFigma,
+  siCursor,
 } from "simple-icons/icons";
-import { Globe, Terminal, Sparkles, Cloud, Code, Database } from "lucide-react";
+import { Globe, Cloud, Database } from "lucide-react";
 
 export const techLogos: LogoItem[] = [
   // Web & Frontend
@@ -153,15 +156,15 @@ export const techLogos: LogoItem[] = [
     title: "Linux",
   },
   {
-    node: <Code className="h-8 w-8" aria-hidden="true" />,
+    node: <VscodeIcon className="h-8 w-8" />,
     title: "VS Code",
   },
   {
-    node: <Terminal className="h-8 w-8" aria-hidden="true" />,
+    node: <SimpleIconComponent icon={siCursor} className="h-8 w-8" />,
     title: "Cursor",
   },
   {
-    node: <Sparkles className="h-8 w-8" aria-hidden="true" />,
+    node: <AntigravityIcon className="h-8 w-8" />,
     title: "Antigravity",
   },
   {

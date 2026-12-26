@@ -1,6 +1,8 @@
 import { Skills } from "@/types/skill";
+import { AntigravityIcon } from "@/components/ui/antigravity-icon";
 import { AzureIcon } from "@/components/ui/azure-icon";
 import { JavaIcon } from "@/components/ui/java-icon";
+import { VscodeIcon } from "@/components/ui/vscode-icon";
 import {
   siFlutter,
   siKotlin,
@@ -26,8 +28,9 @@ import {
   siFramer,
   siLinux,
   siCplusplus,
+  siCursor,
 } from "simple-icons/icons";
-import { Globe, Terminal, Sparkles, Cloud, Code, Database } from "lucide-react";
+import { Globe, Cloud, Database } from "lucide-react";
 
 export const skills: Skills = {
   languages: [
@@ -68,11 +71,11 @@ export const skills: Skills = {
   tools: [
     { name: "Git", icon: siGit },
     { name: "Linux", icon: siLinux },
-    { name: "VS Code", icon: Code },
-    { name: "Cursor", icon: Terminal },
+    { name: "VS Code", icon: VscodeIcon },
+    { name: "Cursor", icon: siCursor },
     { name: "XCode", icon: siXcode },
     { name: "Android Studio", icon: siAndroidstudio },
-    { name: "Antigravity", icon: Sparkles },
+    { name: "Antigravity", icon: AntigravityIcon },
     { name: "Figma", icon: siFigma },
   ],
 };

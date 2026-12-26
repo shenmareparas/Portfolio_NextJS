@@ -1,14 +1,14 @@
 <!-- markdownlint-disable MD033 MD041 -->
 <div align="center">
-  <a href="https://shenmareparas.vercel.app">
+  <a href="https://shenmareparas.tech">
     <img src="public/logo.png" alt="Paras Shenmare Portfolio Logo" width="84" height="84" />
   </a>
 
   <h1>Paras Shenmare — Portfolio</h1>
 
   <p>
-    <a href="https://shenmareparas.vercel.app">
-      <img src="https://img.shields.io/badge/Live_Site-shenmareparas.vercel.app-000000?style=flat-square&logo=vercel&logoColor=white" alt="Live Site" />
+    <a href="https://shenmareparas.tech">
+      <img src="https://img.shields.io/badge/Live_Site-shenmareparas.tech-000000?style=flat-square&logo=vercel&logoColor=white" alt="Live Site" />
     </a>
   </p>
 
@@ -22,47 +22,27 @@
 </div>
 <!-- markdownlint-enable MD033 MD041 -->
 
-Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4. Designed to showcase mobile and web engineering work with interactive project galleries, keyboard-first navigation, and fast server-rendered pages.
+Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Bun.
 
----
+## Stack
 
-## Features
+- **Framework:** Next.js 16 (App Router), React 19
+- **Language & Styling:** TypeScript, Tailwind CSS v4, Radix UI
+- **Motion & 3D:** Framer Motion, Three.js, WebGL2 shaders
+- **Forms:** React Hook Form, Zod
+- **Tooling:** Bun (`fmt`, `lint`, `check`), React Doctor
 
-- **Blog & Engineering Write-ups**: Minimal editorial `/blog` list (Server Component, hairline dividers) and statically generated `/blog/[slug]` pages driven by `data/posts.ts` (with `draft` flag support, draft-only post briefs, and automatic sitemap filtering). Each post features a full-screen edge-to-edge WebGL2 `<GradientASCII />` header extending behind the frosted navbar (`min-h-svh`, theme-aware `lightMode`, cursor scramble + click wave effects, and per-post shape/palette presets).
-- **Project Showcases**: Dedicated `/projects` index and `/projects/[slug]` detail pages with two layout modes: a 3D Coverflow phone carousel for mobile apps and a single-column Masonry screenshot gallery (`lift` hover, spotlight dimming, drag-to-reorder, and FLIP-zoom `<dialog>` lightbox) for desktop and web apps, plus direct haptic-enabled Previous/Next project navigation.
-- **Interactive 3D Developer Badge**: Physics-driven Three.js `<Lanyard />` ID badge on `/about` and `/qr` (lazy-loaded and isolated from the main bundle) with a B&W cutout portrait, embossed strap pattern, phone/email contact details on the back, and drag-to-swing / tap-to-flip interactions. Layered above content (`z-20`) at full viewport height so dragging never clips.
-- **Command Palette & Keyboard Navigation**: Global `Cmd+K` / `Ctrl+K` / `/` search palette (compact icon + shortcut badge trigger in header) for jumping to pages, projects, and actions, plus Vim-style chords (`g h`, `g p`, `g a`, `g c`), numeric shortcuts (`1`–`4`), theme toggle (`t`), and a shortcuts modal (`?`).
-- **System-Aware Theme**: Light and dark mode via `next-themes` with theme-matched project accent colors and `{ light, dark }` screenshot pairs.
-- **Data-Driven Content**: Profile, projects, experience, education, skills, testimonials, and socials live in `data/` so content updates require no page edits.
-- **Contact & Digital Card**: Split-layout `/contact` page pairing a streamlined Formspree-backed form (React Hook Form + Zod v4, `_gotcha` honeypot, `<FoldSend />` submit button, inline status banner, and `Cmd+Enter` / `Ctrl+Enter` shortcut) and compact quick links with a theme-adaptive WebGL2 `<Beams />` showcase panel featuring an auto-scrolling, swipeable testimonial carousel with direction-aware slide transitions and an eased `scaleX` progress bar. Swipe-to-dismiss `<SwipeToast />` notifications and a mobile-first QR business card at `/qr` with the interactive 3D ID badge (`svh`-locked mobile layout to prevent scroll-time flicker), quick Call/Email/Save actions (vCard download), native share/copy link, and expandable links (`shenmareparas.tech`).
-- **Interactive Tooltips**: Grouped `<WarmTooltip />` / `<WarmTooltipGroup />` tooltips that smoothly glide between icons with spring physics, keyboard shortcut keycaps, and touch long-press support.
-- **Editorial Footer**: Full-width in-flow footer with a conversion CTA and zero-shift click-to-copy email button, 4-column navigation/featured-work/social grid (with `g`-chord hints), interactive pointer-spotlight wordmark, and desktop back-to-top bar. Compact variant on `/contact`; omitted on `/projects/[slug]` and `/qr`.
-- **Mobile Haptics & SEO**: Shared singleton mobile/touch haptic feedback engine (`lib/haptics.ts`) built on `web-haptics` with coarse-pointer support, burst deduplication, and Android `selection` calibration; automated `sitemap.xml` / `robots.txt`, and per-project Open Graph metadata.
+## Highlights
 
----
+- **Projects (`/projects`, `/projects/[slug]`):** 3D coverflow carousel for mobile apps and a masonry screenshot gallery with lightbox for desktop and web apps.
+- **Blog (`/blog`, `/blog/[slug]`):** Statically generated write-ups from `data/posts.ts` with draft filtering and per-post WebGL2 headers.
+- **3D ID Badge (`/about`, `/qr`):** Lazy-loaded Three.js lanyard with drag-to-swing and tap-to-flip physics, cached WebP textures, and mobile vCard actions.
+- **Contact (`/contact`):** Formspree-backed form with Zod validation, `Cmd/Ctrl+Enter` submit, quick-copy contact controls, and testimonial carousel.
+- **Keyboard-first navigation:** Global `Cmd/Ctrl+K` or `/` command palette, `g h/p/a/c` route chords, `t` theme toggle, and `?` shortcuts modal.
 
-## Tech Stack
+## Development
 
-| Category          | Technology                                                                                                                    |
-| :---------------- | :---------------------------------------------------------------------------------------------------------------------------- |
-| Framework         | [Next.js 16](https://nextjs.org/) (App Router), [React 19](https://react.dev/)                                                |
-| Language          | [TypeScript](https://www.typescriptlang.org/)                                                                                 |
-| Styling           | [Tailwind CSS v4](https://tailwindcss.com/), [Radix UI](https://www.radix-ui.com/)                                            |
-| Animation & 3D    | [Framer Motion](https://www.framer.com/motion/), [Three.js](https://threejs.org/)                                             |
-| Forms             | [React Hook Form](https://react-hook-form.com/), [Zod](https://zod.dev/)                                                      |
-| Icons & Haptics   | [Lucide](https://lucide.dev/), [Simple Icons](https://simpleicons.org/), [web-haptics](https://github.com/lochie/web-haptics) |
-| Runtime & Tooling | [Bun 1.5](https://bun.com/) (`check`, `lint`, `fmt`), [React Doctor](https://react.doctor/)                                   |
-| Analytics         | Vercel Analytics & Speed Insights                                                                                             |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- [Bun](https://bun.sh/) (recommended) or Node.js 18+
-
-### Local Setup
+Requires [Bun](https://bun.sh/).
 
 ```bash
 git clone https://github.com/shenmareparas/Portfolio_NextJS.git
@@ -71,58 +51,49 @@ bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
 ### Scripts
 
-| Command          | Description                                 |
-| :--------------- | :------------------------------------------ |
-| `bun dev`        | Start the local development server          |
-| `bun run build`  | Create a production build                   |
-| `bun start`      | Run the production server                   |
-| `bun fmt`        | Format source files with Bun                |
-| `bun lint`       | Lint with Bun (reads `eslint.config.mjs`)   |
-| `bun check`      | Type check with Bun (reads `tsconfig.json`) |
-| `bun run doctor` | Run React Doctor static analysis            |
-
----
+| Command          | Description                               |
+| :--------------- | :---------------------------------------- |
+| `bun dev`        | Start dev server                          |
+| `bun run build`  | Production build (`next build --webpack`) |
+| `bun start`      | Start production server                   |
+| `bun fmt`        | Format source files                       |
+| `bun check`      | Type check (`tsconfig.json`)              |
+| `bun lint`       | Lint (`eslint.config.mjs`)                |
+| `bun run doctor` | Run React Doctor audit                    |
 
 ## Project Structure
 
 ```text
-├── app/                # Next.js App Router pages, metadata routes, and global styles
-├── components/         # UI primitives, layout, home sections, Masonry gallery, and 3D Lanyard badge
-├── data/               # Portfolio content (projects, profile, experience, skills, config)
-├── hooks/              # Custom React hooks (keyboard grid nav, marquee, haptics, OS detection)
-├── lib/                # Utilities (`cn`, `copyText`) and singleton mobile haptics engine
-├── types/              # TypeScript interfaces
-├── public/             # Static assets, project media, portrait cutouts, and resume PDF
-└── next.config.ts      # Next.js configuration and HTTP security headers
+app/            App Router pages, metadata routes, and global styles
+components/     UI primitives, layout, feature sections, and 3D/WebGL views
+data/           All portfolio content and site configuration
+hooks/          Custom hooks (keyboard nav, marquee, haptics, OS detection)
+lib/            Shared helpers (`cn`, `copyText`, `haptics`)
+types/          Shared TypeScript types
+public/         Static assets, project media, portraits, and resume
 ```
-
----
 
 ## Updating Content
 
-All portfolio copy and metadata are separated from UI components under `data/`:
+Content is separated from UI components under `data/`:
 
-- `data/profile.ts` — bio, contact details, and resume link
-- `data/projects.ts` — project entries, tags, links, accent colors, and gallery media
-- `data/posts.ts` — blog post entries, section outlines, `draft` flags, and `GradientASCII` header presets
-- `data/experience.ts` & `data/education.ts` — work history, degrees, certifications, and achievements
-- `data/skills.tsx` & `data/tech-logos.tsx` — categorized skills and homepage tech stack logos
-- `data/config.ts` — site metadata, SEO keywords, and Formspree endpoint
-- `data/contact.ts` — contact page copy, response window, and message length limit
-
----
+- `data/profile.ts` — bio, contact info, resume link
+- `data/projects.ts` — project list, tags, accent colors, gallery media
+- `data/posts.ts` — blog posts, draft flags, header presets
+- `data/experience.ts`, `data/education.ts` — work history and credentials
+- `data/skills.tsx`, `data/tech-logos.tsx` — skills and tech stack icons
+- `data/config.ts`, `data/contact.ts` — site metadata, Formspree URL, contact copy
 
 ## Contact
 
-- **Email:** [shenmareparas@gmail.com](mailto:shenmareparas@gmail.com)
-- **Website:** [shenmareparas.vercel.app](https://shenmareparas.vercel.app)
-- **LinkedIn:** [linkedin.com/in/shenmareparas](https://linkedin.com/in/shenmareparas)
-- **GitHub:** [@shenmareparas](https://github.com/shenmareparas)
+- Email: [shenmareparas@gmail.com](mailto:shenmareparas@gmail.com)
+- LinkedIn: [linkedin.com/in/shenmareparas](https://linkedin.com/in/shenmareparas)
+- GitHub: [@shenmareparas](https://github.com/shenmareparas)
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+[MIT](LICENSE)
