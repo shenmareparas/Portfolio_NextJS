@@ -14,6 +14,7 @@ import { Testimonials } from "@/components/home/testimonials";
 import { testimonials } from "@/data/testimonials";
 
 import { Expertise } from "@/components/home/expertise";
+import { GitHubActivity } from "@/components/home/github-activity/github-activity";
 import { ProjectSummary } from "@/types/project";
 
 export const metadata: Metadata = {
@@ -99,6 +100,9 @@ export default function Home() {
 
       {/* Expertise Section */}
       <Expertise />
+
+      {/* GitHub Contribution Activity */}
+      <GitHubActivity />
 
       {/* Testimonials Section */}
       <Testimonials testimonials={testimonials} />

@@ -35,6 +35,7 @@ Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 ## Highlights
 
 - **Projects (`/projects`, `/projects/[slug]`):** 3D coverflow carousel for mobile apps and a masonry screenshot gallery with lightbox for desktop and web apps.
+- **GitHub Activity (`/`):** Unboxed full-width HiDPI `<canvas>` 53-week contribution grid with live data (`/api/github-contributions`), scroll-triggered diagonal wave animation, bottom-right legend, desktop hover tooltips (disabled on touch), streak/active-days summary, and replay control.
 - **Blog (`/blog`, `/blog/[slug]`):** Statically generated write-ups from `data/posts.ts` with draft filtering and per-post WebGL2 headers.
 - **3D ID Badge (`/about`, `/qr`):** Lazy-loaded Three.js lanyard with drag-to-swing and tap-to-flip physics, cached WebP textures, and mobile vCard actions.
 - **Contact (`/contact`):** Formspree-backed form with Zod validation, `Cmd/Ctrl+Enter` submit, quick-copy contact controls, and testimonial carousel.
@@ -68,13 +69,14 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Project Structure
 
 ```text
-app/            App Router pages, metadata routes, and global styles
+app/            App Router pages, API routes, metadata routes, and global styles
 components/     UI primitives, layout, feature sections, and 3D/WebGL views
 data/           All portfolio content and site configuration
 hooks/          Custom hooks (keyboard nav, marquee, haptics, OS detection)
-lib/            Shared helpers (`cn`, `copyText`, `haptics`)
+lib/            Shared helpers (`cn`, `copyText`, `haptics`, `github-contributions`)
 types/          Shared TypeScript types
 public/         Static assets, project media, portraits, and resume
+vercel.json     Skips Vercel rebuilds on docs-only (*.md, .agents/**) commits
 ```
 
 ## Updating Content

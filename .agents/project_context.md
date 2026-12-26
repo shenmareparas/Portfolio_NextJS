@@ -20,8 +20,9 @@ Overview of the architecture, file layout, design system, and key technical deta
 
 ```text
 ├── .agents/                 # AI agent rules (AGENTS.md), context (this file), and skills (react-doctor, web-haptics)
-├── app/                     # Next.js App Router pages, metadata routes, icons, and globals.css
+├── app/                     # Next.js App Router pages, API routes, metadata routes, icons, and globals.css
 │   ├── about/               # Bio, Skills, Experience, Education, Credentials, 3D Lanyard
+│   ├── api/                 # Server Route Handlers (`github-contributions`)
 │   ├── contact/             # Formspree contact form & social links
 │   ├── projects/            # Project index & dynamic [slug] detail pages
 │   └── qr/                  # Digital QR business card with 3D Lanyard
@@ -30,15 +31,15 @@ Overview of the architecture, file layout, design system, and key technical deta
 │   ├── layout/              # Header, in-flow Footer (+ footer/), ClientLayout
 │   ├── providers/           # ThemeProvider, NavigationProvider, KeyboardProvider
 │   ├── motion/              # Client-navigation-aware FadeIn
-│   ├── home/                # FeaturedProjects, TechStackLoop, Expertise, Testimonials
+│   ├── home/                # FeaturedProjects, TechStackLoop, Expertise, GitHubActivity (`github-activity/`), Testimonials
 │   ├── projects/            # ProjectCard, ProjectsClient, project-detail-parts, ProjectNavLink
 │   ├── experience/          # ExperienceTimeline
 │   ├── contact/             # ContactForm, ContactFormStatus, ContactQuickLinks, ContactMosaicPanel (Beams + testimonials)
 │   └── about/               # CredentialsSection, CertificationCard, AchievementCard, AboutLanyard, lanyard-textures
 ├── hooks/                   # useCardGridNav, useDraggableMarquee, useMobileHaptics, useScrollLock, useIsWindows, useToast
 ├── data/                    # Source of truth for content (config, contact, profile, projects, experience, education, skills, tech-logos, socials, testimonials, expertise)
-├── lib/                     # Utilities (`cn`), clipboard helper (`clipboard.ts`), and shared mobile haptics singleton (`haptics.ts`)
-├── types/                   # Shared TypeScript interfaces and types
+├── lib/                     # Utilities (`cn`), clipboard helper (`clipboard.ts`), GitHub contribution fetcher (`github-contributions.ts`), and shared mobile haptics singleton (`haptics.ts`)
+├── types/                   # Shared TypeScript interfaces and types (including `github.ts`)
 ├── next.config.ts           # Inline CSS, optimizePackageImports, security & X-Robots-Tag headers
 └── public/                  # Static assets, project screenshots, portrait cutouts, and resume PDF
 ```
@@ -53,7 +54,7 @@ Update portfolio content in `data/` rather than hardcoding in page components:
 2. **[profile.ts](../data/profile.ts)**: Name, bio blocks, email/phone, and resume PDF path.
 3. **[projects.ts](../data/projects.ts)**: 11 projects (`featured: true` highlights 3 flagship projects on the homepage). Supports `galleryLayout: "carousel" | "vertical"` (3D Coverflow for mobile; `MasonryGallery` with FLIP-zoom `<dialog>` lightbox for desktop/web), `image: "/project/<slug>/banner.webp"`, `share?: ProjectShareInfo`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` shades (`>= 4.70:1` WCAG AA contrast).
 4. **[experience.ts](../data/experience.ts)** & **[education.ts](../data/education.ts)**: Work history, degrees, certifications, and achievements.
-5. **[skills.tsx](../data/skills.tsx)** & **[tech-logos.tsx](../data/tech-logos.tsx)**: Categorized skills and 32 vector logos (`simple-icons/icons`) for `<LogoLoop />`.
+5. **[skills.tsx](../data/skills.tsx)** & **[tech-logos.tsx](../data/tech-logos.tsx)**: Categorized skills and 32 vector logos (`simple-icons/icons`) with official `hoverColor` brand colors for `<LogoLoop />`.
 6. **[socials.tsx](../data/socials.tsx)**, **[testimonials.ts](../data/testimonials.ts)**, **[expertise.ts](../data/expertise.ts)**: Social links (with optional `handle`), endorsements, and focus areas.
 
 ---
@@ -75,6 +76,7 @@ Update portfolio content in `data/` rather than hardcoding in page components:
   - **SwipeToast (`components/ui/swipe-toast.tsx`)**: Replaced the removed Radix toast UI (`components/ui/toast.tsx` and `@radix-ui/react-toast`) in `components/ui/toaster.tsx` while keeping `useToast()` unchanged (`ToastVariant` and `ToasterToast` inlined in `hooks/use-toast.ts`).
   - **WarmTooltip (`components/ui/warm-tooltip.tsx`)**: Replaced the removed Radix tooltip UI (`components/ui/tooltip.tsx` and `@radix-ui/react-tooltip`) with a shared spring-gliding portal across `<WarmTooltipGroup>`.
 - **Haptics**: `useMobileHaptics` wraps `web-haptics` via the shared singleton in `lib/haptics.ts` (touch/mobile guarded, `35ms` burst dedupe, Android `selection` calibration).
+- **GitHub Activity (`components/home/github-activity/` & `app/api/github-contributions/route.ts`)**: Unboxed, full-width HiDPI `<canvas>` 53-week contribution grid (full year across all viewports with no horizontal scrolling) mounted between `<Expertise />` and `<Testimonials />` on `/`. Server-side `lib/github-contributions.ts` reads the handle from `data/socials.tsx` and supports optional `GITHUB_TOKEN` GraphQL fetching with automatic zero-token public HTML fallback (`revalidate = 3600`, `Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400`). Fetches early via `rootMargin: "300px"`, triggers the diagonal wave animation on scroll-in (`threshold: 0.25`), disables tooltips on touch devices, right-aligns the `LESS ... MORE` legend, and stacks the `Replay` / streaks + active days / `GitHub` footer bar as 2 rows on mobile and 1 row on desktop.
 
 ---
 

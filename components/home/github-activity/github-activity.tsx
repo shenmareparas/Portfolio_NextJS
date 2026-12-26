@@ -1,0 +1,228 @@
+"use client";
+
+import { useEffect, useReducer, useRef } from "react";
+import { ArrowUpRight, RotateCcw } from "lucide-react";
+import { socials } from "@/data/socials";
+import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
+import type { GithubContributionData } from "@/types/github";
+import { ContributionCanvas } from "./contribution-canvas";
+
+type ActivityStatus = "idle" | "loading" | "ready" | "error";
+
+interface ActivityState {
+  status: ActivityStatus;
+  data: GithubContributionData | null;
+  replayKey: number;
+  inView: boolean;
+}
+
+type ActivityAction =
+  | { type: "START_LOADING" }
+  | { type: "SET_DATA"; data: GithubContributionData }
+  | { type: "SET_ERROR" }
+  | { type: "ENTER_VIEW" }
+  | { type: "REPLAY" };
+
+const INITIAL_STATE: ActivityState = {
+  status: "idle",
+  data: null,
+  replayKey: 0,
+  inView: false,
+};
+
+function reducer(state: ActivityState, action: ActivityAction): ActivityState {
+  switch (action.type) {
+    case "START_LOADING":
+      return { ...state, status: "loading" };
+    case "SET_DATA":
+      return { ...state, status: "ready", data: action.data };
+    case "SET_ERROR":
+      return { ...state, status: "error" };
+    case "ENTER_VIEW":
+      return state.inView ? state : { ...state, inView: true };
+    case "REPLAY":
+      return { ...state, inView: true, replayKey: state.replayKey + 1 };
+    default:
+      return state;
+  }
+}
+
+function getGithubFallback(): { username: string; profileUrl: string } {
+  const entry = socials.find((s) => s.name === "GitHub");
+  const profileUrl = entry?.href ?? "https://github.com/shenmareparas";
+  const username =
+    entry?.handle?.replace(/^@/, "").trim() ||
+    profileUrl.split("/").filter(Boolean).pop() ||
+    "shenmareparas";
+  return { username, profileUrl };
+}
+
+export function GitHubActivity() {
+  const [state, dispatch] = useReducer(reducer, INITIAL_STATE);
+  const sectionRef = useRef<HTMLElement>(null);
+  const hasTriggeredRef = useRef(false);
+  const haptics = useMobileHaptics();
+  const fallback = getGithubFallback();
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return undefined;
+
+    let controller: AbortController | null = null;
+
+    const load = () => {
+      if (hasTriggeredRef.current) return;
+      hasTriggeredRef.current = true;
+      dispatch({ type: "START_LOADING" });
+
+      controller = new AbortController();
+      fetch("/api/github-contributions", { signal: controller.signal })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json() as Promise<GithubContributionData>;
+        })
+        .then((data) => {
+          dispatch({ type: "SET_DATA", data });
+        })
+        .catch((error: unknown) => {
+          if (error instanceof DOMException && error.name === "AbortError") {
+            return;
+          }
+          dispatch({ type: "SET_ERROR" });
+        });
+    };
+
+    const fetchObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          fetchObserver.disconnect();
+          load();
+        }
+      },
+      { rootMargin: "300px" },
+    );
+
+    const viewObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          viewObserver.disconnect();
+          dispatch({ type: "ENTER_VIEW" });
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    fetchObserver.observe(node);
+    viewObserver.observe(node);
+
+    return () => {
+      fetchObserver.disconnect();
+      viewObserver.disconnect();
+      controller?.abort();
+    };
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-labelledby="github-activity-heading"
+      className="defer-offscreen-section container mx-auto px-4 py-12 md:py-24 lg:py-32"
+    >
+      <div className="w-full space-y-6">
+        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-8">
+          <h2
+            id="github-activity-heading"
+            className="text-3xl font-bold tracking-tighter sm:text-5xl"
+          >
+            GitHub Activity
+          </h2>
+          <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+            {state.data ? (
+              <>
+                <span className="font-mono font-semibold text-[#1a7f37] dark:text-[#39d353] tabular-nums">
+                  {state.data.totalContributions.toLocaleString("en-US")}
+                </span>{" "}
+                contributions in the past year.
+              </>
+            ) : (
+              "Consistent commits and open-source work over the past year."
+            )}
+          </p>
+        </div>
+
+        {(state.status === "idle" || state.status === "loading") && (
+          <div
+            aria-hidden="true"
+            className="w-full aspect-[16/5.2] sm:aspect-[16/3.9] md:aspect-[16/3.5] rounded-xl bg-muted/40 animate-pulse"
+          />
+        )}
+
+        {state.status === "error" && (
+          <div className="flex flex-col items-center justify-center gap-3 w-full py-12 text-center">
+            <p className="text-sm text-muted-foreground">
+              Live contribution data is temporarily unavailable.
+            </p>
+            <a
+              href={fallback.profileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => haptics.trigger("light")}
+              className="group inline-flex items-center gap-1.5 rounded-full bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary no-underline"
+            >
+              <span>View @{fallback.username} on GitHub</span>
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
+        )}
+
+        {state.status === "ready" && state.data && (
+          <div className="space-y-3">
+            <ContributionCanvas
+              data={state.data}
+              replayKey={state.replayKey}
+              isInView={state.inView}
+            />
+
+            <div className="grid grid-cols-2 md:grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-2.5 text-muted-foreground">
+              <p className="col-span-2 md:col-span-1 md:order-2 text-center font-mono text-xs tabular-nums">
+                {state.data.currentStreak}d current streak ·{" "}
+                {state.data.longestStreak}d longest · {state.data.activeDays}{" "}
+                active days
+              </p>
+
+              <button
+                type="button"
+                aria-label="Replay animation"
+                onClick={() => {
+                  haptics.trigger("selection");
+                  dispatch({ type: "REPLAY" });
+                }}
+                className="justify-self-start md:order-1 inline-flex items-center gap-1.5 rounded-full py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+              >
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Replay</span>
+              </button>
+
+              <a
+                href={state.data.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => haptics.trigger("light")}
+                className="justify-self-end md:order-3 group inline-flex items-center gap-1.5 rounded-md py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary no-underline"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
