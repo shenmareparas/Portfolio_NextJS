@@ -8,7 +8,7 @@ export interface CommandPaletteProps {
 
 export interface PaletteItem {
   id: string;
-  category: "Navigation" | "Projects" | "Actions";
+  category: "Navigation" | "Projects" | "Blog" | "Actions";
   title: string;
   subtitle?: string;
   icon: React.ComponentType<{ className?: string }>;

@@ -9,10 +9,9 @@ import { profile } from "@/data/profile";
 import { siteConfig } from "@/data/config";
 import { useToast } from "@/hooks/use-toast";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
+import { COPY_EASE, CopyCheckmark } from "@/components/ui/copy-checkmark";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/utils";
-
-const COPY_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function FooterCta() {
   const [copied, setCopied] = useState(false);
@@ -41,11 +40,6 @@ export function FooterCta() {
 
     haptic.trigger("success");
     setCopied(true);
-    toast({
-      title: "Email copied",
-      description: profile.email,
-      variant: "success",
-    });
 
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopied(false), 2200);
@@ -121,27 +115,12 @@ export function FooterCta() {
                     ease: COPY_EASE,
                   }}
                 >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
-                    aria-hidden="true"
-                  >
-                    <m.path
-                      d="M5 12.5 L10 17.5 L19 7.5"
-                      initial={reduceMotion ? false : { pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{
-                        duration: reduceMotion ? 0 : 0.28,
-                        delay: reduceMotion ? 0 : 0.05,
-                        ease: COPY_EASE,
-                      }}
-                    />
-                  </svg>
+                  <CopyCheckmark
+                    reduceMotion={reduceMotion}
+                    delay={0.05}
+                    duration={0.28}
+                    className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                  />
                   <span className="text-emerald-700 dark:text-emerald-300 font-medium">
                     Copied!
                   </span>

@@ -36,10 +36,10 @@ Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 
 - **Projects (`/projects`, `/projects/[slug]`):** 3D coverflow carousel for mobile apps and a masonry screenshot gallery with lightbox for desktop and web apps.
 - **GitHub Activity (`/`):** Unboxed full-width HiDPI `<canvas>` 53-week contribution grid with live data (`/api/github-contributions`), scroll-triggered diagonal wave animation (theme-safe redraw), bottom-right legend, `WarmTooltip` hover tooltips (disabled on touch), streak/active-days summary, and replay control.
-- **Blog (`/blog`, `/blog/[slug]`):** Statically generated write-ups from `data/posts.ts` with draft filtering, `horizon` WebGL2 ASCII headers, reading progress bar, copy-link button, sticky `Contents` sidebar (with smooth scroll-spy), zero-dependency syntax-highlighted code blocks, and `MasonryGallery` screenshot lightboxes.
+- **Blog (`/blog`, `/blog/[slug]`):** Statically generated write-ups from `data/posts.ts` with draft filtering, `horizon` WebGL2 ASCII headers, reading progress bar, animated copy-link button, sticky `Contents` sidebar (with smooth scroll-spy), zero-dependency syntax-highlighted code blocks, and theme-aware `MasonryGallery` screenshot lightboxes.
 - **3D ID Badge (`/about`, `/qr`):** Lazy-loaded Three.js lanyard with drag-to-swing and tap-to-flip physics, cached WebP textures, and mobile vCard actions.
-- **Contact (`/contact`):** Formspree-backed form with Zod validation, `Cmd/Ctrl+Enter` submit, quick-copy contact controls, and testimonial carousel.
-- **Keyboard-first navigation:** Global `Cmd/Ctrl+K` or `/` command palette, `g h/p/a/c` route chords, `t` theme toggle, and `?` shortcuts modal.
+- **Contact (`/contact`):** Formspree-backed form with Zod validation, `Cmd/Ctrl+Enter` submit, quick-copy contact controls with consistent animated checkmarks, and testimonial carousel.
+- **Keyboard-first navigation:** Grouped `Cmd/Ctrl+K` or `/` command palette (navigation, projects, blog posts, copy current page link, theme toggle, socials), `g h/p/a/c` route chords, `t` theme toggle, and `?` shortcuts modal.
 
 ## Development
 

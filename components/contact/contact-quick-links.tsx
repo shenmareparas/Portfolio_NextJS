@@ -9,11 +9,10 @@ import { RenderedIcon } from "@/components/ui/rendered-icon";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import { useToast } from "@/hooks/use-toast";
 import { copyText } from "@/lib/clipboard";
+import { COPY_EASE, CopyCheckmark } from "@/components/ui/copy-checkmark";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import { cn } from "@/lib/utils";
-
-const COPY_EASE = [0.22, 1, 0.36, 1] as const;
 
 export function ContactQuickLinks() {
   const [copied, setCopied] = useState(false);
@@ -42,11 +41,6 @@ export function ContactQuickLinks() {
 
     haptic.trigger("success");
     setCopied(true);
-    toast({
-      title: "Email copied",
-      description: profile.email,
-      variant: "success",
-    });
 
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setCopied(false), 2000);
@@ -57,8 +51,10 @@ export function ContactQuickLinks() {
       <div className="flex flex-wrap items-center gap-2.5 text-sm">
         <div
           className={cn(
-            "inline-flex h-10 max-w-full items-center overflow-hidden rounded-xl border border-border/70 bg-muted/25 transition-[border-color,background-color] duration-200 hover:border-foreground/20 hover:bg-muted/45",
-            copied && "border-emerald-500/45 bg-emerald-500/10",
+            "inline-flex h-10 max-w-full items-center overflow-hidden rounded-xl border transition-[border-color,background-color] duration-200",
+            copied
+              ? "border-emerald-500/45 bg-emerald-500/10"
+              : "border-border/70 bg-muted/25 hover:border-foreground/20 hover:bg-muted/45",
           )}
         >
           <a
@@ -85,43 +81,19 @@ export function ContactQuickLinks() {
               onClick={handleCopyEmail}
               aria-label="Copy email address"
               className={cn(
-                "inline-flex h-full w-10 shrink-0 items-center justify-center border-l border-border/60 text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary cursor-pointer",
-                copied &&
-                  "border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
+                "inline-flex h-full w-10 shrink-0 items-center justify-center border-l transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary cursor-pointer",
+                copied
+                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/15 dark:text-emerald-400"
+                  : "border-border/60 text-muted-foreground hover:bg-muted/80 hover:text-foreground",
               )}
             >
               <AnimatePresence mode="wait" initial={false}>
                 {copied ? (
-                  <m.svg
+                  <CopyCheckmark
                     key="check"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-3.5 w-3.5"
-                    aria-hidden="true"
-                    initial={reduceMotion ? false : { scale: 0.7, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={
-                      reduceMotion ? { opacity: 0 } : { scale: 0.7, opacity: 0 }
-                    }
-                    transition={{
-                      duration: reduceMotion ? 0 : 0.18,
-                      ease: COPY_EASE,
-                    }}
-                  >
-                    <m.path
-                      d="M5 12.5 L10 17.5 L19 7.5"
-                      initial={reduceMotion ? false : { pathLength: 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{
-                        duration: reduceMotion ? 0 : 0.24,
-                        ease: COPY_EASE,
-                      }}
-                    />
-                  </m.svg>
+                    reduceMotion={reduceMotion}
+                    delay={0}
+                  />
                 ) : (
                   <m.span
                     key="copy"

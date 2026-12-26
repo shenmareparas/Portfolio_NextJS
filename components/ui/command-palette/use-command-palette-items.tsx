@@ -5,12 +5,15 @@ import { useRouter } from "next/navigation";
 import {
   Home,
   FolderCode,
+  BookOpen,
+  FileText,
   User,
   Send,
   QrCode,
   Moon,
   Sun,
   Mail,
+  Link2,
   FileDown,
   Github,
   Linkedin,
@@ -20,6 +23,7 @@ import {
 import { siGoogleplay, siX } from "simple-icons/icons";
 import { SimpleIconComponent } from "@/components/ui/simple-icon";
 import { projects } from "@/data/projects";
+import { posts } from "@/data/posts";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import { PaletteItem } from "./types";
@@ -38,6 +42,7 @@ interface PaletteItemsConfig {
   toggleTheme: () => void;
   copyEmail: () => void;
   copyPhone: () => void;
+  copyCurrentUrl: () => void;
   onOpenShortcuts?: () => void;
 }
 
@@ -47,10 +52,15 @@ export function useCommandPaletteItems({
   toggleTheme,
   copyEmail,
   copyPhone,
+  copyCurrentUrl,
   onOpenShortcuts,
 }: PaletteItemsConfig): PaletteItem[] {
   return useMemo(() => {
     const isDark = resolvedTheme === "dark";
+    const playStore = socials.find((s) => s.name === "Play Store");
+    const xSocial = socials.find((s) => s.name.startsWith("X"));
+    const github = socials.find((s) => s.name === "GitHub");
+    const linkedin = socials.find((s) => s.name === "LinkedIn");
 
     const navItems: PaletteItem[] = [
       {
@@ -72,6 +82,15 @@ export function useCommandPaletteItems({
         badge: "g p",
         keywords: ["projects", "apps", "work", "portfolio", "code"],
         onSelect: () => router.push("/projects"),
+      },
+      {
+        id: "nav-blog",
+        category: "Navigation",
+        title: "Blog",
+        subtitle: "Notes, deep dives, and engineering write-ups",
+        icon: BookOpen,
+        keywords: ["blog", "posts", "articles", "writing", "notes", "read"],
+        onSelect: () => router.push("/blog"),
       },
       {
         id: "nav-about",
@@ -122,6 +141,17 @@ export function useCommandPaletteItems({
       onSelect: () => router.push(`/projects/${p.slug}`),
     }));
 
+    const blogItems: PaletteItem[] = posts.map((post) => ({
+      id: `blog-${post.slug}`,
+      category: "Blog",
+      title: post.title,
+      subtitle: post.description,
+      icon: FileText,
+      badge: post.draft ? "Draft" : post.readingTime,
+      keywords: ["blog", "post", "article", "read", ...post.tags],
+      onSelect: () => router.push(`/blog/${post.slug}`),
+    }));
+
     const actionItems: PaletteItem[] = [
       {
         id: "act-theme",
@@ -143,6 +173,15 @@ export function useCommandPaletteItems({
           "switch",
         ],
         onSelect: toggleTheme,
+      },
+      {
+        id: "act-copy-url",
+        category: "Actions",
+        title: "Copy Current Page Link",
+        subtitle: "Copy this page's URL to clipboard",
+        icon: Link2,
+        keywords: ["copy link", "url", "share", "permalink", "link", "page"],
+        onSelect: copyCurrentUrl,
       },
       {
         id: "act-email",
@@ -179,62 +218,66 @@ export function useCommandPaletteItems({
         keywords: ["resume", "cv", "pdf", "download resume", "experience"],
         onSelect: () => window.open(profile.resumeLink, "_blank"),
       },
-      {
-        id: "act-playstore",
-        category: "Actions",
-        title: "Open Google Play Store Profile",
-        subtitle: "Developer profile & Android apps",
-        icon: GooglePlayIcon,
-        keywords: [
-          "google play",
-          "play store",
-          "playstore",
-          "android",
-          "apps",
-          "developer",
-          "google",
-        ],
-        onSelect: () =>
-          window.open(
-            socials.find((s) => s.name === "Play Store")?.href ||
-              "https://play.google.com/store/apps/dev?id=5625933656259473047",
-            "_blank",
-          ),
-      },
-      {
-        id: "act-x",
-        category: "Actions",
-        title: "Open X Profile",
-        subtitle: "x.com/parasshenmare",
-        icon: XIcon,
-        keywords: ["x", "twitter", "tweet", "social", "profile"],
-        onSelect: () =>
-          window.open(
-            socials.find((s) => s.name.startsWith("X"))?.href ||
-              "https://x.com/parasshenmare",
-            "_blank",
-          ),
-      },
-      {
-        id: "act-github",
-        category: "Actions",
-        title: "Open GitHub Profile",
-        subtitle: "github.com/shenmareparas",
-        icon: Github,
-        keywords: ["github", "git", "code", "repo", "source"],
-        onSelect: () =>
-          window.open("https://github.com/shenmareparas", "_blank"),
-      },
-      {
-        id: "act-linkedin",
-        category: "Actions",
-        title: "Open LinkedIn Profile",
-        subtitle: "linkedin.com/in/shenmareparas",
-        icon: Linkedin,
-        keywords: ["linkedin", "social", "network", "connect"],
-        onSelect: () =>
-          window.open("https://www.linkedin.com/in/shenmareparas", "_blank"),
-      },
+      ...(playStore
+        ? [
+            {
+              id: "act-playstore",
+              category: "Actions" as const,
+              title: "Open Google Play Store Profile",
+              subtitle: "Developer profile & Android apps",
+              icon: GooglePlayIcon,
+              keywords: [
+                "google play",
+                "play store",
+                "playstore",
+                "android",
+                "apps",
+                "developer",
+                "google",
+              ],
+              onSelect: () => window.open(playStore.href, "_blank"),
+            },
+          ]
+        : []),
+      ...(xSocial
+        ? [
+            {
+              id: "act-x",
+              category: "Actions" as const,
+              title: "Open X Profile",
+              subtitle: xSocial.handle,
+              icon: XIcon,
+              keywords: ["x", "twitter", "tweet", "social", "profile"],
+              onSelect: () => window.open(xSocial.href, "_blank"),
+            },
+          ]
+        : []),
+      ...(github
+        ? [
+            {
+              id: "act-github",
+              category: "Actions" as const,
+              title: "Open GitHub Profile",
+              subtitle: github.handle,
+              icon: Github,
+              keywords: ["github", "git", "code", "repo", "source"],
+              onSelect: () => window.open(github.href, "_blank"),
+            },
+          ]
+        : []),
+      ...(linkedin
+        ? [
+            {
+              id: "act-linkedin",
+              category: "Actions" as const,
+              title: "Open LinkedIn Profile",
+              subtitle: linkedin.handle,
+              icon: Linkedin,
+              keywords: ["linkedin", "social", "network", "connect"],
+              onSelect: () => window.open(linkedin.href, "_blank"),
+            },
+          ]
+        : []),
       {
         id: "act-shortcuts",
         category: "Actions",
@@ -255,13 +298,14 @@ export function useCommandPaletteItems({
       },
     ];
 
-    return [...navItems, ...projectItems, ...actionItems];
+    return [...navItems, ...projectItems, ...blogItems, ...actionItems];
   }, [
     resolvedTheme,
     router,
     toggleTheme,
     copyEmail,
     copyPhone,
+    copyCurrentUrl,
     onOpenShortcuts,
   ]);
 }

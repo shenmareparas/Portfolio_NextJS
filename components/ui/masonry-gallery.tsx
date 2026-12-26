@@ -72,8 +72,8 @@ export function MasonryGallery({
         gap={12}
         radius={12}
         animateFrom="bottom"
-        hoverEffect="lift"
-        focusOnHover
+        hoverEffect="none"
+        focusOnHover={false}
         captions="none"
         lightbox
         draggable

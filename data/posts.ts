@@ -228,7 +228,11 @@ return (
         ],
         images: [
           {
-            src: "/blog/fast-accessible-nextjs-portfolio/lighthouse-mobile.webp",
+            src: {
+              light:
+                "/blog/fast-accessible-nextjs-portfolio/lighthouse-mobile.webp",
+              dark: "/blog/fast-accessible-nextjs-portfolio/lighthouse-mobile-dark.webp",
+            },
             alt: "Mobile Lighthouse report showing 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO, 2/2 Agentic Browsing, 1.1s FCP, 1.1s LCP, 30ms TBT, 0 CLS, and 1.3s Speed Index.",
             width: 2000,
             height: 1577,
@@ -236,7 +240,11 @@ return (
               "Mobile Lighthouse: 100 across all four categories, 1.1 s LCP, 0 CLS.",
           },
           {
-            src: "/blog/fast-accessible-nextjs-portfolio/lighthouse-desktop.webp",
+            src: {
+              light:
+                "/blog/fast-accessible-nextjs-portfolio/lighthouse-desktop.webp",
+              dark: "/blog/fast-accessible-nextjs-portfolio/lighthouse-desktop-dark.webp",
+            },
             alt: "Desktop Lighthouse report showing 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO, 2/2 Agentic Browsing, 0.3s FCP, 0.3s LCP, 20ms TBT, 0 CLS, and 0.6s Speed Index.",
             width: 2000,
             height: 1571,

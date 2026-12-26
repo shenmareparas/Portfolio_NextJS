@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import type React from "react";
 import { ArrowRight, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -170,16 +170,33 @@ export function CommandPaletteResults({
           No matching results found for &ldquo;{query}&rdquo;
         </div>
       ) : (
-        filteredItems.map((item, index) => (
-          <CommandPaletteItemRow
-            key={item.id}
-            item={item}
-            index={index}
-            isSelected={index === selectedIndex}
-            onSelect={() => onSelectItem(item)}
-            onHover={() => onHoverIndex(index)}
-          />
-        ))
+        filteredItems.map((item, index) => {
+          const prevCategory =
+            index > 0 ? filteredItems[index - 1]?.category : undefined;
+          const showHeading = item.category !== prevCategory;
+          return (
+            <Fragment key={item.id}>
+              {showHeading && (
+                <div
+                  role="presentation"
+                  className={cn(
+                    "px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground",
+                    index === 0 ? "pt-1" : "pt-3",
+                  )}
+                >
+                  {item.category}
+                </div>
+              )}
+              <CommandPaletteItemRow
+                item={item}
+                index={index}
+                isSelected={index === selectedIndex}
+                onSelect={() => onSelectItem(item)}
+                onHover={() => onHoverIndex(index)}
+              />
+            </Fragment>
+          );
+        })
       )}
     </div>
   );
@@ -225,7 +242,7 @@ export function CommandPaletteHeader({
       className="flex items-center gap-3 border-b border-border px-4 py-3.5 cursor-text"
     >
       <label htmlFor="command-palette-input" className="sr-only">
-        Search commands and projects
+        Search commands, projects, and blog posts
       </label>
       <Search
         className="h-5 w-5 text-muted-foreground shrink-0"
@@ -235,13 +252,13 @@ export function CommandPaletteHeader({
         id="command-palette-input"
         ref={inputRef}
         value={query}
-        aria-label="Search commands and projects"
+        aria-label="Search commands, projects, and blog posts"
         aria-activedescendant={
           activeItemId ? `command-item-${activeItemId}` : undefined
         }
         onChange={(e) => onQueryChange(e.target.value)}
         onKeyDown={onKeyDown}
-        placeholder="Type a command or search projects..."
+        placeholder="Type a command or search..."
         className="w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none"
         aria-autocomplete="list"
         aria-controls="command-palette-results"

@@ -1,4 +1,5 @@
 import type { GradientASCIIShape } from "@/components/ui/gradient-ascii/gradient-ascii-shaders";
+import type { GalleryItem } from "@/types/project";
 
 export interface BlogHeaderConfig {
   shape?: GradientASCIIShape;
@@ -15,7 +16,7 @@ export interface BlogCodeBlock {
 }
 
 export interface BlogImage {
-  src: string;
+  src: GalleryItem;
   alt: string;
   width: number;
   height: number;

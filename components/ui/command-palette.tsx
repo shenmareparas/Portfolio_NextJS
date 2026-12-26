@@ -9,6 +9,7 @@ import { profile } from "@/data/profile";
 import { useToast } from "@/hooks/use-toast";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { setGlobalKeyboardNav } from "@/hooks/use-card-grid-nav";
+import { copyText } from "@/lib/clipboard";
 import { CommandPaletteProps, PaletteItem } from "./command-palette/types";
 import { useCommandPaletteItems } from "./command-palette/use-command-palette-items";
 import { useCommandPaletteHoverScroll } from "./command-palette/use-command-palette-hover-scroll";
@@ -58,19 +59,55 @@ function CommandPaletteModal({
     }
   }, [resolvedTheme, setTheme]);
 
-  const copyEmail = useCallback(() => {
-    navigator.clipboard.writeText(profile.email);
+  const copyEmail = useCallback(async () => {
+    const ok = await copyText(profile.email);
+    if (!ok) {
+      toast({
+        title: "Copy failed",
+        description: `Reach me directly at ${profile.email}`,
+        variant: "destructive",
+      });
+      return;
+    }
     toast({
       title: "Email copied",
       description: `${profile.email} copied to clipboard.`,
+      variant: "success",
     });
   }, [toast]);
 
-  const copyPhone = useCallback(() => {
-    navigator.clipboard.writeText(profile.phone);
+  const copyPhone = useCallback(async () => {
+    const ok = await copyText(profile.phone);
+    if (!ok) {
+      toast({
+        title: "Copy failed",
+        description: `Reach me directly at ${profile.phone}`,
+        variant: "destructive",
+      });
+      return;
+    }
     toast({
       title: "Phone number copied",
       description: `${profile.phone} copied to clipboard.`,
+      variant: "success",
+    });
+  }, [toast]);
+
+  const copyCurrentUrl = useCallback(async () => {
+    const url = typeof window !== "undefined" ? window.location.href : "";
+    const ok = url ? await copyText(url) : false;
+    if (!ok) {
+      toast({
+        title: "Copy failed",
+        description: "Unable to copy the current page link.",
+        variant: "destructive",
+      });
+      return;
+    }
+    toast({
+      title: "Link copied",
+      description: "Current page URL copied to clipboard.",
+      variant: "success",
     });
   }, [toast]);
 
@@ -80,6 +117,7 @@ function CommandPaletteModal({
     toggleTheme,
     copyEmail,
     copyPhone,
+    copyCurrentUrl,
     onOpenShortcuts,
   });
 
