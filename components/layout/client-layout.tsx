@@ -20,6 +20,8 @@ export function ClientLayout({
   const isQrPage = pathname === "/qr";
   const isProjectDetailPage =
     pathname.startsWith("/projects/") && pathname !== "/projects";
+  const isBlogDetailPage =
+    pathname.startsWith("/blog/") && pathname !== "/blog";
 
   if (isQrPage) {
     return (
@@ -54,7 +56,7 @@ export function ClientLayout({
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-1 flex flex-col pt-16 focus:outline-none"
+        className={`flex-1 flex flex-col focus:outline-none ${isBlogDetailPage ? "" : "pt-16"}`}
       >
         {children}
       </main>

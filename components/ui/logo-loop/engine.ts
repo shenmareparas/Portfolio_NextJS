@@ -96,12 +96,12 @@ export const createEngine = (
 
   const clearItems = () => {
     for (const it of st.items) {
-      it.el.style.transform = "";
-      it.el.style.opacity = "";
-      it.el.style.visibility = "";
-      it.el.style.zIndex = "";
-      if (it.content) it.content.style.transform = "";
-      if (it.tip) it.tip.style.transform = "";
+      if (it.t) it.el.style.transform = "";
+      if (it.o) it.el.style.opacity = "";
+      if (it.v) it.el.style.visibility = "";
+      if (it.z) it.el.style.zIndex = "";
+      if (it.s && it.content) it.content.style.transform = "";
+      if (it.p && it.tip) it.tip.style.transform = "";
       it.t = it.o = it.v = it.z = it.s = it.p = "";
     }
   };
@@ -258,7 +258,9 @@ export const createEngine = (
     } else if (root.style.height) {
       root.style.height = "";
     }
-    track.style.transform = "none";
+    if (track.style.transform && track.style.transform !== "none") {
+      track.style.transform = "none";
+    }
     clearItems();
     const rootRect = root.getBoundingClientRect();
     const k = root.offsetWidth ? rootRect.width / root.offsetWidth || 1 : 1;

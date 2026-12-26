@@ -28,6 +28,7 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 
 ## Features
 
+- **Blog & Engineering Write-ups**: Dedicated `/blog` index and statically generated `/blog/[slug]` pages driven by `data/posts.ts` (with `draft` flag support for unpublished outlines and automatic sitemap filtering). Each post features a full-screen edge-to-edge WebGL2 `<GradientASCII />` header extending behind the frosted navbar (`min-h-svh`, theme-aware `lightMode`, cursor scramble + click wave effects, and per-post shape/palette presets).
 - **Project Showcases**: Dedicated `/projects` index and `/projects/[slug]` detail pages with two layout modes: a 3D Coverflow phone carousel for mobile apps and a single-column Masonry screenshot gallery (`lift` hover, spotlight dimming, drag-to-reorder, and FLIP-zoom `<dialog>` lightbox) for desktop and web apps, plus direct haptic-enabled Previous/Next project navigation.
 - **Interactive 3D Developer Badge**: Physics-driven Three.js `<Lanyard />` ID badge on `/about` and `/qr` (lazy-loaded and isolated from the main bundle) with a B&W cutout portrait, embossed strap pattern, phone/email contact details on the back, and drag-to-swing / tap-to-flip interactions. Layered above content (`z-20`) at full viewport height so dragging never clips.
 - **Command Palette & Keyboard Navigation**: Global `Cmd+K` / `Ctrl+K` / `/` search palette (compact icon + shortcut badge trigger in header) for jumping to pages, projects, and actions, plus Vim-style chords (`g h`, `g p`, `g a`, `g c`), numeric shortcuts (`1`–`4`), theme toggle (`t`), and a shortcuts modal (`?`).
@@ -107,6 +108,7 @@ All portfolio copy and metadata are separated from UI components under `data/`:
 
 - `data/profile.ts` — bio, contact details, and resume link
 - `data/projects.ts` — project entries, tags, links, accent colors, and gallery media
+- `data/posts.ts` — blog post entries, section outlines, `draft` flags, and `GradientASCII` header presets
 - `data/experience.ts` & `data/education.ts` — work history, degrees, certifications, and achievements
 - `data/skills.tsx` & `data/tech-logos.tsx` — categorized skills and homepage tech stack logos
 - `data/config.ts` — site metadata, SEO keywords, and Formspree endpoint
@@ -120,3 +122,7 @@ All portfolio copy and metadata are separated from UI components under `data/`:
 - **Website:** [shenmareparas.vercel.app](https://shenmareparas.vercel.app)
 - **LinkedIn:** [linkedin.com/in/shenmareparas](https://linkedin.com/in/shenmareparas)
 - **GitHub:** [@shenmareparas](https://github.com/shenmareparas)
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

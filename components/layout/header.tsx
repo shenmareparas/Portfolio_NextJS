@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { cn } from "@/lib/utils";
-import { Home, FolderCode, User, Send, Search } from "lucide-react";
+import { Home, FolderCode, BookOpen, User, Send, Search } from "lucide-react";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import { useKeyboard } from "@/components/providers/keyboard-provider";
 import { useIsMac, useIsMobile } from "@/hooks/use-is-windows";
@@ -13,6 +13,7 @@ import { WarmTooltip } from "@/components/ui/warm-tooltip";
 const navItems = [
   { name: "Home", href: "/", icon: Home },
   { name: "Projects", href: "/projects", icon: FolderCode },
+  { name: "Blog", href: "/blog", icon: BookOpen },
   { name: "About", href: "/about", icon: User },
   { name: "Contact", href: "/contact", icon: Send },
 ];
@@ -47,7 +48,11 @@ export function Header() {
             className="hidden md:flex items-center gap-2 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           >
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
 
               const handleClick = (e: React.MouseEvent) => {
                 if (isActive) {
@@ -115,7 +120,11 @@ export function Header() {
           <div className="flex items-center justify-around h-16 px-2">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href ||
+                    pathname.startsWith(`${item.href}/`);
 
               const handleClick = (e: React.MouseEvent) => {
                 haptic.trigger(isActive ? "light" : "selection");

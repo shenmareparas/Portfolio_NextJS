@@ -25,6 +25,7 @@ interface FooterProps {
 const PRIMARY_LINKS = [
   { name: "Home", href: "/", chord: "g h" },
   { name: "Projects", href: "/projects", chord: "g p" },
+  { name: "Blog", href: "/blog", chord: "" },
   { name: "About", href: "/about", chord: "g a" },
   { name: "Contact", href: "/contact", chord: "g c" },
 ] as const;

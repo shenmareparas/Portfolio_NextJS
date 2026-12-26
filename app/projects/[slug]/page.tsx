@@ -132,10 +132,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <FadeIn>
             <BackButton
               href="/projects"
-              className="inline-flex items-center text-sm text-muted-foreground hover:text-primary transition-colors"
+              className="group inline-flex w-fit items-center gap-2 rounded-md py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" /> Back to
-              Projects
+              <ArrowLeft
+                className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
+                aria-hidden="true"
+              />
+              <span className="underline-offset-4 group-hover:underline">
+                Back to Projects
+              </span>
             </BackButton>
           </FadeIn>
 

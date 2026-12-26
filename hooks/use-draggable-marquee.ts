@@ -70,7 +70,9 @@ export function useDraggableMarquee({
       }
     };
 
-    measure();
+    if (typeof ResizeObserver === "undefined") {
+      measure();
+    }
 
     const frame = (now: number) => {
       if (!lastTime) lastTime = now;

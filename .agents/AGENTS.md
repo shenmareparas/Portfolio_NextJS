@@ -15,7 +15,10 @@ Development guidelines, constraints, and conventions for AI agents working on th
 ## Data & Types
 
 - Do NOT hardcode personal details, experience, education, or project lists in page components — always read from `data/`.
-- Keep shared TypeScript interfaces and types in `types/` (`ProjectSummary`, `ProjectShareInfo`, `ExpertiseItem`, etc.).
+- Keep shared TypeScript interfaces and types in `types/` (`ProjectSummary`, `ProjectShareInfo`, `ExpertiseItem`, `BlogPost`, `BlogHeaderConfig`, etc.).
+- Blog conventions in [posts.ts](../data/posts.ts):
+  - `draft?: boolean` controls the `Draft` badge and excludes unpublished posts from `app/sitemap.ts`.
+  - Optional `header?: BlogHeaderConfig` configures each post's `GradientASCII` hero (`shape`, `colors`, `characters`, `variation`).
 - Project conventions in [projects.ts](../data/projects.ts):
   - `featured?: boolean` controls the 3 homepage featured cards; pass trimmed `ProjectSummary[]` from Server Components.
   - `image: "/project/<slug>/banner.webp"`, `galleryLayout: "carousel" | "vertical"`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` (`>= 4.70:1` WCAG AA).
@@ -45,10 +48,12 @@ Development guidelines, constraints, and conventions for AI agents working on th
 9. **Accessible Semantics**: Never attach click/key/drag handlers as JSX props on static elements (register drag listeners in `useEffect`). Keep `<input>` font sizes `>= 16px` on mobile, pair `aria-expanded`/`aria-controls` with `inert` on collapsed disclosures, use `aria-keyshortcuts` + `aria-hidden="true"` on shortcut `<kbd>` badges, and scope `PortraitLock` to touch devices.
 10. **Global Link Styling & `<Button asChild>`**: Enforce `a { text-decoration: none; }` globally and avoid importing third-party CSS that pollutes base anchors. Always use `<Button asChild>` rather than nesting `<Button>` inside `<Link>`.
 11. **Zod 4 (`zod/mini`)**: Use top-level format builders (`z.email()`, `z.uuid()`, `z.iso.date()`) instead of chained methods on `z.string()`.
-12. **Lazy-Loaded Heavy UI**: Keep `CommandPalette`, `KeyboardShortcutsDialog`, `CoverflowCarousel`, `MasonryGallery`, `Lanyard`, and `Beams` loaded via `next/dynamic(..., { ssr: false })`.
+12. **Lazy-Loaded Heavy UI**: Keep `CommandPalette`, `KeyboardShortcutsDialog`, `CoverflowCarousel`, `MasonryGallery`, `Lanyard`, `Beams`, and `GradientASCII` loaded via `next/dynamic(..., { ssr: false })`.
 
 - When using `<Beams />` in `lightMode`, always keep `color="#ffffff"` so the shader's luminance drives `uInk` properly (dark `color` crushes beam alpha).
-- On `/qr`, keep outer wrapper, hero spacer, `<main>`, and lanyard wrapper matched on `svh` (`min-h-svh` / `h-[100svh]`, `w-full` not `w-screen`) so mobile browser-chrome collapse/expand never causes scroll-time spacing jitter or flicker.
+- On `/qr` and `/blog/[slug]`, keep full-screen hero layouts matched on `svh` (`min-h-svh` / `h-[100svh]`, `w-full` not `w-screen`) and clear the fixed mobile bottom nav with `env(safe-area-inset-bottom,0px)` so mobile browser-chrome collapse/expand never causes jitter or hides cues.
+- Back links on `/projects/[slug]` and `/blog/[slug]` share the minimal inline style (`group inline-flex w-fit items-center gap-2 rounded-md`, arrow slide on hover, `underline-offset-4 group-hover:underline`) without boxed pill chrome.
+- Avoid mount-time forced reflows: guard redundant inline style resets before layout reads in `LogoLoop` (`components/ui/logo-loop/engine.ts`) and defer initial marquee measurement to `ResizeObserver` in `useDraggableMarquee` (`hooks/use-draggable-marquee.ts`).
 
 13. **Off-Screen Deferral & Reduced Motion**: Apply `.defer-offscreen-section` to heavy below-the-fold sections, cap `Marquee` at `repeat={2}` with `inert` on the clone, and scope `@media (prefers-reduced-motion: reduce)` per animation.
 14. **Next.js Config**: Maintain `experimental.inlineCss: true`, security headers, and `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` in `next.config.ts`. Keep canonical URLs consistent across `app/layout.tsx`, routes, and `app/sitemap.ts`.
