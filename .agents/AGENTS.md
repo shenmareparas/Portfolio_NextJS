@@ -6,6 +6,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
 
 1. **Framework**: Next.js 16 (App Router), React 19, TypeScript, and Bun.
 2. **Styling**: Tailwind CSS v4 (CSS variables and utility classes; avoid Tailwind v3 config patterns). Light `--muted-foreground` is `#636363` and dark is `#a3a3a3`; avoid low-opacity modifiers on readable text so WCAG AA `>= 4.5:1` contrast holds.
+   - **Corner Radius Scale**: Use `rounded-xl` (12px) for primary cards, panels, dialogs, buttons, inputs, textareas, focus rings, and masonry items (`radius={12}`); `rounded-lg` (8px) for nested 32–36px icon tiles; `rounded-md` (6px) for micro badges/`<kbd>`; and `rounded-full` for circles, pills, and progress tracks.
 3. **Animations**: Always import `m`, `AnimatePresence`, and hooks from `framer-motion` (never `motion/react`) for `<LazyMotion strict>` compatibility. Reuse `lucide-react` rather than installing extra icon packages.
 4. **Haptics**: Use `@/hooks/use-mobile-haptics` in Client Components, `HapticSlot` (`@/components/ui/haptic-slot`) for Server Component `<Button asChild>` links, and `triggerMobileHaptic()` in imperative engines. Refer to [web-haptics SKILL.md](skills/web-haptics/SKILL.md).
 5. **UI Components**: Build on Shadcn/Radix primitives in `components/ui/`. Do not reintroduce removed Radix toast/tooltip files (`components/ui/toast.tsx`, `components/ui/tooltip.tsx`).
@@ -44,6 +45,9 @@ Development guidelines, constraints, and conventions for AI agents working on th
 9. **Accessible Semantics**: Never attach click/key/drag handlers as JSX props on static elements (register drag listeners in `useEffect`). Keep `<input>` font sizes `>= 16px` on mobile, pair `aria-expanded`/`aria-controls` with `inert` on collapsed disclosures, use `aria-keyshortcuts` + `aria-hidden="true"` on shortcut `<kbd>` badges, and scope `PortraitLock` to touch devices.
 10. **Global Link Styling & `<Button asChild>`**: Enforce `a { text-decoration: none; }` globally and avoid importing third-party CSS that pollutes base anchors. Always use `<Button asChild>` rather than nesting `<Button>` inside `<Link>`.
 11. **Zod 4 (`zod/mini`)**: Use top-level format builders (`z.email()`, `z.uuid()`, `z.iso.date()`) instead of chained methods on `z.string()`.
-12. **Lazy-Loaded Heavy UI**: Keep `CommandPalette`, `KeyboardShortcutsDialog`, `CoverflowCarousel`, `MasonryGallery`, and `Lanyard` loaded via `next/dynamic(..., { ssr: false })`.
+12. **Lazy-Loaded Heavy UI**: Keep `CommandPalette`, `KeyboardShortcutsDialog`, `CoverflowCarousel`, `MasonryGallery`, `Lanyard`, and `Beams` loaded via `next/dynamic(..., { ssr: false })`.
+
+- When using `<Beams />` in `lightMode`, always keep `color="#ffffff"` so the shader's luminance drives `uInk` properly (dark `color` crushes beam alpha).
+
 13. **Off-Screen Deferral & Reduced Motion**: Apply `.defer-offscreen-section` to heavy below-the-fold sections, cap `Marquee` at `repeat={2}` with `inert` on the clone, and scope `@media (prefers-reduced-motion: reduce)` per animation.
 14. **Next.js Config**: Maintain `experimental.inlineCss: true`, security headers, and `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` in `next.config.ts`. Keep canonical URLs consistent across `app/layout.tsx`, routes, and `app/sitemap.ts`.

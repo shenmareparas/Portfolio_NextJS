@@ -202,7 +202,7 @@ function CommandPaletteModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.96, y: -8 }}
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-xl max-h-[70vh] flex flex-col rounded-2xl border border-border bg-card shadow-2xl overflow-hidden overscroll-contain"
+        className="relative z-10 w-full max-w-xl max-h-[70vh] flex flex-col rounded-xl border border-border bg-card shadow-2xl overflow-hidden overscroll-contain"
       >
         <CommandPaletteHeader
           inputRef={inputRef}

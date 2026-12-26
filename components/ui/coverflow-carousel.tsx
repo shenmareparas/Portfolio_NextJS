@@ -246,7 +246,7 @@ export function CoverflowCarousel({
       role="region"
       aria-label="App screenshots coverflow (Use Left/Right arrow keys to navigate)"
       className={cn(
-        "relative w-full max-w-6xl mx-auto py-12 xl:flex xl:flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-3xl",
+        "relative w-full max-w-6xl mx-auto py-12 xl:flex xl:flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-xl",
         className,
       )}
     >

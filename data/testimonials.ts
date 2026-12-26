@@ -27,7 +27,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Han 1970",
-    project: "AI Chess",
+    project: "Chess",
     platform: "Google Play Store",
     stars: 5,
     content:
@@ -35,7 +35,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Siddhesh Gadewar",
-    project: "AI Chess",
+    project: "Chess",
     platform: "Google Play Store",
     stars: 5,
     content:
@@ -50,7 +50,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Trish Young",
-    project: "AI Chess",
+    project: "Chess",
     platform: "Google Play Store",
     stars: 5,
     content:
@@ -58,7 +58,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Rhyan Cadornigara",
-    project: "AI Chess",
+    project: "Chess",
     platform: "Google Play Store",
     stars: 5,
     content:
@@ -66,7 +66,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     name: "Ezio 1544",
-    project: "AI Chess",
+    project: "Chess",
     platform: "Google Play Store",
     stars: 5,
     content:

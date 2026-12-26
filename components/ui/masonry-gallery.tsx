@@ -62,7 +62,7 @@ export function MasonryGallery({
         columns={1}
         columnWidth={240}
         gap={12}
-        radius={18}
+        radius={12}
         animateFrom="bottom"
         hoverEffect="lift"
         focusOnHover

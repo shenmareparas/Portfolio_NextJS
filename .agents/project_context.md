@@ -26,18 +26,18 @@ Overview of the architecture, file layout, design system, and key technical deta
 │   ├── projects/            # Project index & dynamic [slug] detail pages
 │   └── qr/                  # Digital QR business card with 3D Lanyard
 ├── components/
-│   ├── ui/                  # Reusable primitives & custom widgets (Button, FoldSend, SwipeToast, Toaster, WarmTooltip, CommandPalette, KeyboardShortcutsDialog, Preloader, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel, MasonryGallery, Masonry, Lanyard, LogoLoop)
+│   ├── ui/                  # Reusable primitives & custom widgets (Button, FoldSend, SwipeToast, Toaster, WarmTooltip, CommandPalette, KeyboardShortcutsDialog, Preloader, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel, MasonryGallery, Masonry, Lanyard, Beams, LogoLoop)
 │   ├── layout/              # Header, in-flow Footer (+ footer/), ClientLayout
 │   ├── providers/           # ThemeProvider, NavigationProvider, KeyboardProvider
 │   ├── motion/              # Client-navigation-aware FadeIn
 │   ├── home/                # FeaturedProjects, TechStackLoop, Expertise, Testimonials
 │   ├── projects/            # ProjectCard, ProjectsClient, project-detail-parts
 │   ├── experience/          # ExperienceTimeline
-│   ├── contact/             # ContactForm, ContactCard
+│   ├── contact/             # ContactForm, ContactFormStatus, ContactQuickLinks, ContactMosaicPanel (Beams + testimonials)
 │   └── about/               # CredentialsSection, CertificationCard, AchievementCard, AboutLanyard, lanyard-textures
 ├── hooks/                   # useCardGridNav, useDraggableMarquee, useMobileHaptics, useScrollLock, useIsWindows, useToast
-├── data/                    # Source of truth for content (config, profile, projects, experience, education, skills, tech-logos, socials, testimonials, expertise)
-├── lib/                     # Utilities (`cn`) and shared mobile haptics singleton (`haptics.ts`)
+├── data/                    # Source of truth for content (config, contact, profile, projects, experience, education, skills, tech-logos, socials, testimonials, expertise)
+├── lib/                     # Utilities (`cn`), clipboard helper (`clipboard.ts`), and shared mobile haptics singleton (`haptics.ts`)
 ├── types/                   # Shared TypeScript interfaces and types
 ├── next.config.ts           # Inline CSS, optimizePackageImports, security & X-Robots-Tag headers
 └── public/                  # Static assets, project screenshots, portrait cutouts, and resume PDF
@@ -49,12 +49,12 @@ Overview of the architecture, file layout, design system, and key technical deta
 
 Update portfolio content in `data/` rather than hardcoding in page components:
 
-1. **[config.ts](../data/config.ts)**: Site title, SEO keywords, metadata, OpenGraph defaults, dynamic copyright, and Formspree endpoint.
+1. **[config.ts](../data/config.ts)** & **[contact.ts](../data/contact.ts)**: Site title, SEO keywords, metadata, OpenGraph defaults, dynamic copyright, Formspree endpoint, and contact page copy/limits.
 2. **[profile.ts](../data/profile.ts)**: Name, bio blocks, email/phone, and resume PDF path.
 3. **[projects.ts](../data/projects.ts)**: 11 projects (`featured: true` highlights 3 flagship projects on the homepage). Supports `galleryLayout: "carousel" | "vertical"` (3D Coverflow for mobile; `MasonryGallery` with FLIP-zoom `<dialog>` lightbox for desktop/web), `image: "/project/<slug>/banner.webp"`, `share?: ProjectShareInfo`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` shades (`>= 4.70:1` WCAG AA contrast).
 4. **[experience.ts](../data/experience.ts)** & **[education.ts](../data/education.ts)**: Work history, degrees, certifications, and achievements.
 5. **[skills.tsx](../data/skills.tsx)** & **[tech-logos.tsx](../data/tech-logos.tsx)**: Categorized skills and 32 vector logos (`simple-icons/icons`) for `<LogoLoop />`.
-6. **[socials.tsx](../data/socials.tsx)**, **[testimonials.ts](../data/testimonials.ts)**, **[expertise.ts](../data/expertise.ts)**: Social links, endorsements, and focus areas.
+6. **[socials.tsx](../data/socials.tsx)**, **[testimonials.ts](../data/testimonials.ts)**, **[expertise.ts](../data/expertise.ts)**: Social links (with optional `handle`), endorsements, and focus areas.
 
 ---
 
@@ -68,8 +68,9 @@ Update portfolio content in `data/` rather than hardcoding in page components:
   - `LogoLoop` & `Testimonials` marquee: Drag/momentum/wheel scrubbing with `repeat={2}`, `inert` clone track, off-screen `content-visibility: auto`, and reduced-motion support.
 - **Interactive 3D Lanyard (`components/ui/lanyard.tsx` & `components/about/about-lanyard.tsx`)**: Modular Three.js WebGL badge lazy-loaded on `/about` and `/qr`, layered at `z-20` above `z-10` content with drag-to-swing/click-to-flip physics. Back texture (`components/about/lanyard-textures.ts`) shows the monogram watermark, phone, and email.
 - **Editorial Footer (`components/layout/footer.tsx` & `footer/`)**: Full-width in-flow footer with copy-email CTA (`FooterCta`), 4-column utility grid, pointer-spotlight `FooterWordmark`, and `FooterMetaBar`. Compact on `/contact`; omitted on `/qr` and `/projects/[slug]`.
+- **Contact Split Layout & `<Beams />` (`components/contact/` & `components/ui/beams/`)**: Full-width `lg:col-span-5` / `lg:col-span-7` split pairing `ContactForm` (`noValidate`, `_gotcha` honeypot, `ContactFormStatus`, `FoldSend`) and `ContactQuickLinks` with a lazy-loaded WebGL2 `Beams` panel (`beams.tsx`, `beams-engine.ts`, `beams-shaders.ts`, `beams.css`) and auto-scrolling testimonial carousel. `Beams` keeps `color="#ffffff"` in both themes (`lightMode={isLight}` converts luminance into soft ink in light mode). Carousel auto-advance uses an eased `scaleX` progress bar (`onAnimationEnd` + `animationPlayState: "paused"` on hover/focus) for zero drift.
 - **Custom Feedback & Tooltips**:
-  - **FoldSend (`components/ui/fold-send.tsx`)**: Paper-plane folding submit button in `ContactForm` using `scaleX` and React 19 `action`.
+  - **FoldSend (`components/ui/fold-send.tsx`)**: Paper-plane folding submit button in `ContactForm` using `scaleX` (`radius={12}`).
   - **SwipeToast (`components/ui/swipe-toast.tsx`)**: Replaced the removed Radix toast UI (`components/ui/toast.tsx` and `@radix-ui/react-toast`) in `components/ui/toaster.tsx` while keeping `useToast()` unchanged (`ToastVariant` and `ToasterToast` inlined in `hooks/use-toast.ts`).
   - **WarmTooltip (`components/ui/warm-tooltip.tsx`)**: Replaced the removed Radix tooltip UI (`components/ui/tooltip.tsx` and `@radix-ui/react-tooltip`) with a shared spring-gliding portal across `<WarmTooltipGroup>`.
 - **Haptics**: `useMobileHaptics` wraps `web-haptics` via the shared singleton in `lib/haptics.ts` (touch/mobile guarded, `35ms` burst dedupe, Android `selection` calibration).

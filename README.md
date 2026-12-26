@@ -30,10 +30,10 @@ Personal portfolio website built with Next.js 16, React 19, TypeScript, and Tail
 
 - **Project Showcases**: Dedicated `/projects` index and `/projects/[slug]` detail pages with two layout modes: a 3D Coverflow phone carousel for mobile apps and a single-column Masonry screenshot gallery (`lift` hover, spotlight dimming, drag-to-reorder, and FLIP-zoom `<dialog>` lightbox) for desktop and web apps.
 - **Interactive 3D Developer Badge**: Physics-driven Three.js `<Lanyard />` ID badge on `/about` and `/qr` (lazy-loaded and isolated from the main bundle) with a B&W cutout portrait, embossed strap pattern, phone/email contact details on the back, and drag-to-swing / tap-to-flip interactions. Layered above content (`z-20`) at full viewport height so dragging never clips.
-- **Command Palette & Keyboard Navigation**: Global `Cmd+K` / `Ctrl+K` / `/` search palette for jumping to pages, projects, and actions, plus Vim-style chords (`g h`, `g p`, `g a`, `g c`), numeric shortcuts (`1`–`4`), theme toggle (`t`), and a shortcuts modal (`?`).
+- **Command Palette & Keyboard Navigation**: Global `Cmd+K` / `Ctrl+K` / `/` search palette (compact icon + shortcut badge trigger in header) for jumping to pages, projects, and actions, plus Vim-style chords (`g h`, `g p`, `g a`, `g c`), numeric shortcuts (`1`–`4`), theme toggle (`t`), and a shortcuts modal (`?`).
 - **System-Aware Theme**: Light and dark mode via `next-themes` with theme-matched project accent colors and `{ light, dark }` screenshot pairs.
 - **Data-Driven Content**: Profile, projects, experience, education, skills, testimonials, and socials live in `data/` so content updates require no page edits.
-- **Contact & Digital Card**: Formspree-backed contact form at `/contact` (validated with React Hook Form + Zod) featuring an animated `<FoldSend />` submit button, swipe-to-dismiss `<SwipeToast />` notifications with a burning fuse timer, and a mobile-first QR business card at `/qr` with the interactive 3D ID badge, quick Call/Email/Save actions (vCard download), native share/copy link, and expandable links (`shenmareparas.tech`).
+- **Contact & Digital Card**: Split-layout `/contact` page pairing a streamlined Formspree-backed form (React Hook Form + Zod v4, `_gotcha` honeypot, `<FoldSend />` submit button, inline status banner, and `Cmd+Enter` / `Ctrl+Enter` shortcut) and compact quick links with a theme-adaptive WebGL2 `<Beams />` showcase panel featuring an auto-scrolling testimonial carousel with an eased `scaleX` progress bar. Swipe-to-dismiss `<SwipeToast />` notifications and a mobile-first QR business card at `/qr` with the interactive 3D ID badge, quick Call/Email/Save actions (vCard download), native share/copy link, and expandable links (`shenmareparas.tech`).
 - **Interactive Tooltips**: Grouped `<WarmTooltip />` / `<WarmTooltipGroup />` tooltips that smoothly glide between icons with spring physics, keyboard shortcut keycaps, and touch long-press support.
 - **Editorial Footer**: Full-width in-flow footer with a conversion CTA and zero-shift click-to-copy email button, 4-column navigation/featured-work/social grid (with `g`-chord hints), interactive pointer-spotlight wordmark, and desktop back-to-top bar. Compact variant on `/contact`; omitted on `/projects/[slug]` and `/qr`.
 - **Mobile Haptics & SEO**: Shared singleton mobile/touch haptic feedback engine (`lib/haptics.ts`) built on `web-haptics` with coarse-pointer support, burst deduplication, and Android `selection` calibration; automated `sitemap.xml` / `robots.txt`, and per-project Open Graph metadata.
@@ -93,7 +93,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ├── components/         # UI primitives, layout, home sections, Masonry gallery, and 3D Lanyard badge
 ├── data/               # Portfolio content (projects, profile, experience, skills, config)
 ├── hooks/              # Custom React hooks (keyboard grid nav, marquee, haptics, OS detection)
-├── lib/                # Shared utilities and singleton mobile haptics engine
+├── lib/                # Utilities (`cn`, `copyText`) and singleton mobile haptics engine
 ├── types/              # TypeScript interfaces
 ├── public/             # Static assets, project media, portrait cutouts, and resume PDF
 └── next.config.ts      # Next.js configuration and HTTP security headers
@@ -110,6 +110,7 @@ All portfolio copy and metadata are separated from UI components under `data/`:
 - `data/experience.ts` & `data/education.ts` — work history, degrees, certifications, and achievements
 - `data/skills.tsx` & `data/tech-logos.tsx` — categorized skills and homepage tech stack logos
 - `data/config.ts` — site metadata, SEO keywords, and Formspree endpoint
+- `data/contact.ts` — contact page copy, response window, and message length limit
 
 ---
 

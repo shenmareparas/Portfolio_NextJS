@@ -215,7 +215,7 @@ export function QrContent() {
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
               onClick={() => triggerHaptic("medium")}
-              className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+              className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
             >
               <span className="flex h-13 w-13 items-center justify-center rounded-full bg-muted text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <Phone className="h-5 w-5" aria-hidden="true" />
@@ -226,7 +226,7 @@ export function QrContent() {
             <a
               href={`mailto:${profile.email}`}
               onClick={() => triggerHaptic("medium")}
-              className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+              className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
             >
               <span className="flex h-13 w-13 items-center justify-center rounded-full bg-muted text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 <Mail className="h-5 w-5" aria-hidden="true" />
@@ -237,7 +237,7 @@ export function QrContent() {
             <button
               type="button"
               onClick={generateVCard}
-              className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-2xl"
+              className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
             >
               <span className="flex h-13 w-13 items-center justify-center rounded-full bg-muted text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
                 {savedContact ? (
@@ -317,7 +317,7 @@ export function QrContent() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => triggerHaptic("light")}
-                    className="group flex w-full items-center justify-between py-4 px-1 text-foreground transition-colors hover:text-primary active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg"
+                    className="group flex w-full items-center justify-between py-4 px-1 text-foreground transition-colors hover:text-primary active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
                   >
                     <span className="flex items-center gap-3.5">
                       <RenderedIcon

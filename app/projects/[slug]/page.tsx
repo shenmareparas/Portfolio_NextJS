@@ -147,7 +147,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 width={64}
                 height={64}
                 loading="lazy"
-                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-2xl object-contain"
+                className="h-14 w-14 sm:h-16 sm:w-16 shrink-0 rounded-xl object-contain"
               />
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
                 {project.title}

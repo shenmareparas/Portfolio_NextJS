@@ -234,6 +234,20 @@ textarea[aria-invalid="true"]:focus-visible {
   animation: preloader-bar 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+@keyframes review-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-review-progress {
+  transform-origin: left center;
+  animation: review-progress 5s ease-in-out forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-marquee-vertical {
@@ -242,6 +256,11 @@ textarea[aria-invalid="true"]:focus-visible {
 
   .animate-preloader-bar {
     animation-duration: 0.2s !important;
+  }
+
+  .animate-review-progress {
+    animation: none !important;
+    transform: scaleX(0);
   }
 }
 

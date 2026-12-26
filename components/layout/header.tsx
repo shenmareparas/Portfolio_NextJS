@@ -8,6 +8,7 @@ import { Home, FolderCode, User, Send, Search } from "lucide-react";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import { useKeyboard } from "@/components/providers/keyboard-provider";
 import { useIsMac, useIsMobile } from "@/hooks/use-is-windows";
+import { WarmTooltip } from "@/components/ui/warm-tooltip";
 
 const navItems = [
   { name: "Home", href: "/", icon: Home },
@@ -34,7 +35,7 @@ export function Header() {
               prefetch={false}
               onMouseEnter={() => router.prefetch("/")}
               onClick={() => haptic.trigger("light")}
-              className="flex items-center space-x-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
+              className="flex items-center space-x-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
             >
               <span className="text-xl font-bold">Paras Shenmare</span>
             </Link>
@@ -79,35 +80,26 @@ export function Header() {
             })}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3 z-50">
+          <div className="flex items-center gap-1 sm:gap-2 z-50">
             {!isMobile && (
-              <button
-                type="button"
-                onClick={openCommandPalette}
-                aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
-                className="group hidden md:inline-flex items-center gap-2 rounded-full border border-border/70 bg-muted/40 hover:bg-muted/70 hover:border-border px-2.5 sm:px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground transition-[colors,border-color,box-shadow] duration-200 shadow-2xs backdrop-blur-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
-                title={
-                  isMac
-                    ? "Search and commands (⌘K)"
-                    : "Search and commands (Ctrl+K)"
-                }
-              >
-                <Search
-                  className="h-3.5 w-3.5 text-muted-foreground group-hover:text-foreground transition-colors"
-                  aria-hidden="true"
-                />
-                <span className="font-normal text-muted-foreground group-hover:text-foreground transition-colors">
-                  Search...
-                  <span className="sr-only"> commands and projects</span>
-                </span>
-                <kbd
-                  aria-hidden="true"
-                  suppressHydrationWarning
-                  className="inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground group-hover:text-foreground transition-colors shadow-2xs"
+              <WarmTooltip content="Search" side="bottom" delay={250}>
+                <button
+                  type="button"
+                  onClick={openCommandPalette}
+                  aria-label="Search commands and projects"
+                  aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
+                  className="group hidden md:inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 hover:bg-muted/70 hover:border-border px-2.5 py-1.5 text-muted-foreground hover:text-foreground transition-[colors,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
                 >
-                  {isMac ? "⌘K" : "Ctrl+K"}
-                </kbd>
-              </button>
+                  <Search className="h-4 w-4" aria-hidden="true" />
+                  <kbd
+                    aria-hidden="true"
+                    suppressHydrationWarning
+                    className="inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground group-hover:text-foreground transition-colors"
+                  >
+                    {isMac ? "⌘K" : "Ctrl+K"}
+                  </kbd>
+                </button>
+              </WarmTooltip>
             )}
 
             <ThemeSwitcher />
