@@ -220,7 +220,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       </div>
 
       {/* Mobile/Tablet Project Navigation below media */}
-      <div className="mt-10 xl:hidden">
+      <div className="relative z-10 mt-10 xl:hidden">
         <ProjectNavigation
           prevProject={prevProject}
           nextProject={nextProject}

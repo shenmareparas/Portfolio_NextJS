@@ -1,10 +1,10 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowRight, Github, Smartphone, Globe } from "lucide-react";
+import { Github, Smartphone, Globe } from "lucide-react";
 import { siGoogleplay } from "simple-icons/icons";
 import { SimpleIconComponent } from "@/components/ui/simple-icon";
 import { Button } from "@/components/ui/button";
 import { FadeIn } from "@/components/motion/fade-in";
 import { HapticSlot } from "@/components/ui/haptic-slot";
+import { ProjectNavLink } from "@/components/projects/project-nav-link";
 import { Project } from "@/types/project";
 
 export function ProjectLinks({ links }: { links?: Project["links"] }) {
@@ -77,55 +77,28 @@ export function ProjectNavigation({
   return (
     <div className="w-full">
       <FadeIn delay={0.2}>
-        <div className="flex flex-row justify-between items-start gap-4 pt-6 border-t border-border/40">
+        <nav
+          aria-label="Project navigation"
+          className="flex flex-row justify-between items-start gap-4 pt-6 border-t border-border/40"
+        >
           {prevProject ? (
-            <Button
-              asChild
-              variant="ghost"
-              className="group h-auto p-0 hover:bg-transparent flex-1 min-w-0 max-w-[48%] justify-start whitespace-normal"
-            >
-              <HapticSlot haptic="light">
-                <Link
-                  href={`/projects/${prevProject.slug}`}
-                  className="flex flex-col items-start gap-1.5 sm:gap-2"
-                >
-                  <span className="text-[10px] sm:text-xs text-muted-foreground flex items-center gap-2 uppercase tracking-wider font-semibold whitespace-nowrap">
-                    <ArrowLeft className="h-3 w-3 transition-transform group-hover:-translate-x-1" />
-                    Previous
-                  </span>
-                  <span className="w-full text-sm sm:text-xl font-bold group-hover:text-primary transition-colors text-left line-clamp-2 sm:line-clamp-1">
-                    {prevProject.title}
-                  </span>
-                </Link>
-              </HapticSlot>
-            </Button>
+            <ProjectNavLink
+              href={`/projects/${prevProject.slug}`}
+              direction="prev"
+              label="Previous"
+              title={prevProject.title}
+            />
           ) : (
             <div className="flex-1" />
           )}
 
-          <Button
-            asChild
-            variant="ghost"
-            className="group h-auto p-0 hover:bg-transparent flex-1 min-w-0 max-w-[48%] justify-end whitespace-normal"
-          >
-            <HapticSlot haptic="light">
-              <Link
-                href={
-                  nextProject ? `/projects/${nextProject.slug}` : "/contact"
-                }
-                className="flex flex-col items-end gap-1.5 sm:gap-2"
-              >
-                <span className="text-[10px] sm:text-xs text-muted-foreground flex items-center gap-2 uppercase tracking-wider font-semibold whitespace-nowrap">
-                  Next
-                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                </span>
-                <span className="w-full text-sm sm:text-xl font-bold group-hover:text-primary transition-colors text-right line-clamp-2 sm:line-clamp-1">
-                  {nextProject ? nextProject.title : "Get in touch"}
-                </span>
-              </Link>
-            </HapticSlot>
-          </Button>
-        </div>
+          <ProjectNavLink
+            href={nextProject ? `/projects/${nextProject.slug}` : "/contact"}
+            direction="next"
+            label="Next"
+            title={nextProject ? nextProject.title : "Get in touch"}
+          />
+        </nav>
       </FadeIn>
     </div>
   );

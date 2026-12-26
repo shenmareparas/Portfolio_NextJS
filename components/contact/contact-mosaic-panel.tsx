@@ -1,6 +1,12 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
@@ -22,10 +28,14 @@ interface ContactMosaicPanelProps {
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
+const SWIPE_THRESHOLD = 48;
 
 export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
   const [isPaused, setIsPaused] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const { resolvedTheme } = useTheme();
   const mounted = useSyncExternalStore(
     subscribe,
@@ -40,20 +50,66 @@ export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
   const active = total > 0 ? testimonials[index % total] : null;
   const stars = active?.stars ?? 5;
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     if (total <= 1) return;
     haptic.trigger("selection");
+    setDirection(-1);
     setIndex((prev) => (prev - 1 + total) % total);
-  };
+  }, [total, haptic]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (total <= 1) return;
     haptic.trigger("selection");
+    setDirection(1);
     setIndex((prev) => (prev + 1) % total);
-  };
+  }, [total, haptic]);
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel || total <= 1) return;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) {
+        touchStartRef.current = null;
+        return;
+      }
+      const touch = e.touches[0];
+      touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+      setIsPaused(true);
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      setIsPaused(false);
+      const start = touchStartRef.current;
+      touchStartRef.current = null;
+      if (!start || e.changedTouches.length !== 1) return;
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) handleNext();
+        else handlePrev();
+      }
+    };
+
+    const onTouchCancel = () => {
+      touchStartRef.current = null;
+      setIsPaused(false);
+    };
+
+    panel.addEventListener("touchstart", onTouchStart, { passive: true });
+    panel.addEventListener("touchend", onTouchEnd, { passive: true });
+    panel.addEventListener("touchcancel", onTouchCancel, { passive: true });
+    return () => {
+      panel.removeEventListener("touchstart", onTouchStart);
+      panel.removeEventListener("touchend", onTouchEnd);
+      panel.removeEventListener("touchcancel", onTouchCancel);
+    };
+  }, [total, handleNext, handlePrev]);
 
   return (
     <div
+      ref={panelRef}
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       onFocus={() => setIsPaused(true)}
@@ -62,7 +118,7 @@ export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
           setIsPaused(false);
         }
       }}
-      className="relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-xl border border-border/60 bg-[#f4f4f5] dark:border-transparent dark:bg-[#0a0a0a] lg:min-h-[600px]"
+      className="relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-xl border border-border/60 bg-[#f4f4f5] touch-pan-y select-none dark:border-transparent dark:bg-[#0a0a0a] lg:min-h-[600px]"
     >
       <div className="absolute inset-0">
         <Beams
@@ -93,9 +149,9 @@ export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
             {active ? (
               <m.figure
                 key={active.name}
-                initial={reduce ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduce ? undefined : { opacity: 0, y: -8 }}
+                initial={reduce ? false : { opacity: 0, x: direction * 24 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={reduce ? undefined : { opacity: 0, x: direction * -24 }}
                 transition={{ duration: reduce ? 0 : 0.28, ease: EASE }}
                 className="space-y-4"
               >
@@ -145,7 +201,10 @@ export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
               {!reduce && (
                 <div
                   key={index}
-                  onAnimationEnd={() => setIndex((prev) => (prev + 1) % total)}
+                  onAnimationEnd={() => {
+                    setDirection(1);
+                    setIndex((prev) => (prev + 1) % total);
+                  }}
                   style={{
                     animationPlayState: isPaused ? "paused" : "running",
                   }}

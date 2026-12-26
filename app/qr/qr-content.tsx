@@ -143,7 +143,7 @@ export function QrContent() {
   };
 
   return (
-    <div className="relative flex min-h-dvh w-full flex-col items-center justify-between px-6 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))] overflow-x-clip">
+    <div className="relative flex min-h-svh w-full flex-col items-center justify-between px-6 pb-[calc(1.75rem+env(safe-area-inset-bottom,0px))] overflow-x-clip">
       {/* Subtle top-left interaction hint */}
       <p
         aria-hidden="true"
@@ -171,7 +171,7 @@ export function QrContent() {
 
       {/* Interactive 3D ID Lanyard (on top, full viewport height so stretching never clips) */}
       <div
-        className="absolute inset-x-0 top-0 z-20 h-[100svh] w-screen select-none"
+        className="absolute inset-x-0 top-0 z-20 h-[100svh] w-full select-none"
         role="img"
         aria-label={`Interactive 3D developer badge for ${profile.fullName}. Drag to swing or tap to flip.`}
       >
@@ -198,7 +198,7 @@ export function QrContent() {
       </div>
 
       {/* Foreground spacer + above-the-fold hero (ID card, name, title, 3 quick actions) */}
-      <div className="pointer-events-none relative z-10 flex min-h-dvh w-full max-w-sm flex-col justify-end pb-5">
+      <div className="pointer-events-none relative z-10 flex min-h-svh w-full max-w-sm flex-col justify-end pb-5">
         <section
           aria-label="Profile"
           className="flex flex-col items-center text-center"

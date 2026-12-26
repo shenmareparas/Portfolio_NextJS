@@ -33,7 +33,7 @@ export function ClientLayout({
         <main
           id="main-content"
           tabIndex={-1}
-          className="w-full min-h-dvh focus:outline-none"
+          className="w-full min-h-svh focus:outline-none"
         >
           {children}
         </main>

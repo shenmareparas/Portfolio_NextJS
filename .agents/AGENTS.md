@@ -8,7 +8,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
 2. **Styling**: Tailwind CSS v4 (CSS variables and utility classes; avoid Tailwind v3 config patterns). Light `--muted-foreground` is `#636363` and dark is `#a3a3a3`; avoid low-opacity modifiers on readable text so WCAG AA `>= 4.5:1` contrast holds.
    - **Corner Radius Scale**: Use `rounded-xl` (12px) for primary cards, panels, dialogs, buttons, inputs, textareas, focus rings, and masonry items (`radius={12}`); `rounded-lg` (8px) for nested 32–36px icon tiles; `rounded-md` (6px) for micro badges/`<kbd>`; and `rounded-full` for circles, pills, and progress tracks.
 3. **Animations**: Always import `m`, `AnimatePresence`, and hooks from `framer-motion` (never `motion/react`) for `<LazyMotion strict>` compatibility. Reuse `lucide-react` rather than installing extra icon packages.
-4. **Haptics**: Use `@/hooks/use-mobile-haptics` in Client Components, `HapticSlot` (`@/components/ui/haptic-slot`) for Server Component `<Button asChild>` links, and `triggerMobileHaptic()` in imperative engines. Refer to [web-haptics SKILL.md](skills/web-haptics/SKILL.md).
+4. **Haptics**: Use `@/hooks/use-mobile-haptics` in Client Components (including direct client link wrappers like `ProjectNavLink` rather than nesting `<Button asChild>` + `<HapticSlot>` around Next.js `<Link>`), `HapticSlot` (`@/components/ui/haptic-slot`) for standalone Server Component `<Button asChild>` links, and `triggerMobileHaptic()` in imperative engines. Refer to [web-haptics SKILL.md](skills/web-haptics/SKILL.md).
 5. **UI Components**: Build on Shadcn/Radix primitives in `components/ui/`. Do not reintroduce removed Radix toast/tooltip files (`components/ui/toast.tsx`, `components/ui/tooltip.tsx`).
 6. **Code Health**: Follow [react-doctor SKILL.md](skills/react-doctor/SKILL.md). Keep components concise (< 300 lines) and verify with `bun fmt`, `bun check`, `bun lint`, and `bun run doctor`.
 
@@ -48,6 +48,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
 12. **Lazy-Loaded Heavy UI**: Keep `CommandPalette`, `KeyboardShortcutsDialog`, `CoverflowCarousel`, `MasonryGallery`, `Lanyard`, and `Beams` loaded via `next/dynamic(..., { ssr: false })`.
 
 - When using `<Beams />` in `lightMode`, always keep `color="#ffffff"` so the shader's luminance drives `uInk` properly (dark `color` crushes beam alpha).
+- On `/qr`, keep outer wrapper, hero spacer, `<main>`, and lanyard wrapper matched on `svh` (`min-h-svh` / `h-[100svh]`, `w-full` not `w-screen`) so mobile browser-chrome collapse/expand never causes scroll-time spacing jitter or flicker.
 
 13. **Off-Screen Deferral & Reduced Motion**: Apply `.defer-offscreen-section` to heavy below-the-fold sections, cap `Marquee` at `repeat={2}` with `inert` on the clone, and scope `@media (prefers-reduced-motion: reduce)` per animation.
 14. **Next.js Config**: Maintain `experimental.inlineCss: true`, security headers, and `X-Robots-Tag: noindex` on `/favicon.ico` and `/_next/static/:path*` in `next.config.ts`. Keep canonical URLs consistent across `app/layout.tsx`, routes, and `app/sitemap.ts`.
