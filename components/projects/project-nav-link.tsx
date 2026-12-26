@@ -10,6 +10,7 @@ interface ProjectNavLinkProps {
   direction: "prev" | "next";
   label: string;
   title: string;
+  truncate?: boolean;
 }
 
 export function ProjectNavLink({
@@ -17,6 +18,7 @@ export function ProjectNavLink({
   direction,
   label,
   title,
+  truncate = true,
 }: ProjectNavLinkProps) {
   const haptic = useMobileHaptics();
   const isPrev = direction === "prev";
@@ -45,7 +47,12 @@ export function ProjectNavLink({
           />
         )}
       </span>
-      <span className="w-full text-sm sm:text-xl font-bold group-hover:text-primary transition-colors line-clamp-2 sm:line-clamp-1">
+      <span
+        className={cn(
+          "w-full text-sm sm:text-xl font-bold group-hover:text-primary transition-colors",
+          truncate && "line-clamp-2 sm:line-clamp-1",
+        )}
+      >
         {title}
       </span>
     </Link>

@@ -3,10 +3,15 @@
 import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { m } from "framer-motion";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import { BackButton } from "@/components/ui/back-button";
 import { Badge } from "@/components/ui/badge";
+import { BlogCopyLink } from "@/components/blog/blog-copy-link";
+import { useNavigation } from "@/components/providers/navigation-provider";
 import type { BlogPostSummary } from "@/types/blog";
+
+const HERO_EASE = [0.22, 1, 0.36, 1] as const;
 
 const GradientASCII = dynamic(
   () => import("@/components/ui/gradient-ascii/gradient-ascii"),
@@ -38,11 +43,22 @@ interface BlogPostHeaderProps {
 export function BlogPostHeader({ post }: BlogPostHeaderProps) {
   const mounted = useMounted();
   const { resolvedTheme } = useTheme();
+  const { previousPath } = useNavigation();
   const isLight = mounted && resolvedTheme === "light";
+  // Keep initial SSR load visible immediately for LCP; animate smoothly on client navigation
+  const shouldAnimate = previousPath !== null;
 
   return (
     <header className="relative w-full min-h-svh flex flex-col justify-between overflow-hidden bg-background">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      <m.div
+        initial={shouldAnimate ? { opacity: 0, scale: 1.03 } : false}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={
+          shouldAnimate ? { duration: 0.85, ease: HERO_EASE } : { duration: 0 }
+        }
+        className="pointer-events-none absolute inset-0"
+        aria-hidden="true"
+      >
         <GradientASCII
           shape={post.header?.shape ?? "horizon"}
           colors={post.header?.colors}
@@ -59,7 +75,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
           mouseInteraction={true}
           clickEffect="wave"
         />
-      </div>
+      </m.div>
 
       {/* Smooth bottom fade into page background + contrast scrim for WCAG AA */}
       <div
@@ -67,7 +83,16 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background"
       />
 
-      <div className="relative z-10 container mx-auto max-w-3xl px-4 pt-24">
+      <m.div
+        initial={shouldAnimate ? { opacity: 0, x: -8 } : false}
+        animate={{ opacity: 1, x: 0 }}
+        transition={
+          shouldAnimate
+            ? { duration: 0.45, delay: 0.05, ease: HERO_EASE }
+            : { duration: 0 }
+        }
+        className="relative z-10 container mx-auto max-w-3xl px-4 pt-24"
+      >
         <BackButton
           href="/blog"
           className="group inline-flex w-fit items-center gap-2 rounded-md py-1 text-sm font-medium text-foreground/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -80,10 +105,19 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
             Back to Blog
           </span>
         </BackButton>
-      </div>
+      </m.div>
 
       <div className="relative z-10 container mx-auto max-w-3xl px-4 py-12 flex flex-col gap-5">
-        <div className="flex flex-wrap items-center gap-2 text-sm text-foreground/85">
+        <m.div
+          initial={shouldAnimate ? { opacity: 0, y: 12 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            shouldAnimate
+              ? { duration: 0.45, delay: 0.08, ease: HERO_EASE }
+              : { duration: 0 }
+          }
+          className="flex flex-wrap items-center gap-2 text-sm text-foreground/85"
+        >
           <time dateTime={post.publishedAt}>
             {formatDate(post.publishedAt)}
           </time>
@@ -98,36 +132,73 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
               Draft outline
             </Badge>
           )}
-        </div>
+        </m.div>
 
-        <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] text-foreground">
+        <m.h1
+          initial={shouldAnimate ? { opacity: 0, y: 16 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            shouldAnimate
+              ? { duration: 0.55, delay: 0.14, ease: HERO_EASE }
+              : { duration: 0 }
+          }
+          className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] text-foreground"
+        >
           {post.title}
-        </h1>
+        </m.h1>
 
-        <p className="max-w-2xl text-lg sm:text-xl text-foreground/85 leading-relaxed">
+        <m.p
+          initial={shouldAnimate ? { opacity: 0, y: 14 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            shouldAnimate
+              ? { duration: 0.5, delay: 0.22, ease: HERO_EASE }
+              : { duration: 0 }
+          }
+          className="max-w-2xl text-lg sm:text-xl text-foreground/85 leading-relaxed"
+        >
           {post.description}
-        </p>
+        </m.p>
 
-        <div className="flex flex-wrap gap-1.5 pt-1">
-          {post.tags.map((tag) => (
-            <Badge
-              key={tag}
-              variant="secondary"
-              shape="pill"
-              className="bg-secondary/85 backdrop-blur-sm"
-            >
-              {tag}
-            </Badge>
-          ))}
-        </div>
+        <m.div
+          initial={shouldAnimate ? { opacity: 0, y: 12 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={
+            shouldAnimate
+              ? { duration: 0.45, delay: 0.28, ease: HERO_EASE }
+              : { duration: 0 }
+          }
+          className="flex flex-wrap items-center justify-between gap-3 pt-1"
+        >
+          <div className="flex flex-wrap gap-1.5">
+            {post.tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant="secondary"
+                shape="pill"
+                className="bg-secondary/85 backdrop-blur-sm"
+              >
+                {tag}
+              </Badge>
+            ))}
+          </div>
+          <BlogCopyLink path={`/blog/${post.slug}`} />
+        </m.div>
       </div>
 
-      <div
+      <m.div
+        initial={shouldAnimate ? { opacity: 0, y: -6 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={
+          shouldAnimate
+            ? { duration: 0.5, delay: 0.36, ease: HERO_EASE }
+            : { duration: 0 }
+        }
         aria-hidden="true"
         className="relative z-10 flex justify-center pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-6 text-muted-foreground/80"
       >
         <ChevronDown className="h-5 w-5 animate-bounce" />
-      </div>
+      </m.div>
     </header>
   );
 }

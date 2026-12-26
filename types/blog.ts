@@ -7,10 +7,27 @@ export interface BlogHeaderConfig {
   variation?: number;
 }
 
+export interface BlogCodeBlock {
+  code: string;
+  language: string;
+  filename?: string;
+  caption?: string;
+}
+
+export interface BlogImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  codeBlocks?: BlogCodeBlock[];
+  images?: BlogImage[];
 }
 
 export interface BlogPostBrief {

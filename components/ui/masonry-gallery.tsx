@@ -8,15 +8,22 @@ import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import { Masonry, type MasonryItem } from "./masonry";
 import { EMPTY_SUBSCRIBE } from "./masonry/layout";
 
+interface MasonryGalleryItemMeta {
+  alt?: string;
+  title?: string;
+}
+
 interface MasonryGalleryProps {
   images: GalleryItem[];
   title: string;
+  itemMeta?: MasonryGalleryItemMeta[];
   className?: string;
 }
 
 export function MasonryGallery({
   images,
   title,
+  itemMeta,
   className,
 }: MasonryGalleryProps) {
   const { resolvedTheme } = useTheme();
@@ -34,14 +41,15 @@ export function MasonryGallery({
       images.map((item, idx) => {
         const src =
           typeof item === "string" ? item : isDark ? item.dark : item.light;
+        const meta = itemMeta?.[idx];
         return {
           id: `${title}-${idx}`,
           img: src,
-          alt: `${title} screenshot ${idx + 1}`,
-          title: `${title} — Screenshot ${idx + 1}`,
+          alt: meta?.alt ?? `${title} screenshot ${idx + 1}`,
+          title: meta?.title ?? `${title} — Screenshot ${idx + 1}`,
         };
       }),
-    [images, isDark, title],
+    [images, isDark, itemMeta, title],
   );
 
   const handleItemClick = useCallback(() => {

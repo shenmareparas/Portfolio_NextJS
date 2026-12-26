@@ -23,11 +23,13 @@ Overview of the architecture, file layout, design system, and key technical deta
 ├── app/                     # Next.js App Router pages, API routes, metadata routes, icons, and globals.css
 │   ├── about/               # Bio, Skills, Experience, Education, Credentials, 3D Lanyard
 │   ├── api/                 # Server Route Handlers (`github-contributions`)
+│   ├── blog/                # Blog index & dynamic SSG [slug] post pages
 │   ├── contact/             # Formspree contact form & social links
 │   ├── projects/            # Project index & dynamic [slug] detail pages
 │   └── qr/                  # Digital QR business card with 3D Lanyard
 ├── components/
-│   ├── ui/                  # Reusable primitives & custom widgets (Button, FoldSend, SwipeToast, Toaster, WarmTooltip, CommandPalette, KeyboardShortcutsDialog, Preloader, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel, MasonryGallery, Masonry, Lanyard, Beams, LogoLoop)
+│   ├── ui/                  # Reusable primitives & custom widgets (Button, FoldSend, SwipeToast, Toaster, WarmTooltip, CommandPalette, KeyboardShortcutsDialog, Preloader, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel, MasonryGallery, Masonry, Lanyard, Beams, GradientASCII, LogoLoop)
+│   ├── blog/                # BlogPostHeader, BlogReadingProgress, BlogCopyLink, BlogToc, BlogCodeBlock (+ highlighter), blog-inline-text
 │   ├── layout/              # Header, in-flow Footer (+ footer/), ClientLayout
 │   ├── providers/           # ThemeProvider, NavigationProvider, KeyboardProvider
 │   ├── motion/              # Client-navigation-aware FadeIn
@@ -68,7 +70,8 @@ Update portfolio content in `data/` rather than hardcoding in page components:
   - `MasonryGallery` / `Masonry`: Single-column draggable gallery (`hoverEffect="lift"`, `focusOnHover`, alpha-hugging `filter: drop-shadow(...)`, native `<dialog open>` FLIP-zoom lightbox).
   - `LogoLoop` & `Testimonials` marquee: Drag/momentum/wheel scrubbing with `repeat={2}`, `inert` clone track, off-screen `content-visibility: auto`, and reduced-motion support.
 - **Interactive 3D Lanyard (`components/ui/lanyard.tsx` & `components/about/about-lanyard.tsx`)**: Modular Three.js WebGL badge lazy-loaded on `/about` and `/qr`, layered at `z-20` above `z-10` content with drag-to-swing/click-to-flip physics. Back texture (`components/about/lanyard-textures.ts`) shows the monogram watermark, phone, and email. `/qr` locks its outer wrapper, hero spacer, `<main>`, and lanyard container to `svh` (`min-h-svh` / `h-[100svh]`, `w-full`) to prevent mobile browser-bar resize flicker during scroll.
-- **Project Navigation (`components/projects/project-nav-link.tsx`)**: Direct `"use client"` Next.js `<Link>` wrapper with `useMobileHaptics()` used inside semantic `<nav aria-label="Project navigation">` (avoiding nested `<Button asChild>` + `<HapticSlot>` Radix `Slot` chains), with `relative z-10` on the mobile/tablet wrapper below media.
+- **Blog (`/blog`, `/blog/[slug]`, `components/blog/`)**: Statically generated from `data/posts.ts` with `draft` filtering, `horizon` WebGL2 `GradientASCII` headers with staggered client-nav entrance transitions, `BlogReadingProgress`, `BlogCopyLink`, sticky `BlogToc` (`translate3d` active indicator + `requestAnimationFrame` scroll-spy locked during click scroll), zero-dependency syntax-highlighted `BlogCodeBlock`, safe `renderBlogInlineText`, `MasonryGallery` screenshot lightboxes (`itemMeta`), and `ProjectNavLink` (`truncate={false}`).
+- **Project Navigation (`components/projects/project-nav-link.tsx`)**: Direct `"use client"` Next.js `<Link>` wrapper with `useMobileHaptics()` and optional `truncate` prop (default `true`; `false` on blog posts) used inside semantic `<nav>` elements.
 - **Editorial Footer (`components/layout/footer.tsx` & `footer/`)**: Full-width in-flow footer with copy-email CTA (`FooterCta`), 4-column utility grid, pointer-spotlight `FooterWordmark`, and `FooterMetaBar`. Compact on `/contact`; omitted on `/qr` and `/projects/[slug]`.
 - **Contact Split Layout & `<Beams />` (`components/contact/` & `components/ui/beams/`)**: Full-width `lg:col-span-5` / `lg:col-span-7` split pairing `ContactForm` (`noValidate`, `_gotcha` honeypot, `ContactFormStatus`, `FoldSend`) and `ContactQuickLinks` with a lazy-loaded WebGL2 `Beams` panel (`beams.tsx`, `beams-engine.ts`, `beams-shaders.ts`, `beams.css`) and auto-scrolling, swipeable testimonial carousel. `Beams` keeps `color="#ffffff"` in both themes (`lightMode={isLight}` converts luminance into soft ink in light mode). Carousel auto-advance uses an eased `scaleX` progress bar (`onAnimationEnd` + `animationPlayState: "paused"` on hover/focus/touch) and supports horizontal touch swipes (`useEffect` passive listeners, `touch-pan-y`, `48px` threshold with vertical-scroll guard, direction-aware slide transitions, and haptics).
 - **Custom Feedback & Tooltips**:

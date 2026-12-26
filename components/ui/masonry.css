@@ -300,6 +300,26 @@
   right: 16px;
 }
 
+@media (max-width: 767px) {
+  .masonry-lightbox__caption {
+    padding: 0 20px;
+  }
+
+  .masonry-lightbox__prev,
+  .masonry-lightbox__next {
+    top: auto;
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .masonry-lightbox__prev {
+    left: calc(50% - 56px);
+  }
+
+  .masonry-lightbox__next {
+    right: calc(50% - 56px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .masonry__card,
   .masonry__image,

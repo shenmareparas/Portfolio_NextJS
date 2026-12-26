@@ -48,14 +48,14 @@ export function Header() {
             className="hidden md:flex items-center gap-2 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
           >
             {navItems.map((item) => {
+              const isCurrentPage = pathname === item.href;
               const isActive =
                 item.href === "/"
-                  ? pathname === "/"
-                  : pathname === item.href ||
-                    pathname.startsWith(`${item.href}/`);
+                  ? isCurrentPage
+                  : isCurrentPage || pathname.startsWith(`${item.href}/`);
 
               const handleClick = (e: React.MouseEvent) => {
-                if (isActive) {
+                if (isCurrentPage) {
                   e.preventDefault();
                   window.scrollTo({
                     top: 0,
@@ -120,15 +120,15 @@ export function Header() {
           <div className="flex items-center justify-around h-16 px-2">
             {navItems.map((item) => {
               const Icon = item.icon;
+              const isCurrentPage = pathname === item.href;
               const isActive =
                 item.href === "/"
-                  ? pathname === "/"
-                  : pathname === item.href ||
-                    pathname.startsWith(`${item.href}/`);
+                  ? isCurrentPage
+                  : isCurrentPage || pathname.startsWith(`${item.href}/`);
 
               const handleClick = (e: React.MouseEvent) => {
-                haptic.trigger(isActive ? "light" : "selection");
-                if (isActive) {
+                haptic.trigger(isCurrentPage ? "light" : "selection");
+                if (isCurrentPage) {
                   e.preventDefault();
                   window.scrollTo({
                     top: 0,

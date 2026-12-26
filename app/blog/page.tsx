@@ -22,6 +22,11 @@ function formatDate(isoDate: string): string {
 }
 
 export default function BlogPage() {
+  const visiblePosts =
+    process.env.NODE_ENV === "production"
+      ? posts.filter((post) => !post.draft)
+      : posts;
+
   return (
     <div className="container mx-auto max-w-3xl py-12 md:py-16 px-4 space-y-10">
       <header className="space-y-2 border-b border-border/60 pb-8">
@@ -32,7 +37,7 @@ export default function BlogPage() {
       </header>
 
       <ul className="divide-y divide-border/60">
-        {posts.map((post) => (
+        {visiblePosts.map((post) => (
           <li key={post.slug}>
             <Link
               href={`/blog/${post.slug}`}

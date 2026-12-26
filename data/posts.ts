@@ -57,7 +57,7 @@ export const posts: BlogPost[] = [
     tags: ["Analytics", "Growth", "Indie Dev"],
     draft: true,
     header: {
-      shape: "pinch",
+      shape: "horizon",
       colors: ["#0f766e", "#f0fdfa", "#5eead4", "#14b8a6"],
       variation: 1,
     },
@@ -103,7 +103,7 @@ export const posts: BlogPost[] = [
     tags: ["Year in Review", "Milestones", "Reflection"],
     draft: true,
     header: {
-      shape: "rise",
+      shape: "horizon",
       colors: ["#b45309", "#fffbeb", "#fcd34d", "#f59e0b"],
       variation: 2,
     },
@@ -138,39 +138,111 @@ export const posts: BlogPost[] = [
     slug: "fast-accessible-nextjs-portfolio",
     title: "How I Built a Fast, Accessible Next.js Portfolio",
     description:
-      "Practical engineering lessons from optimizing this site: eliminating forced reflows, compositor-only animations, lazy-loading, and WCAG AA contrast.",
+      "What I actually changed to get 100/100 across Lighthouse on mobile and desktop without stripping out the fun parts.",
     publishedAt: "2026-12-27",
-    readingTime: "6 min read",
+    readingTime: "5 min read",
     tags: ["Next.js", "Performance", "Accessibility"],
     draft: true,
     header: {
-      shape: "eclipse",
+      shape: "horizon",
       colors: ["#4338ca", "#eef2ff", "#a5b4fc", "#6366f1"],
       variation: 3,
     },
-    brief: {
-      angle: "Engineering craft (great for recruiters & SEO).",
-      cover:
-        "Real optimizations you did here — eliminating forced reflows, compositor-only animations, lazy-loading heavy UI, WCAG AA contrast, and clean architecture.",
-      visuals: "Lighthouse score screenshot + 1–2 short code snippets.",
-    },
     sections: [
       {
-        heading: "Eliminating forced reflows",
+        heading: "Why it matters",
         paragraphs: [
-          "Explain how deferring initial DOM measurements to ResizeObserver and avoiding redundant style writes eliminated mount-time reflows.",
+          "Most people who open a portfolio are skimming between tabs, often on their phone. If they have to wait for text to show up, watch the layout jump around, or squint at faint gray labels, they leave before they even see your projects.",
+          "When I built this site, I didn't want a bare-bones white page just to chase a score. I still wanted a 3D badge on the About page, animated backgrounds, a live GitHub graph, and smooth page transitions. I just wanted all of it to feel instant and stay easy to use whether you're on a phone, a trackpad, or a keyboard.",
         ],
       },
       {
-        heading: "Animations & bundle discipline",
+        heading: "Instant first load",
         paragraphs: [
-          "Walk through LazyMotion strict mode, compositor-only transforms, and lazy-loading heavy visual UI via next/dynamic.",
+          "Early on, I had a fade-in animation wrapped around every page that started at zero opacity. It felt great when clicking from Home to Projects, so I didn't notice the problem at first. On a fresh load, though, it hid my name and intro until JavaScript finished waking up.",
+          "Fixing it was simpler than I expected. The very first screen now shows up immediately, and the fade-in only kicks in once you start clicking around inside the site. I also set my fonts to render text right away instead of leaving blank space while they download, and stopped the browser from preloading images that aren't even visible yet.",
+        ],
+        codeBlocks: [
+          {
+            filename: "app/template.tsx",
+            language: "tsx",
+            code: `// Show the first visit right away.
+// Only animate when moving between pages inside the site.
+const shouldAnimate = previousPath !== null && !isBackFromProjectDetails;
+
+return (
+  <m.div
+    initial={shouldAnimate ? { y: 12, opacity: 0 } : false}
+    animate={{ y: 0, opacity: 1 }}
+  >
+    {children}
+  </m.div>
+);`,
+            caption:
+              "First-time visitors see content immediately. Page transitions only run after you navigate.",
+          },
         ],
       },
       {
-        heading: "Accessibility & contrast details",
+        heading: "Loading on demand",
         paragraphs: [
-          "Cover WCAG AA color contrast, keyboard navigation ergonomics, and semantic markup across light and dark themes.",
+          "The heaviest stuff on this site lives on specific pages or stays tucked away until you ask for it: the 3D lanyard, the WebGL background panels, the search palette, and the project galleries. Sending all of that to everyone on the homepage made no sense.",
+          "So each of those loads only when you actually need it. The thin loading bar at the top runs on plain CSS instead of extra JavaScript, and sections further down the homepage wait until you scroll near them before doing their work.",
+        ],
+        bullets: [
+          "The homepage only receives short summaries for featured projects instead of full descriptions and image lists.",
+          "I cleaned up how the scrolling tech strip and testimonials measure their widths so the browser doesn't redo layout work on load.",
+          "I replaced heavier tooltip and toast packages with small custom components that do just what I need.",
+          "Project images are cached aggressively so coming back to a page feels instant.",
+        ],
+      },
+      {
+        heading: "Built for everyone",
+        paragraphs: [
+          "Speed gets people to stay, but readability and comfort are what make a site actually pleasant to use.",
+          "My original gray secondary text looked fine on my monitor in dark mode, yet felt slightly washed out in light mode. I darkened it to pass WCAG AA contrast everywhere and gave each project badge its own light and dark color pair instead of forcing one shade to work on both.",
+        ],
+        bullets: [
+          "You can get around the whole site with a keyboard, including a quick-search palette (Cmd+K or Ctrl+K) that adapts to your device.",
+          "When you close a dialog or jump to a page, focus lands on the main content so you aren't stuck tabbing through the navbar again.",
+          "Duplicate elements in looping marquees are hidden from screen readers so nobody hears the same item twice.",
+          "If you have reduced motion turned on in your system settings, animations calm down automatically.",
+        ],
+      },
+      {
+        heading: "Staying maintainable",
+        paragraphs: [
+          "Getting a good score once is easy. Keeping it there after 150+ commits is the real work. I run formatting, type checks, linting, and React Doctor regularly so small mistakes don't quietly pile up.",
+          "At one point the project image gallery got way too big to reason about, so I split it into smaller pieces and cleaned up how gestures and state worked together. That refactor took it to a 100/100 React Doctor score. I also set Vercel to skip rebuilds whenever a commit only changes docs.",
+        ],
+      },
+      {
+        heading: "Lighthouse results",
+        paragraphs: [
+          "Both mobile and desktop now hit 100 across Performance, Accessibility, Best Practices, and SEO, plus 2/2 on Agentic Browsing.",
+        ],
+        bullets: [
+          "Mobile: 1.1 s load (FCP and LCP), 30 ms blocking time, 0 layout shift.",
+          "Desktop: 0.3 s load (FCP and LCP), 20 ms blocking time, 0 layout shift.",
+          "If I rebuild this next year, I'll start with the same habits: paint the first screen right away, load heavy visuals later, care about contrast and keyboard users from day one, and keep checks automated.",
+        ],
+        images: [
+          {
+            src: "/blog/fast-accessible-nextjs-portfolio/lighthouse-mobile.webp",
+            alt: "Mobile Lighthouse report showing 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO, 2/2 Agentic Browsing, 1.1s FCP, 1.1s LCP, 30ms TBT, 0 CLS, and 1.3s Speed Index.",
+            width: 2000,
+            height: 1577,
+            caption:
+              "Mobile Lighthouse: 100 across all four categories, 1.1 s LCP, 0 CLS.",
+          },
+          {
+            src: "/blog/fast-accessible-nextjs-portfolio/lighthouse-desktop.webp",
+            alt: "Desktop Lighthouse report showing 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO, 2/2 Agentic Browsing, 0.3s FCP, 0.3s LCP, 20ms TBT, 0 CLS, and 0.6s Speed Index.",
+            width: 2000,
+            height: 1571,
+            caption:
+              "Desktop Lighthouse: 100 across all four categories, 0.3 s LCP, 0 CLS.",
+          },
         ],
       },
     ],

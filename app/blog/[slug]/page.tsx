@@ -1,9 +1,26 @@
-import Link from "next/link";
+import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { BlogCodeBlock } from "@/components/blog/blog-code-block";
+import { renderBlogInlineText } from "@/components/blog/blog-inline-text";
 import { BlogPostHeader } from "@/components/blog/blog-post-header";
+import { BlogReadingProgress } from "@/components/blog/blog-reading-progress";
+import { BlogToc } from "@/components/blog/blog-toc";
+import { ProjectNavLink } from "@/components/projects/project-nav-link";
 import { posts } from "@/data/posts";
 import { siteConfig } from "@/data/config";
+
+function slugifyHeading(heading: string): string {
+  return heading
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .replace(/\s+/g, "-")
+    .replace(/-+/g, "-");
+}
+
+const MasonryGallery = dynamic(() =>
+  import("@/components/ui/masonry-gallery").then((m) => m.MasonryGallery),
+);
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -11,15 +28,21 @@ interface BlogPostPageProps {
   }>;
 }
 
+function getVisiblePosts() {
+  return process.env.NODE_ENV === "production"
+    ? posts.filter((post) => !post.draft)
+    : posts;
+}
+
 export async function generateStaticParams() {
-  return posts.map((post) => ({
+  return getVisiblePosts().map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = posts.find((p) => p.slug === slug);
+  const post = getVisiblePosts().find((p) => p.slug === slug);
 
   if (!post) {
     return {
@@ -54,18 +77,25 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const currentIndex = posts.findIndex((p) => p.slug === slug);
-  const post = posts[currentIndex];
+  const visiblePosts = getVisiblePosts();
+  const currentIndex = visiblePosts.findIndex((p) => p.slug === slug);
+  const post = visiblePosts[currentIndex];
 
   if (!post) {
     notFound();
   }
 
-  const prevPost = posts[currentIndex - 1];
-  const nextPost = posts[currentIndex + 1];
+  const prevPost = visiblePosts[currentIndex - 1];
+  const nextPost = visiblePosts[currentIndex + 1];
+  const sectionsWithIds = post.sections.map((section) => ({
+    ...section,
+    id: slugifyHeading(section.heading),
+  }));
+  const tocItems = sectionsWithIds.map(({ id, heading }) => ({ id, heading }));
 
   return (
     <article className="w-full pb-24 md:pb-16">
+      <BlogReadingProgress />
       <BlogPostHeader
         post={{
           slug: post.slug,
@@ -79,103 +109,132 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }}
       />
 
-      <div className="container mx-auto max-w-3xl px-4 pt-12 space-y-10">
-        {post.draft && post.brief && (
-          <aside
-            aria-label="Draft brief"
-            className="rounded-xl border border-border/60 bg-muted/30 p-5 sm:p-6 space-y-4"
-          >
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Post Brief (Draft)
-            </h2>
-            <dl className="grid gap-4 text-sm sm:text-base">
-              <div>
-                <dt className="font-semibold text-foreground">Angle</dt>
-                <dd className="mt-0.5 text-muted-foreground">
-                  {post.brief.angle}
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-foreground">Cover</dt>
-                <dd className="mt-0.5 text-muted-foreground leading-relaxed">
-                  {post.brief.cover}
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-foreground">Visuals</dt>
-                <dd className="mt-0.5 text-muted-foreground">
-                  {post.brief.visuals}
-                </dd>
-              </div>
-            </dl>
-          </aside>
-        )}
+      <div className="container mx-auto max-w-6xl px-4 pt-12">
+        <div className="xl:grid xl:grid-cols-[1fr_minmax(0,48rem)_1fr] xl:gap-10">
+          <div className="hidden xl:block" aria-hidden="true" />
+          <div className="mx-auto w-full max-w-3xl space-y-10">
+            {post.draft && post.brief && (
+              <aside
+                aria-label="Draft brief"
+                className="rounded-xl border border-border/60 bg-muted/30 p-5 sm:p-6 space-y-4"
+              >
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                  Post Brief (Draft)
+                </h2>
+                <dl className="grid gap-4 text-sm sm:text-base">
+                  <div>
+                    <dt className="font-semibold text-foreground">Angle</dt>
+                    <dd className="mt-0.5 text-muted-foreground">
+                      {post.brief.angle}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-foreground">Cover</dt>
+                    <dd className="mt-0.5 text-muted-foreground leading-relaxed">
+                      {post.brief.cover}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-semibold text-foreground">Visuals</dt>
+                    <dd className="mt-0.5 text-muted-foreground">
+                      {post.brief.visuals}
+                    </dd>
+                  </div>
+                </dl>
+              </aside>
+            )}
 
-        <div className="space-y-8">
-          {post.sections.map((section) => (
-            <section key={section.heading} className="space-y-3">
-              <h2 className="text-2xl font-semibold tracking-tight">
-                {section.heading}
-              </h2>
-              {section.paragraphs.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="text-base leading-7 text-muted-foreground"
+            <div className="space-y-8">
+              {sectionsWithIds.map((section) => (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  className="scroll-mt-24 space-y-3"
                 >
-                  {paragraph}
-                </p>
-              ))}
-              {section.bullets && section.bullets.length > 0 && (
-                <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
-                  {section.bullets.map((bullet) => (
-                    <li key={bullet} className="leading-7">
-                      {bullet}
-                    </li>
+                  <h2 className="text-2xl font-semibold tracking-tight">
+                    {section.heading}
+                  </h2>
+                  {section.paragraphs.map((paragraph, index) => (
+                    <p
+                      key={index}
+                      className="text-base leading-7 text-muted-foreground"
+                    >
+                      {renderBlogInlineText(paragraph)}
+                    </p>
                   ))}
-                </ul>
-              )}
-            </section>
-          ))}
+                  {section.bullets && section.bullets.length > 0 && (
+                    <ul className="list-disc pl-5 space-y-1.5 text-muted-foreground">
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet} className="leading-7">
+                          {renderBlogInlineText(bullet)}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {section.codeBlocks && section.codeBlocks.length > 0 && (
+                    <div className="space-y-4 pt-1">
+                      {section.codeBlocks.map((block) => (
+                        <BlogCodeBlock
+                          key={
+                            block.filename ?? `${block.language}-${block.code}`
+                          }
+                          {...block}
+                        />
+                      ))}
+                    </div>
+                  )}
+                  {section.images && section.images.length > 0 && (
+                    <div className="pt-2">
+                      <MasonryGallery
+                        images={section.images.map((image) => image.src)}
+                        title={section.heading}
+                        itemMeta={section.images.map((image) => ({
+                          alt: image.alt,
+                          title: image.caption,
+                        }))}
+                        className="h-auto xl:overflow-visible xl:px-0 xl:py-0"
+                      />
+                    </div>
+                  )}
+                </section>
+              ))}
+            </div>
+
+            {(prevPost || nextPost) && (
+              <nav
+                aria-label="Post navigation"
+                className="flex flex-row justify-between items-start gap-4 pt-6 border-t border-border/40"
+              >
+                {prevPost ? (
+                  <ProjectNavLink
+                    href={`/blog/${prevPost.slug}`}
+                    direction="prev"
+                    label="Previous"
+                    title={prevPost.title}
+                    truncate={false}
+                  />
+                ) : (
+                  <div className="flex-1" />
+                )}
+
+                {nextPost ? (
+                  <ProjectNavLink
+                    href={`/blog/${nextPost.slug}`}
+                    direction="next"
+                    label="Next"
+                    title={nextPost.title}
+                    truncate={false}
+                  />
+                ) : (
+                  <div className="flex-1" />
+                )}
+              </nav>
+            )}
+          </div>
+          <aside className="hidden xl:block">
+            <BlogToc items={tocItems} />
+          </aside>
         </div>
-
-        {(prevPost || nextPost) && (
-          <nav
-            aria-label="Post navigation"
-            className="grid gap-4 sm:grid-cols-2 border-t border-border/40 pt-8"
-          >
-            {prevPost ? (
-              <Link
-                href={`/blog/${prevPost.slug}`}
-                className="group flex flex-col gap-1 rounded-xl border border-border/60 p-4 transition-colors hover:border-primary/40 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
-              >
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                  Previous
-                </span>
-                <span className="font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                  {prevPost.title}
-                </span>
-              </Link>
-            ) : (
-              <div />
-            )}
-
-            {nextPost && (
-              <Link
-                href={`/blog/${nextPost.slug}`}
-                className="group flex flex-col items-end gap-1 rounded-xl border border-border/60 p-4 text-right transition-colors hover:border-primary/40 hover:bg-muted/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
-              >
-                <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-                  Next
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-                <span className="font-medium text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                  {nextPost.title}
-                </span>
-              </Link>
-            )}
-          </nav>
-        )}
       </div>
     </article>
   );
