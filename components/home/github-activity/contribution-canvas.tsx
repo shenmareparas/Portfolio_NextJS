@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import "@/components/ui/warm-tooltip.css";
+import { WarmTooltipPortal } from "@/components/ui/warm-tooltip/tooltip-portal";
+import { useWarmTooltipGroup } from "@/components/ui/warm-tooltip/use-warm-tooltip-group";
 import type { GithubContributionData } from "@/types/github";
-import type { HoverHit } from "./canvas-types";
 import { getPalette } from "./palette";
 import { drawGridScene, GRID_DURATION_MS } from "./scenes/scene-grid";
 import { formatDayTooltip } from "./stats";
@@ -37,15 +39,52 @@ export function ContributionCanvas({
 }: ContributionCanvasProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const anchorRef = useRef<HTMLSpanElement>(null);
   const pointerRef = useRef<{ x: number; y: number } | null>(null);
   const sizeRef = useRef<{ width: number; height: number }>({
     width: 0,
     height: 0,
   });
   const startTimeRef = useRef<number>(0);
+  const lastReplayKeyRef = useRef<number>(replayKey);
+  const hasEnteredViewRef = useRef<boolean>(false);
   const rafRef = useRef<number | null>(null);
-  const [tooltip, setTooltip] = useState<HoverHit | null>(null);
-  const tooltipKeyRef = useRef<string>("");
+  const activeDateRef = useRef<string>("");
+
+  const {
+    id: tooltipId,
+    mounted,
+    current,
+    state: tooltipState,
+    swap,
+    swapDuration,
+    side,
+    group,
+    place,
+    w,
+    h,
+    pop,
+    presence,
+    blur,
+    arrowAt,
+    setTextRef,
+  } = useWarmTooltipGroup({
+    delay: 0,
+    warmWindow: 300,
+    travel: 280,
+    lean: 6,
+  });
+
+  const groupRef = useRef(group);
+  useEffect(() => {
+    groupRef.current = group;
+  }, [group]);
+
+  useEffect(() => {
+    return () => {
+      groupRef.current.reset();
+    };
+  }, []);
 
   const { resolvedTheme } = useTheme();
   const reducedMotion = useSyncExternalStore(
@@ -65,7 +104,13 @@ export function ContributionCanvas({
     if (!ctx) return undefined;
 
     const palette = getPalette(isDark);
-    startTimeRef.current = performance.now();
+    if (replayKey !== lastReplayKeyRef.current) {
+      lastReplayKeyRef.current = replayKey;
+      startTimeRef.current = performance.now();
+    } else if (isInView && !hasEnteredViewRef.current) {
+      hasEnteredViewRef.current = true;
+      startTimeRef.current = performance.now();
+    }
 
     const resizeCanvas = () => {
       const rect = stage.getBoundingClientRect();
@@ -105,19 +150,38 @@ export function ContributionCanvas({
         pointer: pointerRef.current,
       });
 
-      const clampedHit = hit
-        ? {
-            ...hit,
-            x: Math.max(96, Math.min(Math.max(96, width - 96), hit.x)),
-          }
-        : null;
-
-      const nextKey = clampedHit
-        ? `${clampedHit.day.date}:${Math.round(clampedHit.x)}:${Math.round(clampedHit.y)}`
-        : "";
-      if (nextKey !== tooltipKeyRef.current) {
-        tooltipKeyRef.current = nextKey;
-        setTooltip(clampedHit);
+      const anchor = anchorRef.current;
+      if (hit && anchor) {
+        const nextDate = hit.day.date;
+        if (nextDate !== activeDateRef.current) {
+          anchor.style.transform = `translate3d(${hit.x}px, ${hit.y}px, 0)`;
+          activeDateRef.current = nextDate;
+          const api = groupRef.current;
+          api.show(
+            {
+              id: nextDate,
+              trigger: anchor,
+              content: formatDayTooltip(hit.day),
+              side: "top",
+              gap: 10,
+              arrow: true,
+              surfaceColor: "var(--popover)",
+              inkColor: "var(--popover-foreground)",
+              radius: 10,
+              font: 12,
+              px: 9,
+              py: 6,
+              popDuration: 160,
+              popScale: 0.94,
+              popBlur: 4,
+              warmWindow: 300,
+            },
+            api.isWarm() ? "warm" : "cold",
+          );
+        }
+      } else if (activeDateRef.current) {
+        groupRef.current.hide(activeDateRef.current, false);
+        activeDateRef.current = "";
       }
 
       if (!reducedMotion && isInView && progress < 1) {
@@ -170,6 +234,8 @@ export function ContributionCanvas({
     };
   }, [data, replayKey, isInView, isDark, reducedMotion]);
 
+  const showPortal = tooltipState !== "closed" && current !== null && mounted;
+
   return (
     <div
       ref={stageRef}
@@ -180,17 +246,27 @@ export function ContributionCanvas({
         aria-label="GitHub contribution heatmap for the past year"
         className="absolute inset-0 h-full w-full block md:cursor-crosshair touch-pan-y"
       />
-
-      {tooltip && (
-        <div
-          role="tooltip"
-          className="pointer-events-none absolute top-0 left-0 z-20 rounded-full bg-foreground px-3 py-1 font-mono text-[11px] font-medium text-background shadow-md whitespace-nowrap"
-          style={{
-            transform: `translate3d(${tooltip.x}px, ${tooltip.y}px, 0) translate(-50%, calc(-100% - 10px))`,
-          }}
-        >
-          {formatDayTooltip(tooltip.day)}
-        </div>
+      <span
+        ref={anchorRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-0 w-0"
+      />
+      {showPortal && (
+        <WarmTooltipPortal
+          id={tooltipId}
+          current={current}
+          side={side}
+          swap={swap}
+          swapDuration={swapDuration}
+          place={place}
+          w={w}
+          h={h}
+          pop={pop}
+          presence={presence}
+          blur={blur}
+          arrowAt={arrowAt}
+          onTextRef={setTextRef}
+        />
       )}
     </div>
   );

@@ -86,6 +86,7 @@ interface GroupState {
   current: WarmTooltipPayload | null;
   mode: WarmTooltipMode;
   instant: boolean;
+  lastAnchor: [number, number] | null;
   warmUntil: number;
   warm: boolean;
   closeTimer: ReturnType<typeof setTimeout> | undefined;
@@ -121,6 +122,7 @@ export function useWarmTooltipGroup({
     current: null,
     mode: "cold",
     instant: false,
+    lastAnchor: null,
     warmUntil: -Infinity,
     warm: false,
     closeTimer: undefined,
@@ -195,6 +197,7 @@ export function useWarmTooltipGroup({
   const finishClose = useCallback(() => {
     st.current.state = "closed";
     st.current.current = null;
+    st.current.lastAnchor = null;
     setState("closed");
     setCurrent(null);
     notify();
@@ -228,6 +231,11 @@ export function useWarmTooltipGroup({
       const prev = st.current.current;
       const fresh = st.current.state === "closed";
       let nextSwap = { dir: 0, across: !isHorizontal(payload.side) };
+      const [nx, ny] = anchorOf(
+        payload.trigger.getBoundingClientRect(),
+        payload.side,
+        payload.gap,
+      );
       if (
         prev &&
         prev.id !== payload.id &&
@@ -235,19 +243,13 @@ export function useWarmTooltipGroup({
         !reduce &&
         travel > 0
       ) {
-        const [px, py] = anchorOf(
-          prev.trigger.getBoundingClientRect(),
-          prev.side,
-          prev.gap,
-        );
-        const [nx, ny] = anchorOf(
-          payload.trigger.getBoundingClientRect(),
-          payload.side,
-          payload.gap,
-        );
+        const [px, py] =
+          st.current.lastAnchor ??
+          anchorOf(prev.trigger.getBoundingClientRect(), prev.side, prev.gap);
         const across = !isHorizontal(payload.side);
         nextSwap = { dir: Math.sign(across ? ny - py : nx - px) || 1, across };
       }
+      st.current.lastAnchor = [nx, ny];
       st.current.mode = fresh ? mode : mode === "instant" ? "instant" : "move";
       st.current.instant = mode === "instant";
       st.current.current = payload;

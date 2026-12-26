@@ -27,13 +27,16 @@ const securityHeaders = [
   },
   {
     key: "Content-Security-Policy",
-    value: "frame-ancestors 'none';",
+    value: "frame-ancestors 'none'; object-src 'none'; base-uri 'self';",
   },
 ];
 
 const nextConfig: NextConfig = {
   compress: true,
   allowedDevOrigins: ["10.71.167.177", "localhost:3000"],
+  images: {
+    minimumCacheTTL: 2678400,
+  },
   experimental: {
     inlineCss: true,
     optimizePackageImports: ["lucide-react", "framer-motion", "simple-icons"],
@@ -43,6 +46,15 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/project/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
       },
       {
         source: "/favicon.ico",
