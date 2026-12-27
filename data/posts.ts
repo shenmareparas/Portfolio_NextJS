@@ -66,10 +66,14 @@ const rawPosts: BlogPost[] = [
       {
         heading: "How a side project hit nearly 1M installs",
         paragraphs: [
-          "I put [Chess Offline](/projects/chess) on Google Play in August 2023 without much of a plan. I just wanted a clean chess app that worked offline. Over the next 40 months it picked up **961,673 total device acquisitions** with no paid ads.",
-          "Honestly, the download count isn't the most interesting part to me anymore. What actually taught me the most was what happened when I stopped paying attention to it. For almost all of 2025 I barely touched the repo (just four commits the whole year). Installs still trickled in, so I assumed things were fine. Meanwhile the rating sat stuck at 3.59★, and by July 2026 monthly downloads had dropped below 10k.",
+          "I put [Chess Offline](/projects/chess) on Google Play in August 2023 without much of a plan. I just wanted a clean chess app that worked offline. Over the next 40 months it picked up ==961,673 total device acquisitions== with no paid ads.",
+          "Honestly, the download count isn't the most interesting part to me anymore. What actually taught me the most was what happened when I stopped paying attention to it. For almost all of 2025 I barely touched the repo (just four commits the whole year). Installs still trickled in, so I assumed things were fine. Meanwhile the rating sat stuck at **3.59★**, and by July 2026 monthly downloads had dropped below **10k**.",
           "Between July and December 2026 I finally sat down and treated it seriously. I read the reviews, fixed the stuff people complained about, updated the store listing, and kept shipping small improvements. Watching every chart turn back around over those six months taught me a lot.",
         ],
+        callout: {
+          label: "TL;DR",
+          text: "No paid ads, no viral gimmick. Replacing the AI with Stockfish, fixing bugs reported in reviews, and showing up consistently pushed daily players **4x higher** and lifted the Play Store rating from **3.59★ to 4.56★** in six months.",
+        },
       },
       {
         heading: "The numbers so far",
@@ -88,15 +92,20 @@ const rawPosts: BlogPost[] = [
         heading: "What actually made a difference",
         paragraphs: [
           "I didn't try any clever growth hacks. I just stopped ignoring obvious problems and focused on the changes players were asking for.",
-          "First, in July, I replaced my custom chess AI with Stockfish and added proper timer modes. People wanted a tougher, fairer game, and that single change did a lot of the heavy lifting to stop the slide.",
-          "Then from September through November I started treating Play Store reviews like my task list. When users asked to see captured pieces, rotate the pieces in two player mode, or fix stalemate bugs, I shipped them and replied once the update was live. Seeing people come back and flip old reviews to 5 stars was honestly the best part of the whole process.",
+          "First, in July, I ==replaced my custom chess AI with Stockfish== and added proper timer modes. People wanted a tougher, fairer game, and that single change did a lot of the heavy lifting to stop the slide.",
+          "Then from September through November I started treating Play Store reviews like my task list. When users asked to see captured pieces, rotate the pieces in two player mode, or fix stalemate bugs, I shipped them and replied once the update was live. Seeing people come back and flip old reviews to **5 stars** was honestly the best part of the whole process.",
           "In late November and December I upgraded the board experience, added foldable fullscreen support, cleaned up the settings screen, fixed startup stability, and refreshed the Play Store screenshots. That's when December really took off.",
         ],
+        callout: {
+          tone: "quote",
+          label: "Key lesson",
+          text: "Treating Play Store reviews like a real task list turned angry one star feedback into the clearest product roadmap I had.",
+        },
       },
       {
         heading: "Retention doubled",
         paragraphs: [
-          "Downloads are fun to look at, but retention is what tells you if people actually like the app. Between April and December 2026, **retention roughly doubled at every mark**.",
+          "Downloads are fun to look at, but retention is what tells you if people actually like the app. Between April and December 2026, ==retention roughly doubled at every mark==.",
           "Twice as many new players are still opening the app days and weeks later. That also explains why Google Play started recommending it more often in Explore without me spending a rupee on ads.",
         ],
         charts: ["chess-retention"],
@@ -126,7 +135,7 @@ const rawPosts: BlogPost[] = [
       {
         heading: "What I'm taking forward",
         paragraphs: [
-          "Working on an app at this scale changed how I think about software. Good code matters, sure, but what actually grew this app was listening to users, fixing what frustrated them, and showing up consistently.",
+          "Working on an app at this scale changed how I think about software. Good code matters, sure, but what actually grew this app was ==listening to users, fixing what frustrated them, and showing up consistently==.",
           "If you want to see the app itself, the screenshots, tech stack, and Play Store link are all on the [Chess Offline: Play 2 Player project page](/projects/chess).",
         ],
       },
@@ -191,19 +200,24 @@ const rawPosts: BlogPost[] = [
         heading: "Why it matters",
         paragraphs: [
           "Most people who open a portfolio are skimming between tabs, often on their phone. If they have to wait for text to show up, watch the layout jump around, or squint at faint gray labels, they leave before they even see your projects.",
-          "When I built this site, I didn't want a plain white page just to chase a score. I still wanted a 3D badge on the About page, animated backgrounds, a live GitHub graph, and smooth page transitions. I just wanted all of it to feel instant and stay easy to use whether you're on a phone, a trackpad, or a keyboard.",
+          "When I built this site, I didn't want a plain white page just to chase a score. I still wanted a **3D badge** on the About page, **animated backgrounds**, a **live GitHub graph**, and **smooth page transitions**. I just wanted all of it to feel instant and stay easy to use whether you're on a phone, a trackpad, or a keyboard.",
         ],
+        callout: {
+          label: "The goal",
+          text: "Hit ==100/100 across Lighthouse== on both mobile and desktop **without stripping out** the 3D lanyard, shaders, or motion.",
+        },
       },
       {
         heading: "Instant first load",
         paragraphs: [
           "Early on, I had a fade animation wrapped around every page that started at zero opacity. It felt great when clicking from Home to Projects, so I didn't notice the problem at first. On a fresh load, though, it hid my name and intro until JavaScript finished waking up.",
-          "Fixing it was simpler than I expected. The very first screen now shows up immediately, and the fade only kicks in once you start clicking around inside the site. I also set my fonts to render text right away instead of leaving blank space while they download, and stopped the browser from preloading images that aren't even visible yet.",
+          "Fixing it was simpler than I expected. ==The very first screen now shows up immediately==, and the fade only kicks in once you start clicking around inside the site. I also set my fonts to render text right away instead of leaving blank space while they download, and stopped the browser from preloading images that aren't even visible yet.",
         ],
         codeBlocks: [
           {
             filename: "app/template.tsx",
             language: "tsx",
+            highlightLines: [3, 7],
             code: `// Show the first visit right away.
 // Only animate when moving between pages inside the site.
 const shouldAnimate = previousPath !== null && !isBackFromProjectDetails;
@@ -238,8 +252,13 @@ return (
         heading: "Built for everyone",
         paragraphs: [
           "Speed gets people to stay, but readability and comfort are what make a site actually pleasant to use.",
-          "My original gray secondary text looked fine on my monitor in dark mode, yet felt slightly washed out in light mode. I darkened it to pass WCAG AA contrast everywhere and gave each project badge its own light and dark color pair instead of forcing one shade to work on both.",
+          "My original gray secondary text looked fine on my monitor in dark mode, yet felt slightly washed out in light mode. I darkened it to ==pass WCAG AA contrast everywhere== and gave each project badge its own light and dark color pair instead of forcing one shade to work on both.",
         ],
+        callout: {
+          tone: "quote",
+          label: "Rule of thumb",
+          text: "If a single color has to work on both light and dark backgrounds, it usually ends up mediocre on at least one of them.",
+        },
         bullets: [
           "You can get around the whole site with a keyboard, including a quick search palette (Cmd+K or Ctrl+K) that adapts to your device.",
           "When you close a dialog or jump to a page, focus lands on the main content so you aren't stuck tabbing through the navbar again.",
@@ -251,17 +270,17 @@ return (
         heading: "Staying maintainable",
         paragraphs: [
           "Getting a good score once is easy. Keeping it there after 150+ commits is the real work. I run formatting, type checks, linting, and React Doctor regularly so small mistakes don't quietly pile up.",
-          "At one point the project image gallery got way too big to reason about, so I split it into smaller pieces and cleaned up how gestures and state worked together. That refactor took it to a 100/100 React Doctor score. I also set Vercel to skip rebuilds whenever a commit only changes docs.",
+          "At one point the project image gallery got way too big to reason about, so I split it into smaller pieces and cleaned up how gestures and state worked together. That refactor took it to a **100/100 React Doctor score**. I also set Vercel to skip rebuilds whenever a commit only changes docs.",
         ],
       },
       {
         heading: "Lighthouse results",
         paragraphs: [
-          "Both mobile and desktop now hit 100 across Performance, Accessibility, Best Practices, and SEO, plus 2/2 on Agentic Browsing.",
+          "Both mobile and desktop now hit ==100 across Performance, Accessibility, Best Practices, and SEO==, plus **2/2 on Agentic Browsing**.",
         ],
         bullets: [
-          "Mobile: 1.1 s load (FCP and LCP), 30 ms blocking time, 0 layout shift.",
-          "Desktop: 0.3 s load (FCP and LCP), 20 ms blocking time, 0 layout shift.",
+          "**Mobile:** 1.1 s load (FCP and LCP), 30 ms blocking time, 0 layout shift.",
+          "**Desktop:** 0.3 s load (FCP and LCP), 20 ms blocking time, 0 layout shift.",
           "If I rebuild this next year, I'll start with the same habits: paint the first screen right away, load heavy visuals later, care about contrast and keyboard users from day one, and keep checks automated.",
         ],
         images: [

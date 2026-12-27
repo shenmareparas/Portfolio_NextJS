@@ -68,6 +68,12 @@ export function AcquisitionsChart() {
     }
   }
 
+  function handlePointerUp(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") {
+      setHoveredIdx(null);
+    }
+  }
+
   return (
     <figure className="my-2 border-y border-border/60 py-6">
       <figcaption className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between pb-4">
@@ -86,15 +92,6 @@ export function AcquisitionsChart() {
             <span className="text-xs text-muted-foreground">
               {active ? formatMonth(active.month) : "Sep 2023 – Dec 24, 2026"}
             </span>
-            {active && (
-              <button
-                type="button"
-                onClick={() => setHoveredIdx(null)}
-                className="text-xs font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
-              >
-                Reset
-              </button>
-            )}
           </div>
           <p className="text-xs text-muted-foreground min-h-4">
             {active?.note ??
@@ -136,6 +133,8 @@ export function AcquisitionsChart() {
             className="absolute inset-y-0 left-8 sm:left-10 right-0 flex items-end gap-[2px] sm:gap-[3px] touch-pan-y select-none"
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
             onPointerLeave={handlePointerLeave}
             role="group"
             aria-label="Monthly device acquisitions from September 2023 to December 2026, totaling 961,673 devices. Reached a July 2026 low of 9,884 and rebounded to 35,593 through December 24."
@@ -150,9 +149,6 @@ export function AcquisitionsChart() {
                   key={item.month}
                   type="button"
                   aria-label={`${formatMonth(item.month)}: ${item.value.toLocaleString("en-US")} acquisitions${item.note ? `, ${item.note}` : ""}`}
-                  onClick={() =>
-                    setHoveredIdx((prev) => (prev === idx ? null : idx))
-                  }
                   onFocus={() => setHoveredIdx(idx)}
                   onBlur={() => setHoveredIdx(null)}
                   className="group relative flex h-full flex-1 items-end focus-visible:outline-none"

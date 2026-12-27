@@ -74,7 +74,7 @@ export function MasonryGallery({
         focusOnHover={false}
         captions={captions}
         lightbox
-        draggable
+        draggable={false}
         onItemClick={handleItemClick}
       />
     </div>

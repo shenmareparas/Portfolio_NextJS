@@ -74,11 +74,8 @@ export async function HomeOgCard() {
             height: "300px",
             borderRadius: "36px",
             overflow: "hidden",
-            border: "4px solid rgba(255,255,255,0.22)",
-            backgroundColor: "#18181b",
             display: "flex",
             flexShrink: 0,
-            boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -174,11 +171,8 @@ export async function SectionOgCard({
               height: "290px",
               borderRadius: "36px",
               overflow: "hidden",
-              border: "4px solid rgba(255,255,255,0.22)",
-              backgroundColor: "#18181b",
               display: "flex",
               flexShrink: 0,
-              boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -260,22 +254,18 @@ export async function ProjectOgCard({ project }: { project: Project }) {
               height: "216px",
               borderRadius: "44px",
               overflow: "hidden",
-              border: `3px solid ${accentDark}88`,
-              backgroundColor: "#18181b",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              padding: "24px",
               flexShrink: 0,
-              boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={logo}
               alt={project.title}
-              width={168}
-              height={168}
+              width={216}
+              height={216}
               style={{ width: "100%", height: "100%", objectFit: "contain" }}
             />
           </div>

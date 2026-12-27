@@ -86,31 +86,32 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background"
       />
 
-      <m.div
-        initial={shouldAnimate ? { opacity: 0, x: -8 } : false}
-        animate={{ opacity: 1, x: 0 }}
-        transition={
-          shouldAnimate
-            ? { duration: 0.45, delay: 0.05, ease: HERO_EASE }
-            : { duration: 0 }
-        }
-        className="relative z-10 container mx-auto max-w-3xl px-4 pt-24"
-      >
-        <BackButton
-          href="/blog"
-          className="group inline-flex w-fit items-center gap-2 rounded-md py-1 text-sm font-medium text-foreground/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          <ArrowLeft
-            className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
-            aria-hidden="true"
-          />
-          <span className="underline-offset-4 group-hover:underline">
-            Back to Blog
-          </span>
-        </BackButton>
-      </m.div>
+      <div aria-hidden="true" className="pt-24" />
 
       <div className="relative z-10 container mx-auto max-w-3xl px-4 py-12 flex flex-col gap-5">
+        <m.div
+          initial={shouldAnimate ? { opacity: 0, x: -8 } : false}
+          animate={{ opacity: 1, x: 0 }}
+          transition={
+            shouldAnimate
+              ? { duration: 0.45, delay: 0.05, ease: HERO_EASE }
+              : { duration: 0 }
+          }
+        >
+          <BackButton
+            href="/blog"
+            className="group inline-flex w-fit items-center gap-2 rounded-md py-1 text-sm font-medium text-foreground/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <ArrowLeft
+              className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"
+              aria-hidden="true"
+            />
+            <span className="underline-offset-4 group-hover:underline">
+              Back to Blog
+            </span>
+          </BackButton>
+        </m.div>
+
         <m.div
           initial={shouldAnimate ? { opacity: 0, y: 12 } : false}
           animate={{ opacity: 1, y: 0 }}
@@ -198,7 +199,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
             : { duration: 0 }
         }
         aria-hidden="true"
-        className="relative z-10 flex justify-center pb-[calc(5rem+env(safe-area-inset-bottom,0px))] md:pb-6 text-muted-foreground/80"
+        className="relative z-10 flex justify-center pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:pb-6 text-muted-foreground/80"
       >
         <ChevronDown className="h-5 w-5 animate-bounce" />
       </m.div>

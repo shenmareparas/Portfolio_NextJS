@@ -78,7 +78,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-dvh flex flex-col`}
+        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-svh flex flex-col`}
       >
         <ThemeProvider
           attribute="class"

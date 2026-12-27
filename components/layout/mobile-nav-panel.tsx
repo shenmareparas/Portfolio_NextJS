@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import {
@@ -18,7 +17,6 @@ interface MobileNavPanelProps {
   isOpen: boolean;
   pathname: string;
   onClose: () => void;
-  onOpenSearch: () => void;
 }
 
 export function MobileNavPanel({
@@ -26,7 +24,6 @@ export function MobileNavPanel({
   isOpen,
   pathname,
   onClose,
-  onOpenSearch,
 }: MobileNavPanelProps) {
   const router = useRouter();
   const haptic = useMobileHaptics();
@@ -85,17 +82,22 @@ export function MobileNavPanel({
                         onTouchStart={() => router.prefetch(item.href)}
                         onClick={handleClick}
                         className={cn(
-                          "flex h-[52px] items-center justify-between rounded-2xl px-3 text-xl leading-none font-medium tracking-[-0.02em] transition-colors duration-200 hover:bg-muted no-underline",
+                          "flex h-[52px] items-center justify-between rounded-2xl border px-3 text-xl leading-none font-medium tracking-[-0.02em] transition-colors duration-200 no-underline",
                           isActive
-                            ? "bg-secondary text-foreground"
-                            : "text-foreground/85",
+                            ? "border-border/60 bg-foreground/[0.07] text-foreground dark:bg-foreground/[0.1]"
+                            : "border-transparent text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
                           NAV_FOCUS_RING,
                         )}
                       >
                         <span>{item.name}</span>
                         <span
                           aria-hidden="true"
-                          className="font-mono text-xs tracking-tight text-muted-foreground"
+                          className={cn(
+                            "font-mono text-xs tracking-tight transition-colors duration-200",
+                            isActive
+                              ? "text-foreground/75"
+                              : "text-muted-foreground",
+                          )}
                         >
                           0{index + 1}
                         </span>
@@ -104,36 +106,6 @@ export function MobileNavPanel({
                   );
                 })}
               </ul>
-
-              <m.div
-                className="mt-2"
-                initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: prefersReducedMotion ? 0 : 0.45,
-                  ease: NAV_EASE,
-                  delay: prefersReducedMotion ? 0 : 0.3,
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    haptic.trigger("light");
-                    onClose();
-                    onOpenSearch();
-                  }}
-                  className={cn(
-                    "flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-secondary text-[15px] leading-none font-medium text-foreground transition-colors duration-200 hover:bg-muted",
-                    NAV_FOCUS_RING,
-                  )}
-                >
-                  <Search
-                    className="h-4 w-4 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <span>Search</span>
-                </button>
-              </m.div>
             </div>
           </div>
         </m.div>

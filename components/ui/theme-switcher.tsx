@@ -47,6 +47,8 @@ export function ThemeSwitcher({ className }: { className?: string }) {
     });
   };
 
+  const isDark = mounted && resolvedTheme === "dark";
+
   return (
     <WarmTooltip content="Theme" shortcut="T" side="bottom" delay={250}>
       <button
@@ -58,11 +60,26 @@ export function ThemeSwitcher({ className }: { className?: string }) {
         )}
         aria-label="Toggle theme (t)"
       >
-        {mounted && resolvedTheme === "dark" ? (
-          <Moon className="h-5 w-5" />
-        ) : (
-          <Sun className="h-5 w-5" />
-        )}
+        <span className="relative flex h-5 w-5 items-center justify-center">
+          <Sun
+            aria-hidden="true"
+            className={cn(
+              "absolute h-5 w-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+              isDark
+                ? "rotate-90 scale-0 opacity-0"
+                : "rotate-0 scale-100 opacity-100",
+            )}
+          />
+          <Moon
+            aria-hidden="true"
+            className={cn(
+              "absolute h-5 w-5 transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+              isDark
+                ? "rotate-0 scale-100 opacity-100"
+                : "-rotate-90 scale-0 opacity-0",
+            )}
+          />
+        </span>
       </button>
     </WarmTooltip>
   );

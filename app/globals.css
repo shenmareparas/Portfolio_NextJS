@@ -75,6 +75,10 @@
   --radius-lg: var(--radius);
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 html,
 body {
   max-width: 100vw;
@@ -268,4 +272,12 @@ textarea[aria-invalid="true"]:focus-visible {
 .defer-offscreen-section {
   content-visibility: auto;
   contain-intrinsic-size: auto 560px;
+}
+
+.blog-article {
+  --blog-accent: var(--blog-accent-light, var(--foreground));
+}
+
+.dark .blog-article {
+  --blog-accent: var(--blog-accent-dark, var(--foreground));
 }

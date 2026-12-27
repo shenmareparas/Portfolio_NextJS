@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
@@ -34,6 +40,22 @@ const INITIAL_PILL: PillState = {
   slide: false,
 };
 
+const MOBILE_QUERY = "(max-width: 767px)";
+
+function subscribeMobileViewport(callback: () => void) {
+  const mql = window.matchMedia(MOBILE_QUERY);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getMobileViewportSnapshot() {
+  return window.matchMedia(MOBILE_QUERY).matches;
+}
+
+function getMobileViewportServerSnapshot() {
+  return false;
+}
+
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
@@ -41,6 +63,11 @@ export function Header() {
   const { openCommandPalette } = useKeyboard();
   const isMac = useIsMac();
   const isMobile = useIsMobile();
+  const isMobileViewport = useSyncExternalStore(
+    subscribeMobileViewport,
+    getMobileViewportSnapshot,
+    getMobileViewportServerSnapshot,
+  );
   const prefersReducedMotion = useReducedMotion();
 
   const panelId = useId();
@@ -49,7 +76,7 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [pill, setPill] = useState<PillState>(INITIAL_PILL);
 
-  const isDrawerOpen = isMenuOpen && isMobile;
+  const isDrawerOpen = isMenuOpen && isMobileViewport;
 
   useScrollLock(isDrawerOpen);
 
@@ -184,10 +211,10 @@ export function Header() {
                       onBlur={handleListLeave}
                       onClick={handleClick}
                       className={cn(
-                        "relative flex h-9 items-center rounded-full px-3.5 text-sm leading-none transition-colors duration-200 no-underline",
+                        "relative flex h-9 items-center rounded-full border px-3.5 text-sm leading-none transition-colors duration-200 no-underline",
                         isActive
-                          ? "font-medium text-foreground"
-                          : "text-muted-foreground hover:text-foreground",
+                          ? "border-border/60 bg-foreground/[0.07] font-medium text-foreground dark:bg-foreground/[0.1]"
+                          : "border-transparent text-muted-foreground hover:text-foreground",
                         NAV_FOCUS_RING,
                       )}
                     >
@@ -236,7 +263,10 @@ export function Header() {
                   setIsMenuOpen((prev) => !prev);
                 }}
                 className={cn(
-                  "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-foreground transition-colors duration-200 hover:bg-muted md:hidden",
+                  "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border transition-colors duration-200 md:hidden",
+                  isDrawerOpen
+                    ? "border-transparent bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "border-border/60 bg-foreground/[0.06] text-foreground hover:bg-foreground/[0.1] dark:bg-foreground/[0.08] dark:hover:bg-foreground/[0.14]",
                   NAV_FOCUS_RING,
                 )}
               >
@@ -273,7 +303,6 @@ export function Header() {
             isOpen={isDrawerOpen}
             pathname={pathname}
             onClose={() => setIsMenuOpen(false)}
-            onOpenSearch={openCommandPalette}
           />
         </div>
       </header>

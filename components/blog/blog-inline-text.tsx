@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const INLINE_TOKEN_PATTERN =
-  /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]+\)|\b(?:Cmd|Ctrl|Shift|Alt|Option|Opt)(?:\+(?:Cmd|Ctrl|Shift|Alt|Option|Opt|[A-Za-z0-9]|Esc|Enter|Tab|Space))+\b)/g;
+  /(\*\*[^*]+\*\*|==[^=]+==|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/|\/)[^)\s]+\)|\b(?:Cmd|Ctrl|Shift|Alt|Option|Opt)(?:\+(?:Cmd|Ctrl|Shift|Alt|Option|Opt|[A-Za-z0-9]|Esc|Enter|Tab|Space))+\b)/g;
 
 const KBD_CLASS_NAME =
   "inline-flex items-center justify-center rounded-md border border-border/80 bg-muted/80 px-1.5 py-0.5 align-baseline font-mono text-[0.8em] font-medium leading-none text-foreground shadow-[0_1px_0_var(--border)]";
@@ -40,6 +40,17 @@ export function renderBlogInlineText(text: string): ReactNode[] {
         <strong key={key} className="font-semibold text-foreground">
           {part.slice(2, -2)}
         </strong>
+      );
+    }
+
+    if (part.startsWith("==") && part.endsWith("==") && part.length >= 4) {
+      return (
+        <mark
+          key={key}
+          className="rounded-sm bg-[color-mix(in_srgb,var(--blog-accent,var(--foreground))_16%,transparent)] px-1 py-0.5 font-medium text-foreground dark:bg-[color-mix(in_srgb,var(--blog-accent,var(--foreground))_26%,transparent)]"
+        >
+          {part.slice(2, -2)}
+        </mark>
       );
     }
 

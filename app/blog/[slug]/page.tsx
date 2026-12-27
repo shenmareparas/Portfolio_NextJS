@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { BlogCodeBlock } from "@/components/blog/blog-code-block";
 import { renderBlogInlineText } from "@/components/blog/blog-inline-text";
 import { BlogPostHeader } from "@/components/blog/blog-post-header";
@@ -86,8 +87,17 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   }));
   const tocItems = sectionsWithIds.map(({ id, heading }) => ({ id, heading }));
 
+  const accentLight = post.header?.colors?.[0];
+  const accentDark = post.header?.colors?.[3] ?? accentLight;
+  const articleStyle = accentLight
+    ? ({
+        "--blog-accent-light": accentLight,
+        "--blog-accent-dark": accentDark,
+      } as CSSProperties)
+    : undefined;
+
   return (
-    <article className="w-full pb-16">
+    <article className="blog-article w-full pb-16" style={articleStyle}>
       <BlogReadingProgress />
       <BlogPostHeader
         post={{
@@ -165,6 +175,33 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       ))}
                     </ul>
                   )}
+                  {section.callout &&
+                    (section.callout.tone === "quote" ? (
+                      <blockquote className="my-2 border-l-2 border-[var(--blog-accent,var(--foreground))] pl-5 py-1 space-y-1">
+                        {section.callout.label && (
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--blog-accent,var(--muted-foreground))] not-italic">
+                            {section.callout.label}
+                          </p>
+                        )}
+                        <p className="text-lg leading-relaxed text-foreground">
+                          {renderBlogInlineText(section.callout.text)}
+                        </p>
+                      </blockquote>
+                    ) : (
+                      <aside
+                        aria-label={section.callout.label ?? "Note"}
+                        className="my-2 rounded-xl border border-border/60 border-l-2 border-l-[var(--blog-accent,var(--foreground))] bg-[color-mix(in_srgb,var(--blog-accent,var(--muted))_7%,transparent)] p-4 sm:p-5 space-y-1.5"
+                      >
+                        {section.callout.label && (
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--blog-accent,var(--foreground))]">
+                            {section.callout.label}
+                          </p>
+                        )}
+                        <p className="text-sm sm:text-base leading-7 text-foreground/90">
+                          {renderBlogInlineText(section.callout.text)}
+                        </p>
+                      </aside>
+                    ))}
                   {section.codeBlocks && section.codeBlocks.length > 0 && (
                     <div className="space-y-4 pt-1">
                       {section.codeBlocks.map((block) => (

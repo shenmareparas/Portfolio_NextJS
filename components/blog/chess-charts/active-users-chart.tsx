@@ -116,6 +116,12 @@ export function ActiveUsersChart() {
     }
   }
 
+  function handlePointerUp(e: PointerEvent<SVGSVGElement>) {
+    if (e.pointerType !== "mouse") {
+      setHoveredIdx(null);
+    }
+  }
+
   return (
     <figure className="my-2 border-y border-border/60 py-6">
       <figcaption className="flex flex-wrap items-start justify-between gap-3 sm:gap-4 pb-4">
@@ -151,17 +157,7 @@ export function ActiveUsersChart() {
           <p className="text-xs text-muted-foreground">
             {formatDate(active.date)}
             {active.milestone ? ` · Shipped ${active.milestone}` : ""}
-            {hoveredIdx !== null ? (
-              <button
-                type="button"
-                onClick={() => setHoveredIdx(null)}
-                className="ml-2 font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
-              >
-                Reset
-              </button>
-            ) : (
-              " · Drag or hover to inspect"
-            )}
+            {hoveredIdx === null ? " · Drag or hover to inspect" : ""}
           </p>
         </div>
       </figcaption>
@@ -175,6 +171,8 @@ export function ActiveUsersChart() {
           aria-label="Weekly 2026 DAU and MAU chart showing a July trough near 1,485 DAU and 21,302 MAU rebounding to 9,676 DAU and 57,219 MAU on December 24."
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
           onPointerLeave={handlePointerLeave}
         >
           <defs>

@@ -31,10 +31,17 @@ export type BlogChartId =
   | "chess-retention"
   | "chess-ratings";
 
+export interface BlogCallout {
+  label?: string;
+  text: string;
+  tone?: "note" | "quote";
+}
+
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
+  callout?: BlogCallout;
   codeBlocks?: BlogCodeBlock[];
   images?: BlogImage[];
   charts?: BlogChartId[];
