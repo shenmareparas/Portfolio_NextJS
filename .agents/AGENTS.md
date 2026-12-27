@@ -36,6 +36,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
   - `image: "/project/<slug>/banner.webp"`, `galleryLayout: "carousel" | "vertical"`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` (`>= 4.70:1` WCAG AA).
   - Crop window screenshots flush to the frame so light/dark themes share clean alpha-hugging `filter: drop-shadow(...)` elevation.
 - Favicons/app icons use Next.js metadata files (`app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`) plus fallback `public/favicon.ico`.
+- Link previews (Open Graph / Twitter) use route-level `opengraph-image.tsx` (`1200×630` PNG via `next/og`, solid `#0a0a0a` base, `6px` top accent bar, `shenmareparas.tech` / `@shenmareparas` footer, mobile-readable Inter typography) plus `app/twitter-image.tsx` and `app/manifest.ts`. Shared layouts live in `components/og/`; local Inter `.woff` fonts live in `assets/fonts/`; pre-converted `256×256` PNG project logos live in `assets/og/logos/` (Satori does not reliably decode WebP). Always build page metadata via `buildPageMetadata()` (`lib/metadata.ts`) and omit explicit `openGraph.images` / `twitter.images` so colocated `opengraph-image.tsx` files are never overridden. `data/config.ts` uses `title.template: "%s | Paras Shenmare"`.
 - Keep standalone SVG icons (`AntigravityIcon`, `AzureIcon`, `JavaIcon`, `VscodeIcon`) in `components/ui/` for Fast Refresh compliance, and mark decorative SVGs `aria-hidden="true"`.
 
 ## Key Commands

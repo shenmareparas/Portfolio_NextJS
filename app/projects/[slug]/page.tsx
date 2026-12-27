@@ -9,8 +9,8 @@ import {
   ProjectLinks,
   ProjectNavigation,
 } from "@/components/projects/project-detail-parts";
-import { siteConfig } from "@/data/config";
 import { projects as projectsData } from "@/data/projects";
+import { buildPageMetadata } from "@/lib/metadata";
 import { Project } from "@/types/project";
 
 const CoverflowCarousel = dynamic(() =>
@@ -42,44 +42,15 @@ export async function generateMetadata({ params }: ProjectPageProps) {
     };
   }
 
-  const shareTitle =
-    project.share?.title || `${project.title} | Paras Shenmare`;
-  const shareDescription = project.share?.description || project.description;
-  const rawImage = project.share?.image || project.image;
-  const shareImage = rawImage.startsWith("http")
-    ? rawImage
-    : `${siteConfig.url}${rawImage}`;
-  const projectUrl = `${siteConfig.url}/projects/${slug}`;
-
-  return {
+  return buildPageMetadata({
     title: project.title,
     description: project.description,
-    alternates: {
-      canonical: `/projects/${slug}`,
-    },
-    openGraph: {
-      title: shareTitle,
-      description: shareDescription,
-      url: projectUrl,
-      siteName: siteConfig.title,
-      type: "article",
-      images: [
-        {
-          url: shareImage,
-          width: 1200,
-          height: 630,
-          alt: project.title,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: shareTitle,
-      description: shareDescription,
-      creator: siteConfig.metadata.twitter.creator,
-      images: [shareImage],
-    },
-  };
+    path: `/projects/${slug}`,
+    ogTitle: project.share?.title || `${project.title} | Paras Shenmare`,
+    ogDescription: project.share?.description || project.description,
+    type: "article",
+    tags: project.tags,
+  });
 }
 
 function ProjectMedia({ project }: { project: Project }) {

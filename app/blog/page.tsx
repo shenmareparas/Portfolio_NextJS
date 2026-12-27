@@ -1,16 +1,15 @@
 import { Metadata } from "next";
 import { BlogIndexClient } from "@/components/blog/blog-index-client";
 import { posts } from "@/data/posts";
+import { buildPageMetadata } from "@/lib/metadata";
 import type { BlogPostSummary } from "@/types/blog";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Blog",
   description:
     "Notes on building mobile apps, chess app analytics, engineering craft, and milestones.",
-  alternates: {
-    canonical: "/blog",
-  },
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   const visiblePosts: BlogPostSummary[] = (

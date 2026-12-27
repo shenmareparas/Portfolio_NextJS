@@ -5,15 +5,14 @@ import { ContactMosaicPanel } from "@/components/contact/contact-mosaic-panel";
 import { FadeIn } from "@/components/motion/fade-in";
 import { contactConfig } from "@/data/contact";
 import { testimonials } from "@/data/testimonials";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
     "Get in touch for mobile app development, web projects, collaborations, or software engineering opportunities.",
-  alternates: {
-    canonical: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

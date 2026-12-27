@@ -39,6 +39,7 @@ Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 - **GitHub Activity** — Full-year contribution graph rendered on a HiDPI canvas with live data, streak stats, and interactive tooltips.
 - **3D ID Badge** — Interactive Three.js lanyard on `/about` and `/qr` with drag-to-swing and tap-to-flip physics, plus mobile vCard support.
 - **Contact & Testimonials** — Validated Formspree contact form (`Cmd/Ctrl+Enter` to send), quick-copy actions, and a draggable testimonial marquee.
+- **Link Previews & SEO** — Statically prerendered `1200×630` PNG Open Graph and Twitter/X cards for every route, project, and blog post (`next/og`, local Inter WOFF fonts in `assets/fonts/`, PNG project logos in `assets/og/logos/`, `lib/metadata.ts`, and `app/manifest.ts`).
 - **Keyboard Navigation** — Command palette (`Cmd/Ctrl+K` or `/`), route chords (`g h/p/a/c`), theme toggle (`t`), and a shortcuts modal (`?`).
 
 ## Development
@@ -73,8 +74,9 @@ app/            App Router pages, API routes, metadata routes, and global styles
 components/     UI primitives, layout, feature sections, and 3D/WebGL views
 data/           All portfolio content and site configuration
 hooks/          Custom hooks (keyboard nav, marquee, haptics, OS detection)
-lib/            Shared helpers (`cn`, `copyText`, `haptics`, `github-contributions`, `blog-reading-time`)
+lib/            Shared helpers (`cn`, `copyText`, `haptics`, `github-contributions`, `blog-reading-time`, `metadata`, `og-assets`)
 types/          Shared TypeScript types
+assets/         Local Inter WOFF fonts and PNG project logos for static OG image generation
 public/         Static assets, project media, portraits, and resume
 vercel.json     Skips Vercel rebuilds on docs-only (*.md, .agents/**) commits
 ```

@@ -1,24 +1,15 @@
 import { Metadata } from "next";
 import { profile } from "@/data/profile";
+import { buildPageMetadata } from "@/lib/metadata";
 import { QrContent } from "./qr-content";
 
-export const metadata: Metadata = {
-  title: `Connect | ${profile.fullName}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: "Connect",
   description: `Professional contact information for ${profile.fullName} - ${profile.title}. Scan to save contact or follow on social media.`,
-  openGraph: {
-    title: `Connect with ${profile.fullName}`,
-    description: `Connect with ${profile.fullName} - ${profile.title}`,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `Connect with ${profile.fullName}`,
-    description: `Digital business card for ${profile.fullName}`,
-  },
-  alternates: {
-    canonical: "/qr",
-  },
-};
+  path: "/qr",
+  ogTitle: `Connect with ${profile.fullName}`,
+  ogDescription: `Digital business card for ${profile.fullName} - ${profile.title}.`,
+});
 
 export default function QrPage() {
   return <QrContent />;

@@ -5,6 +5,7 @@ import { ArrowRight, FileText, Mouse } from "lucide-react";
 import { Metadata } from "next";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/data/config";
+import { buildPageMetadata } from "@/lib/metadata";
 
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { projects } from "@/data/projects";
@@ -18,15 +19,15 @@ import { GitHubActivity } from "@/components/home/github-activity/github-activit
 import { ProjectSummary } from "@/types/project";
 
 export const metadata: Metadata = {
-  title: {
-    absolute: profile.fullName,
-  },
-  description: siteConfig.description,
+  ...buildPageMetadata({
+    title: profile.fullName,
+    description: siteConfig.description,
+    path: "/",
+    ogTitle: siteConfig.title,
+    absoluteTitle: true,
+  }),
   verification: {
     google: "BL8qYWOaDd-2ODnXJxJU1Zr0LjTdtjPBvde1lJnhje0",
-  },
-  alternates: {
-    canonical: "/",
   },
 };
 

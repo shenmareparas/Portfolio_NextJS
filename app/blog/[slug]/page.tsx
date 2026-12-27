@@ -9,8 +9,9 @@ import { BlogToc } from "@/components/blog/blog-toc";
 import { ChessAnalyticsChart } from "@/components/blog/chess-charts";
 import { ProjectNavLink } from "@/components/projects/project-nav-link";
 import { posts } from "@/data/posts";
+import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { siteConfig } from "@/data/config";
+import { buildPageMetadata } from "@/lib/metadata";
 
 function slugifyHeading(heading: string): string {
   return heading
@@ -53,29 +54,15 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
     };
   }
 
-  const postUrl = `${siteConfig.url}/blog/${post.slug}`;
-
-  return {
+  return buildPageMetadata({
     title: post.title,
     description: post.description,
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: `${post.title} | Paras Shenmare`,
-      description: post.description,
-      url: postUrl,
-      siteName: siteConfig.title,
-      type: "article",
-      publishedTime: post.publishedAt,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${post.title} | Paras Shenmare`,
-      description: post.description,
-      creator: siteConfig.metadata.twitter.creator,
-    },
-  };
+    path: `/blog/${post.slug}`,
+    type: "article",
+    publishedTime: post.publishedAt,
+    authors: [profile.fullName],
+    tags: post.tags,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

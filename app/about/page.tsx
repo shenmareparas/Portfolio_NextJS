@@ -9,14 +9,13 @@ import { FadeIn } from "@/components/motion/fade-in";
 import { RenderedIcon } from "@/components/ui/rendered-icon";
 
 import { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description: "Learn more about my background, skills, and education.",
-  alternates: {
-    canonical: "/about",
-  },
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

@@ -38,7 +38,7 @@ export const siteConfig = {
   metadata: {
     title: {
       default: "Paras Shenmare",
-      template: "%s | Paras",
+      template: "%s | Paras Shenmare",
     },
     description:
       "Passionate Software Developer specializing in Flutter, Android and iOS development.",

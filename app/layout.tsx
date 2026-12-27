@@ -31,28 +31,16 @@ export const metadata: Metadata = {
   description: siteConfig.metadata.description,
   keywords: siteConfig.keywords,
   metadataBase: new URL(siteConfig.url),
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     ...siteConfig.metadata.openGraph,
     url: siteConfig.url,
     title: siteConfig.title,
     description: siteConfig.description,
-    images: [
-      {
-        url: "/cover.webp",
-        width: 1200,
-        height: 630,
-        alt: siteConfig.title,
-      },
-    ],
   },
   twitter: {
     ...siteConfig.metadata.twitter,
     title: siteConfig.title,
     description: siteConfig.description,
-    images: ["/cover.webp"],
   },
   applicationName: "Paras Shenmare Portfolio",
   authors: [{ name: "Paras Shenmare", url: siteConfig.url }],

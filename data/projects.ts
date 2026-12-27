@@ -48,7 +48,7 @@ export const projects: Project[] = [
     description:
       "Feature-rich offline chess game with Stockfish AI and pass-and-play 2-player mode.",
     fullDescription:
-      "Built a high-performance cross-platform chess game using Flutter and the Flame engine. Features the Stockfish 18 AI engine across 5 difficulty levels, offline pass-and-play multiplayer, timed matches, and customizable board themes. Gained 750,000+ downloads and maintained a 4+ star rating on the Play Store.",
+      "Built a high-performance cross-platform chess game using Flutter and the Flame engine. Features the Stockfish 19 AI engine across 5 difficulty levels, offline pass-and-play multiplayer, timed matches, and customizable board themes. Gained 961k+ downloads and maintained a 4+ star rating on the Play Store.",
     featured: true,
     tags: ["Flutter", "Dart", "Flame Engine", "Chess AI", "Android", "iOS"],
     role: "Lead Developer",
@@ -65,9 +65,9 @@ export const projects: Project[] = [
       dark: "#2EA66E",
     },
     share: {
-      title: "Chess Offline: Play 2 Player - Stockfish 18 Engine",
+      title: "Chess Offline: Play 2 Player - Stockfish 19 Engine",
       description:
-        "High-performance offline chess game with 750,000+ downloads, 5 AI difficulty levels, and pass-and-play multiplayer on Google Play.",
+        "High-performance offline chess game with 961k+ downloads, 5 AI difficulty levels, and pass-and-play multiplayer on Google Play.",
     },
     gallery: [
       "/project/chess/1.webp",
@@ -322,6 +322,11 @@ export const projects: Project[] = [
       dark: "#DBDED6",
     },
     gallery: ["/project/vision_pro/1.webp", "/project/vision_pro/2.webp"],
+    share: {
+      title: "Apple Vision Pro UI - Spatial Design Concept in Flutter",
+      description:
+        "Flutter UI concept exploring immersive, spatial computing interfaces inspired by Apple Vision Pro.",
+    },
   },
   {
     slug: "music-player",
@@ -346,11 +351,21 @@ export const projects: Project[] = [
       "/project/music_player/2.webp",
       "/project/music_player/3.webp",
     ],
+    share: {
+      title: "Music Player - Kotlin & Jetpack Compose Streaming App",
+      description:
+        "Native Android music streaming app with adaptive gradient backgrounds, swipe gestures, and haptic feedback.",
+    },
   },
   {
     slug: "stopwatch",
     title: "Stopwatch",
     description: "Neumorphic Timer App",
+    share: {
+      title: "Stopwatch - Neumorphic Timer & Analog Clock in Flutter",
+      description:
+        "Minimal Flutter stopwatch and analog clock featuring a tactile neumorphic UI for light and dark themes.",
+    },
     fullDescription:
       "A beautifully designed Flutter application featuring a stopwatch and analog clock with a modern neumorphic UI design.",
     tags: ["Flutter", "Dart", "UI Design", "Android", "iOS"],
