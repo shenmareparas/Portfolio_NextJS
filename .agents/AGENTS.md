@@ -15,7 +15,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
 ## Data & Types
 
 - Do NOT hardcode personal details, experience, education, or project lists in page components — always read from `data/`.
-- Keep shared TypeScript interfaces and types in `types/` (`ProjectSummary`, `ProjectShareInfo`, `ExpertiseItem`, `BlogPost`, `BlogHeaderConfig`, etc.).
+- Keep shared TypeScript interfaces and types in `types/` (`ProjectIndexItem`, `ProjectSummary`, `ProjectShareInfo`, `ExpertiseItem`, `BlogPost`, `BlogHeaderConfig`, etc.).
 - Blog conventions in [posts.ts](../data/posts.ts):
   - Avoid em dashes (`—`) and hyphens (`-`) in blog descriptions and prose; keep hyphens only in slugs, dates, chart IDs, file paths, and code snippets.
   - `draft?: boolean` controls the `Draft` badge and excludes unpublished posts from `app/sitemap.ts`.
@@ -36,7 +36,9 @@ Development guidelines, constraints, and conventions for AI agents working on th
   - `BlogReadingProgress` (`components/blog/blog-reading-progress.tsx`) anchors at the very top edge of the viewport (`fixed inset-x-0 top-0 z-[60] h-[2.5px]`) so it clears the floating capsule navbar cleanly.
   - On mobile (`<= 767px`), `Masonry` lightbox prev/next arrows sit centered at the bottom with `env(safe-area-inset-bottom, 0px)` clearance (`components/ui/masonry.css`). `MasonryLightbox` supports touch swipe left/right (step image) and swipe down (dismiss directly from the release transform via `animateLightboxClose`, applying transforms to `[data-box-image]` rather than its fixed button wrapper), sets `touch-action: none` on `.masonry-lightbox`, and handles `Escape`/arrows in the capture phase (`stopPropagation`). `use-global-keyboard-shortcuts.ts` guards against `[role="dialog"], dialog[open]` so `Escape` closes only the lightbox on project detail pages.
 - Project conventions in [projects.ts](../data/projects.ts):
-  - `featured?: boolean` controls the 3 homepage featured cards; pass trimmed `ProjectSummary[]` from Server Components.
+  - Projects do not include `role` or `timeline` fields; keep `featured?: boolean` strictly for selecting the 3 homepage `FeaturedProjects` cards (do not show `Featured` bands, badges, or filters on `/projects`).
+  - Pass `ProjectIndexItem[]` from Server Components (`app/page.tsx` and `app/projects/page.tsx`) into the shared `ProjectShowcaseCard` (`components/projects/project-showcase-card.tsx`), which uses a flexible full-bleed cover with a frosted app logo tile (`.svg` vs raster aware), wrapping `<h2>`, 2-line description, max 4 accented tags with `+N` overflow, no timeline pill, and no sibling hover dimming or tinted hover wash.
+  - `/projects` (`ProjectsClient`, `ProjectsToolbar`, `ProjectListRow`, backed by `lib/project-filters.ts`) provides live search, sort (`Default order`, `Title A–Z`), category filter pills with counts (`All`, `Mobile`, `Web & AI`, `Desktop & Tools`), and a `Grid` / `List` toggle. `List` view uses an open, unboxed editorial hairline layout (`divide-y divide-border/40`) with fixed aligned columns (`Logo | Project | Stack | Arrow`) and uniform single-line rows. Return navigation from `/projects/[slug]` restores scroll position via `id={project.slug}` and primes keyboard focus via `getGlobalKeyboardNav()`.
   - `image: "/project/<slug>/banner.webp"`, `galleryLayout: "carousel" | "vertical"`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` (`>= 4.70:1` WCAG AA).
   - On `/projects/[slug]`, the left content column is pinned (`xl:sticky xl:top-24 xl:self-start xl:h-[calc(100dvh-7.5rem)]`) with outer wrapper `xl:pt-0 xl:pb-0` so it never shifts while scrolling; the right media column flows naturally with Lenis page scroll (`MasonryGallery` applies `xl:pb-8` bottom clearance).
 - Favicons/app icons use Next.js metadata files (`app/favicon.ico`, `app/icon.png`, `app/apple-icon.png`) plus fallback `public/favicon.ico`.
@@ -56,7 +58,7 @@ Development guidelines, constraints, and conventions for AI agents working on th
 
 1. **Compositor-Only Animations**: Never animate layout properties (`height`, `width`, `top`, `left`). Use `scaleX`/`scaleY` or CSS Grid (`grid-template-rows: 0fr -> 1fr`). Avoid `transition-all` — specify targeted transition properties.
 2. **Dynamic `willChange` & Module Constants**: Only apply `willChange: "transform"` during active interaction. Hoist static style objects to module scope.
-3. **Zero SSR `opacity: 0` on Hero/Reveal Wrappers**: Keep above-the-fold content visible on initial SSR commit; `app/template.tsx` (returning a plain `<div>` when `!shouldAnimate`), `FadeIn`, and `ProjectCard` gate entrance animations on `previousPath !== null`.
+3. **Zero SSR `opacity: 0` on Hero/Reveal Wrappers**: Keep above-the-fold content visible on initial SSR commit; `app/template.tsx` (returning a plain `<div>` when `!shouldAnimate`), `FadeIn`, and `ProjectShowcaseCard` gate entrance animations on `previousPath !== null`.
 4. **Fonts & Image Priority**: Specify `display: "swap"` on `next/font/google`, attach `${inter.variable} ${jetbrainsMono.variable}` (`--font-inter`, `--font-jetbrains-mono`) to `<html>`, and map `--font-sans` / `--font-mono` in `@theme inline` (`app/globals.css`) to avoid Tailwind v4 variable collisions. Omit `priority` on below-the-fold homepage cards; cap `/projects` `priority` at `index < 2`.
 5. **Clean Effects & Pure Updaters**: Return cleanups for every timer, RAF handle, and DOM listener in `useEffect`. Never call `setState` synchronously inside `useEffect` to mirror state, and never mutate refs during render.
 6. **SSR-Safe Client Checks**: Use `useSyncExternalStore` (not `useState` + `useEffect`) for mount flags, media queries, and OS detection (`useIsMac`, `useIsWindows`, `useIsMobile`).

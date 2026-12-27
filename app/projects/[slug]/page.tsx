@@ -159,25 +159,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {project.fullDescription}
             </p>
 
-            <div className="grid grid-cols-2 gap-4 py-3 xl:py-2.5 border-y border-border/40">
-              <div>
-                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">
-                  Role
-                </h3>
-                <p className="mt-1 text-sm sm:text-base font-medium">
-                  {project.role}
-                </p>
-              </div>
-              <div>
-                <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">
-                  Timeline
-                </h3>
-                <p className="mt-1 text-sm sm:text-base font-medium">
-                  {project.timeline}
-                </p>
-              </div>
-            </div>
-
             <ProjectLinks links={project.links} />
           </FadeIn>
 

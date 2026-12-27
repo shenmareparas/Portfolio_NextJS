@@ -1,40 +1,66 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { ProjectSummary } from "@/types/project";
-import { ProjectCard } from "@/components/projects/project-card";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  PROJECT_LIST_COLUMNS,
+  ProjectListRow,
+} from "@/components/projects/project-list-row";
+import { ProjectShowcaseCard } from "@/components/projects/project-showcase-card";
+import { ProjectsToolbar } from "@/components/projects/projects-toolbar";
 import { useNavigation } from "@/components/providers/navigation-provider";
-import { useCardGridNav } from "@/hooks/use-card-grid-nav";
+import { getGlobalKeyboardNav } from "@/hooks/use-card-grid-nav";
+import {
+  filterAndSortProjects,
+  getCategoryCounts,
+} from "@/lib/project-filters";
+import { triggerMobileHaptic } from "@/lib/haptics";
+import { cn } from "@/lib/utils";
+import type {
+  ProjectCategory,
+  ProjectIndexItem,
+  ProjectSortOption,
+  ProjectViewMode,
+} from "@/types/project";
 
-export function ProjectsClient({ projects }: { projects: ProjectSummary[] }) {
+export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
   const { previousPath } = useNavigation();
   const hasMountedRef = useRef(false);
   const [isRestoring, setIsRestoring] = useState(
     () =>
       previousPath?.startsWith("/projects/") && previousPath !== "/projects",
   );
+  const [selectedCategory, setSelectedCategory] =
+    useState<ProjectCategory>("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [sortBy, setSortBy] = useState<ProjectSortOption>("default");
+  const [viewMode, setViewMode] = useState<ProjectViewMode>("grid");
 
-  const {
-    hasHover,
-    activeIndex,
-    focusedIndex,
-    isKeyboardNav,
-    handleHover,
-    handleMouseLeave,
-    handleFocus,
-    handleBlur,
-  } = useCardGridNav();
+  const categoryCounts = useMemo(() => getCategoryCounts(projects), [projects]);
+
+  const filteredProjects = useMemo(
+    () =>
+      filterAndSortProjects(projects, {
+        category: selectedCategory,
+        query: searchQuery,
+        sortBy,
+      }),
+    [projects, selectedCategory, searchQuery, sortBy],
+  );
+
+  const hasActiveFilter =
+    selectedCategory !== "All" ||
+    searchQuery.trim().length > 0 ||
+    sortBy !== "default";
 
   useEffect(() => {
-    let restoreTimer: NodeJS.Timeout | null = null;
-    let resetTimer: NodeJS.Timeout | null = null;
-    let focusTimer: NodeJS.Timeout | null = null;
+    let restoreTimer: ReturnType<typeof setTimeout> | null = null;
+    let resetTimer: ReturnType<typeof setTimeout> | null = null;
+    let focusTimer: ReturnType<typeof setTimeout> | null = null;
 
-    // Handle scrolling back to the previous project
     if (isRestoring) {
       const slug = previousPath?.split(/[?#]/)[0].split("/").pop();
       if (slug) {
-        // Use 0ms to run immediately after mount/paint but allow DOM to be ready
         restoreTimer = setTimeout(() => {
           const element = document.getElementById(slug);
           if (element) {
@@ -42,8 +68,7 @@ export function ProjectsClient({ projects }: { projects: ProjectSummary[] }) {
               behavior: "instant",
               block: "center",
             });
-            // Only focus the card if user is actively navigating via keyboard
-            if (isKeyboardNav) {
+            if (getGlobalKeyboardNav()) {
               const link = element.querySelector("a");
               if (link) {
                 link.focus({ preventScroll: true });
@@ -55,9 +80,7 @@ export function ProjectsClient({ projects }: { projects: ProjectSummary[] }) {
       } else {
         resetTimer = setTimeout(() => setIsRestoring(false), 0);
       }
-    } else if (!hasMountedRef.current && isKeyboardNav) {
-      // If arriving via keyboard navigation on initial mount, prime focus on main-content
-      // so the very next Tab traverses directly through the project cards
+    } else if (!hasMountedRef.current && getGlobalKeyboardNav()) {
       focusTimer = setTimeout(() => {
         const hasOpenDialog =
           document.querySelector('[role="dialog"]') !== null ||
@@ -78,37 +101,108 @@ export function ProjectsClient({ projects }: { projects: ProjectSummary[] }) {
       if (resetTimer) clearTimeout(resetTimer);
       if (focusTimer) clearTimeout(focusTimer);
     };
-  }, [previousPath, isRestoring, isKeyboardNav]);
+  }, [previousPath, isRestoring]);
+
+  function handleResetFilters() {
+    triggerMobileHaptic("selection");
+    setSelectedCategory("All");
+    setSearchQuery("");
+    setSortBy("default");
+  }
 
   return (
     <div
-      className={`container mx-auto py-12 px-4 space-y-8 transition-opacity duration-300 ${
-        isRestoring ? "opacity-0" : "opacity-100"
-      }`}
+      className={cn(
+        "container mx-auto max-w-7xl space-y-10 px-4 py-12 transition-opacity duration-300 md:py-16",
+        isRestoring ? "opacity-0" : "opacity-100",
+      )}
     >
-      <div className="flex flex-col gap-4">
-        <h1 className="text-4xl font-bold tracking-tight">Projects</h1>
-        <p className="text-xl text-muted-foreground">
-          Here are some of the projects I&apos;ve worked on.
-        </p>
-      </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            index={index}
-            isDimmed={activeIndex !== null && activeIndex !== index}
-            isFocused={focusedIndex === index}
-            onHover={() => handleHover(index)}
-            onMouseLeave={handleMouseLeave}
-            onFocus={() => handleFocus(index)}
-            onBlur={() => handleBlur(index)}
-            disabled={!hasHover || isKeyboardNav}
-            priority={index < 2}
-          />
-        ))}
-      </div>
+      <header className="space-y-6 border-b border-border/60 pb-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="space-y-2">
+            <h1 className="font-heading text-4xl font-bold tracking-tight sm:text-5xl">
+              Projects
+            </h1>
+            <p className="max-w-xl text-base text-muted-foreground sm:text-lg">
+              Mobile apps, desktop tools, and web products built with Flutter,
+              Swift, Kotlin, and Next.js.
+            </p>
+          </div>
+          <div className="flex shrink-0 items-center gap-3">
+            <p className="text-sm text-muted-foreground">
+              {filteredProjects.length}{" "}
+              {filteredProjects.length === 1 ? "project" : "projects"}
+              {selectedCategory !== "All" ? ` in ${selectedCategory}` : ""}
+            </p>
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={handleResetFilters}
+                className="rounded-md text-xs font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                Reset
+              </button>
+            )}
+          </div>
+        </div>
+
+        <ProjectsToolbar
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          sortBy={sortBy}
+          onSortChange={setSortBy}
+          viewMode={viewMode}
+          onViewModeChange={setViewMode}
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
+          categoryCounts={categoryCounts}
+        />
+      </header>
+
+      {filteredProjects.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-4 rounded-xl border border-dashed border-border/70 px-6 py-16 text-center">
+          <p className="text-sm text-muted-foreground">
+            No projects match your current filters.
+          </p>
+          <Button variant="outline" size="sm" onClick={handleResetFilters}>
+            Reset filters
+          </Button>
+        </div>
+      ) : viewMode === "list" ? (
+        <section aria-label="Projects list">
+          <div
+            aria-hidden="true"
+            className={cn(
+              "hidden items-center gap-5 border-b border-border/60 px-3 pb-3 text-xs font-medium text-muted-foreground md:grid",
+              PROJECT_LIST_COLUMNS,
+            )}
+          >
+            <span />
+            <span>Project</span>
+            <span>Stack</span>
+            <span className="w-4" />
+          </div>
+          <div className="divide-y divide-border/40 border-b border-border/40">
+            {filteredProjects.map((project) => (
+              <ProjectListRow key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
+      ) : (
+        <section
+          aria-label="Projects grid"
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {filteredProjects.map((project, index) => (
+            <ProjectShowcaseCard
+              key={project.slug}
+              project={project}
+              index={index}
+              priority={index < 2}
+            />
+          ))}
+        </section>
+      )}
     </div>
   );
 }

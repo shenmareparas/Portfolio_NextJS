@@ -34,13 +34,13 @@ Overview of the architecture, file layout, design system, and key technical deta
 │   ├── providers/           # ThemeProvider, NavigationProvider, KeyboardProvider, SmoothScrollProvider
 │   ├── motion/              # Client-navigation-aware FadeIn
 │   ├── home/                # FeaturedProjects, TechStackLoop, Expertise, GitHubActivity (`github-activity/`), Testimonials
-│   ├── projects/            # ProjectCard, ProjectsClient, project-detail-parts, ProjectNavLink
+│   ├── projects/            # ProjectsClient, ProjectsToolbar, ProjectShowcaseCard, ProjectListRow, project-detail-parts, ProjectNavLink
 │   ├── experience/          # ExperienceTimeline
 │   ├── contact/             # ContactForm, ContactFormStatus, ContactQuickLinks, ContactMosaicPanel (Beams + testimonials)
 │   └── about/               # CredentialsSection, CertificationCard, AchievementCard, AboutLanyard, lanyard-textures
 ├── hooks/                   # useCardGridNav, useDraggableMarquee, useMobileHaptics, useScrollLock, useIsWindows, useToast
 ├── data/                    # Source of truth for content (config, contact, profile, projects, experience, education, skills, tech-logos, socials, testimonials, expertise)
-├── lib/                     # Utilities (`cn`), clipboard helper (`clipboard.ts`), GitHub contribution fetcher (`github-contributions.ts`), and shared mobile haptics singleton (`haptics.ts`)
+├── lib/                     # Utilities (`cn`), clipboard helper (`clipboard.ts`), project filters (`project-filters.ts`), GitHub contribution fetcher (`github-contributions.ts`), and shared mobile haptics singleton (`haptics.ts`)
 ├── types/                   # Shared TypeScript interfaces and types (including `github.ts`)
 ├── next.config.ts           # Inline CSS, optimizePackageImports, security & X-Robots-Tag headers
 └── public/                  # Static assets, project screenshots, portrait cutouts, and resume PDF
@@ -54,7 +54,7 @@ Update portfolio content in `data/` rather than hardcoding in page components:
 
 1. **[config.ts](../data/config.ts)** & **[contact.ts](../data/contact.ts)**: Site title, SEO keywords, metadata, OpenGraph defaults, dynamic copyright, Formspree endpoint, and contact page copy/limits.
 2. **[profile.ts](../data/profile.ts)**: Name, bio blocks, email/phone, and resume PDF path.
-3. **[projects.ts](../data/projects.ts)**: 11 projects (`featured: true` highlights 3 flagship projects on the homepage). Supports `galleryLayout: "carousel" | "vertical"` (3D Coverflow for mobile; `MasonryGallery` with FLIP-zoom `<dialog>` lightbox for desktop/web), `image: "/project/<slug>/banner.webp"`, `share?: ProjectShareInfo`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` shades (`>= 4.70:1` WCAG AA contrast).
+3. **[projects.ts](../data/projects.ts)**: 11 projects (`featured: true` selects 3 projects for the homepage `FeaturedProjects` section; no `role` or `timeline` fields). Supports `galleryLayout: "carousel" | "vertical"` (3D Coverflow for mobile; `MasonryGallery` with FLIP-zoom `<dialog>` lightbox for desktop/web), `image: "/project/<slug>/banner.webp"`, `share?: ProjectShareInfo`, theme-aware `GalleryItem`, and `{ light, dark }` `accentColor` shades (`>= 4.70:1` WCAG AA contrast).
 4. **[experience.ts](../data/experience.ts)** & **[education.ts](../data/education.ts)**: Work history, degrees, certifications, and achievements.
 5. **[skills.tsx](../data/skills.tsx)** & **[tech-logos.tsx](../data/tech-logos.tsx)**: Categorized skills and 32 vector logos (`simple-icons/icons`) with official `hoverColor` brand colors for `<LogoLoop />`.
 6. **[socials.tsx](../data/socials.tsx)**, **[testimonials.ts](../data/testimonials.ts)**, **[expertise.ts](../data/expertise.ts)**: Social links (with optional `handle`), endorsements, and focus areas.
@@ -64,7 +64,7 @@ Update portfolio content in `data/` rather than hardcoding in page components:
 ## Key UI Systems
 
 - **Command Palette & Keyboard Navigation**: `CommandPalette` (`⌘K` / `Ctrl+K` / `/`) and `KeyboardShortcutsDialog` (`?`) are lazy-loaded via `next/dynamic(..., { ssr: false })`. The frosted-glass command palette (`components/ui/command-palette.tsx` + `components/ui/command-palette/`) uses a fixed `h-[min(72vh,580px)]` layout with `[scrollbar-gutter:stable]` and non-blur sticky category headers to avoid flicker when switching `All` / `Navigation` / `Projects` / `Blog` / `Actions` tabs, shows live counts, real project logos (`object-contain p-1.5` for `.svg`, `object-cover` for raster, eager/sync decode), blog gradient swatches, `<mark>` query match highlighting, WAI-ARIA combobox controls, empty-state recovery, and contextual footer action verbs. Global shortcuts support Vim chords (`g h`, `g p`, `g a`, `g c`), numeric jumps (`1`–`4`), theme toggle (`t`), and scroll-to-top (`r`).
-- **Card Grid Navigation (`useCardGridNav`)**: Synchronizes hover and keyboard focus with sibling spotlight dimming (`opacity: 0.7`, `scale-[0.98]`), stationary cursor suppression, and `#main-content` focus handoff after modal dismissal or route chords.
+- **Projects Index & Showcase Cards (`components/projects/` & `lib/project-filters.ts`)**: Shared `ProjectShowcaseCard` powers both `/projects` grid mode and homepage `FeaturedProjects` (flexible full-bleed cover with frosted app logo tile, wrapping title, 2-line description, max 4 accented tags with `+N` overflow, no timeline pill, and no sibling hover dimming). `/projects` adds `ProjectsToolbar` (search, `Default order` / `Title A–Z` sort, `All` / `Mobile` / `Web & AI` / `Desktop & Tools` category pills with counts, and `Grid` / `List` toggle) and an open, unboxed `ProjectListRow` index view with hairline dividers and fixed aligned columns (`Logo | Project | Stack | Arrow`). Return navigation from `/projects/[slug]` restores scroll to `id={project.slug}` and checks `getGlobalKeyboardNav()` for focus handoff.
 - **Showcase Media**:
   - `CoverflowCarousel`: 3D phone mockup carousel (`19.5:9` aspect ratio) for mobile projects.
   - `MasonryGallery` / `Masonry`: Single-column draggable gallery (`hoverEffect="lift"`, `focusOnHover`, alpha-hugging `filter: drop-shadow(...)`, native `<dialog open>` FLIP-zoom lightbox).

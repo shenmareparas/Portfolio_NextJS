@@ -13,8 +13,6 @@ export interface Project {
   fullDescription: string;
   featured?: boolean;
   tags: string[];
-  role: string;
-  timeline: string;
   links: {
     github?: string;
     demo?: string;
@@ -33,4 +31,22 @@ export interface Project {
 export type ProjectSummary = Pick<
   Project,
   "slug" | "title" | "description" | "tags" | "image" | "accentColor"
+>;
+
+export type ProjectCategory = "All" | "Mobile" | "Web & AI" | "Desktop & Tools";
+
+export type ProjectSortOption = "default" | "title";
+
+export type ProjectViewMode = "grid" | "list";
+
+export type ProjectIndexItem = Pick<
+  Project,
+  | "slug"
+  | "title"
+  | "description"
+  | "tags"
+  | "links"
+  | "image"
+  | "logo"
+  | "accentColor"
 >;

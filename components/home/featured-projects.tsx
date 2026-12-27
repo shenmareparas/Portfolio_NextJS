@@ -1,25 +1,17 @@
 "use client";
 
-import { ProjectSummary } from "@/types/project";
-import { ProjectCard } from "@/components/projects/project-card";
+import { ProjectIndexItem } from "@/types/project";
+import { ProjectShowcaseCard } from "@/components/projects/project-showcase-card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useCardGridNav } from "@/hooks/use-card-grid-nav";
 import { triggerMobileHaptic } from "@/lib/haptics";
 
-export function FeaturedProjects({ projects }: { projects: ProjectSummary[] }) {
-  const {
-    hasHover,
-    activeIndex,
-    focusedIndex,
-    isKeyboardNav,
-    handleHover,
-    handleMouseLeave,
-    handleFocus,
-    handleBlur,
-  } = useCardGridNav();
-
+export function FeaturedProjects({
+  projects,
+}: {
+  projects: ProjectIndexItem[];
+}) {
   return (
     <section className="container mx-auto px-4 py-12 md:py-24 lg:py-32">
       <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
@@ -32,17 +24,10 @@ export function FeaturedProjects({ projects }: { projects: ProjectSummary[] }) {
       </div>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, index) => (
-          <ProjectCard
+          <ProjectShowcaseCard
             key={project.slug}
             project={project}
             index={index}
-            isDimmed={activeIndex !== null && activeIndex !== index}
-            isFocused={focusedIndex === index}
-            onHover={() => handleHover(index)}
-            onMouseLeave={handleMouseLeave}
-            onFocus={() => handleFocus(index)}
-            onBlur={() => handleBlur(index)}
-            disabled={!hasHover || isKeyboardNav}
           />
         ))}
       </div>

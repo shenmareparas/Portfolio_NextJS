@@ -10,8 +10,6 @@ export const projects: Project[] = [
       "A specialized console for Android developer teams to streamline app reputation and user engagement. Fetches live reviews via the Google Play Developer API (androidpublisher v3), imports historical CSV reports directly from Google Cloud Storage, and automatically translates multi-lingual feedback at zero API cost. Generates contextual developer replies using Google Gemini with dynamic model resolution, custom system prompts with 12 placeholders, targeted per-review directions ('Instruct AI'), and strict 350-character Play Store response limit guardrails before pushing directly to the Play Console with one click.",
     featured: true,
     tags: ["Next.js", "Gemini AI", "Google Play API", "TypeScript"],
-    role: "Full Stack Developer",
-    timeline: "2026",
     links: {
       github: "https://github.com/shenmareparas/play-store-ai-review",
     },
@@ -51,8 +49,6 @@ export const projects: Project[] = [
       "Built a high-performance cross-platform chess game using Flutter and the Flame engine. Features the Stockfish 19 AI engine across 5 difficulty levels, offline pass-and-play multiplayer, timed matches, and customizable board themes. Gained 961k+ downloads and maintained a 4+ star rating on the Play Store.",
     featured: true,
     tags: ["Flutter", "Dart", "Flame Engine", "Chess AI", "Android", "iOS"],
-    role: "Lead Developer",
-    timeline: "2023 - Present",
     links: {
       github: "https://github.com/shenmareparas/Chess",
       playStore:
@@ -101,8 +97,6 @@ export const projects: Project[] = [
       "yt-dlp",
       "FFmpeg",
     ],
-    role: "Developer",
-    timeline: "2026",
     links: {
       github: "https://github.com/shenmareparas/live-wallpaper",
     },
@@ -158,8 +152,6 @@ export const projects: Project[] = [
       "iOS",
       "Web",
     ],
-    role: "Full Stack Developer",
-    timeline: "2023 - 2024",
     links: {
       github: "https://github.com/shenmareparas/VIT_Bhopal_Mess",
       demo: "https://vitbmessdemo.vercel.app",
@@ -217,8 +209,6 @@ export const projects: Project[] = [
     fullDescription:
       "Developed a health-tech mobile application that enables users to input symptoms and receive instant first-aid and over-the-counter medication suggestions. Focused on clean UI/UX and reliable medical data presentation. Reduced user-reported bugs by 25% through rigorous code audits.",
     tags: ["Flutter", "Dart", "Android", "iOS"],
-    role: "Lead Developer",
-    timeline: "2023",
     links: {
       github: "https://github.com/shenmareparas/yodoc",
       playStore:
@@ -251,8 +241,6 @@ export const projects: Project[] = [
     fullDescription:
       "Dual-app system (User + Admin) built with Flutter and Firebase for real-time inventory, orders, and payments. Improved operational efficiency by 45%, reduced manual data entry by 50%, and increased transaction volume by 30%. Features separate dashboards for farmers and buyers.",
     tags: ["Flutter", "Dart", "Firebase", "Android", "iOS"],
-    role: "Full Stack Developer",
-    timeline: "2024",
     links: {
       githubAdmin: "https://github.com/shenmareparas/CropShop-Admin",
       github: "https://github.com/shenmareparas/CropShop",
@@ -310,8 +298,6 @@ export const projects: Project[] = [
     fullDescription:
       "A Flutter-based application showcasing UI design concepts for the Apple Vision Pro. Features immersive interfaces and spatial design elements, demonstrating the capabilities of Flutter for spatial computing.",
     tags: ["Flutter", "Dart", "UI Design", "Android", "iOS"],
-    role: "Developer",
-    timeline: "2024",
     links: {
       github: "https://github.com/shenmareparas/Apple_Vision_Pro_UI",
     },
@@ -335,8 +321,6 @@ export const projects: Project[] = [
     fullDescription:
       "Native Android music streaming application built with Kotlin and Jetpack Compose. Features adaptive gradient backgrounds, REST API integration, tab views, playback controls, swipe gestures, and haptic feedback.",
     tags: ["Kotlin", "Jetpack Compose", "REST API", "Android"],
-    role: "Developer",
-    timeline: "2024",
     links: {
       github: "https://github.com/shenmareparas/music_player",
     },
@@ -369,8 +353,6 @@ export const projects: Project[] = [
     fullDescription:
       "A beautifully designed Flutter application featuring a stopwatch and analog clock with a modern neumorphic UI design.",
     tags: ["Flutter", "Dart", "UI Design", "Android", "iOS"],
-    role: "Developer",
-    timeline: "2024",
     image: "/project/stopwatch/banner.webp",
     logo: "/project/stopwatch/logo.webp",
     accentColor: {
@@ -408,8 +390,6 @@ export const projects: Project[] = [
       "Android",
       "iOS",
     ],
-    role: "Lead Developer",
-    timeline: "2026",
     links: {
       github: "https://github.com/shenmareparas/expense_tracker",
     },
@@ -471,8 +451,6 @@ export const projects: Project[] = [
     fullDescription:
       "A high-performance Discord Music Bot built with Node.js and Bun. Leverages discord.js v14, @discordjs/voice, and yt-dlp to stream audio with an ultra-low latency pipeline. Features rich button control interfaces, dynamic queue management, interactive song searches, automatic voice channel auto-leave guards, and robust fault-tolerant networking to prevent process crashes.",
     tags: ["Node.js", "TypeScript", "Bun", "discord.js", "yt-dlp", "FFmpeg"],
-    role: "Lead Developer",
-    timeline: "2026",
     links: {
       github: "https://github.com/shenmareparas/nexu5-music-bot",
     },

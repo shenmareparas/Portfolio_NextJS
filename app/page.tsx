@@ -17,7 +17,7 @@ import { testimonials } from "@/data/testimonials";
 
 import { Expertise } from "@/components/home/expertise";
 import { GitHubActivity } from "@/components/home/github-activity/github-activity";
-import { ProjectSummary } from "@/types/project";
+import { ProjectIndexItem } from "@/types/project";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -34,16 +34,20 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const featured = projects.filter((p) => p.featured);
-  const featuredProjects: ProjectSummary[] = (
+  const featuredProjects: ProjectIndexItem[] = (
     featured.length > 0 ? featured : projects.slice(0, 3)
-  ).map(({ slug, title, description, tags, image, accentColor }) => ({
-    slug,
-    title,
-    description,
-    tags,
-    image,
-    accentColor,
-  }));
+  ).map(
+    ({ slug, title, description, tags, links, image, logo, accentColor }) => ({
+      slug,
+      title,
+      description,
+      tags,
+      links,
+      image,
+      logo,
+      accentColor,
+    }),
+  );
 
   return (
     <div className="flex flex-1 flex-col items-center w-full max-w-full overflow-x-clip">

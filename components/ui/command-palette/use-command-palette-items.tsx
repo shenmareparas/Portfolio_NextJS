@@ -144,7 +144,6 @@ export function useCommandPaletteItems({
       icon: FolderCode,
       imageSrc: p.logo,
       badge: p.tags[0],
-      meta: p.timeline,
       actionLabel: "Open",
       keywords: ["project", "projects", ...p.tags],
       onSelect: () => router.push(`/projects/${p.slug}`),
