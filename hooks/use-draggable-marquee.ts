@@ -75,6 +75,7 @@ export function useDraggableMarquee({
     }
 
     const frame = (now: number) => {
+      rafId = 0;
       if (!lastTime) lastTime = now;
       const dt = Math.min(0.1, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
@@ -122,8 +123,7 @@ export function useDraggableMarquee({
     };
 
     const wake = () => {
-      if (!isVisible) return;
-      if (rafId) cancelAnimationFrame(rafId);
+      if (!isVisible || rafId) return;
       lastTime = 0;
       rafId = requestAnimationFrame(frame);
     };
@@ -145,6 +145,9 @@ export function useDraggableMarquee({
       dragStartY = e.clientY;
       dragStartOffset = offset;
       dragActive = false;
+      isDragging = true;
+      isGliding = false;
+      velocity = 0;
       dragSamples = [[performance.now(), vertical ? e.clientY : e.clientX]];
       wake();
     };
@@ -161,16 +164,23 @@ export function useDraggableMarquee({
         if (Math.abs(along) < DRAG_THRESHOLD) return;
         if (Math.abs(across) > Math.abs(along)) {
           dragId = -1;
+          isDragging = false;
+          wake();
           return;
         }
         dragActive = true;
         isDragging = true;
         isGliding = false;
         velocity = 0;
+        dragStartOffset = offset;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
         try {
           root.setPointerCapture(e.pointerId);
         } catch {}
         root.setAttribute("data-dragging", "");
+        wake();
+        return;
       }
 
       const next = dragStartOffset - along;
@@ -212,6 +222,7 @@ export function useDraggableMarquee({
 
       dragId = -1;
       dragActive = false;
+      isDragging = false;
       wake();
     };
 

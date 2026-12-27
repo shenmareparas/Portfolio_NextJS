@@ -32,14 +32,14 @@ Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 - **Forms:** React Hook Form, Zod
 - **Tooling:** Bun (`fmt`, `lint`, `check`), React Doctor
 
-## Highlights
+## Features
 
-- **Projects (`/projects`, `/projects/[slug]`):** 3D coverflow carousel for mobile apps and a masonry screenshot gallery with lightbox for desktop and web apps.
-- **GitHub Activity (`/`):** Unboxed full-width HiDPI `<canvas>` 53-week contribution grid with live data (`/api/github-contributions`), scroll-triggered diagonal wave animation (theme-safe redraw), bottom-right legend, `WarmTooltip` hover tooltips (disabled on touch), streak/active-days summary, and replay control.
-- **Blog (`/blog`, `/blog/[slug]`):** Statically generated write-ups from `data/posts.ts` with draft filtering, automatic 200 WPM reading-time calculation (`lib/blog-reading-time.ts`), `horizon` WebGL2 ASCII headers (`flicker`, `scale`, tuned `speed`/`intro`), optional un-boxed featured project header (`BlogProjectCard`), interactive monochrome/emerald analytics charts with touch scrubbing (`components/blog/chess-charts/`), reading progress bar, animated copy-link button, sticky `Contents` sidebar (with smooth scroll-spy), zero-dependency syntax-highlighted code blocks (line numbers, line highlighting, word-wrap toggle, and shell command highlighting), inline bold/code/link/`<kbd>` formatting, and theme-aware `MasonryGallery` screenshot lightboxes with centered `<figcaption>` descriptions.
-- **3D ID Badge (`/about`, `/qr`):** Lazy-loaded Three.js lanyard with drag-to-swing and tap-to-flip physics, cached WebP textures, and mobile vCard actions.
-- **Contact (`/contact`):** Formspree-backed form with Zod validation, `Cmd/Ctrl+Enter` submit, quick-copy contact controls with consistent animated checkmarks, and testimonial carousel.
-- **Keyboard-first navigation:** Grouped `Cmd/Ctrl+K` or `/` command palette (navigation, projects, blog posts, copy current page link, theme toggle, socials), `g h/p/a/c` route chords, `t` theme toggle, and `?` shortcuts modal.
+- **Projects** — 3D coverflow carousel for mobile apps and a masonry gallery with lightbox for desktop and web builds.
+- **Blog** — Statically generated articles with live search, topic filters, reading-time estimates, syntax-highlighted code blocks, interactive charts, WebGL ASCII headers, and a sticky table of contents.
+- **GitHub Activity** — Full-year contribution graph rendered on a HiDPI canvas with live data, streak stats, and interactive tooltips.
+- **3D ID Badge** — Interactive Three.js lanyard on `/about` and `/qr` with drag-to-swing and tap-to-flip physics, plus mobile vCard support.
+- **Contact & Testimonials** — Validated Formspree contact form (`Cmd/Ctrl+Enter` to send), quick-copy actions, and a draggable testimonial marquee.
+- **Keyboard Navigation** — Command palette (`Cmd/Ctrl+K` or `/`), route chords (`g h/p/a/c`), theme toggle (`t`), and a shortcuts modal (`?`).
 
 ## Development
 

@@ -202,9 +202,9 @@ export function BlogToc({ items }: BlogTocProps) {
                   window.history.replaceState(null, "", `#${item.id}`);
                 }}
                 className={cn(
-                  "group relative z-10 flex items-baseline gap-2.5 rounded-r-lg py-1.5 pl-3.5 pr-2 text-sm leading-snug transition-[color,transform] duration-250 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline",
+                  "group relative z-10 flex items-baseline gap-2.5 rounded-r-lg py-1.5 pl-3.5 pr-2 text-sm leading-snug transition-colors duration-250 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline",
                   isActive
-                    ? "translate-x-0.5 font-medium text-foreground"
+                    ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground",
                 )}
               >
