@@ -14,8 +14,10 @@ export default function Template({ children }: { children: React.ReactNode }) {
     previousPath?.startsWith("/projects/") &&
     previousPath !== "/projects";
 
-  // Keep initial SSR load at opacity: 1 so above-the-fold hero content paints immediately without LCP delay
-  const shouldAnimate = previousPath !== null && !isBackFromProjectDetails;
+  // Skip wrapper transform/opacity on /about so the WebGL lanyard canvas doesn't
+  // flicker when its containing block/compositor layer changes on mobile.
+  const shouldAnimate =
+    previousPath !== null && !isBackFromProjectDetails && pathname !== "/about";
 
   return (
     <m.div
