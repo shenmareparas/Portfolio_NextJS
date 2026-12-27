@@ -63,7 +63,7 @@ Update portfolio content in `data/` rather than hardcoding in page components:
 
 ## Key UI Systems
 
-- **Command Palette & Keyboard Navigation**: `CommandPalette` (`⌘K` / `Ctrl+K` / `/`) and `KeyboardShortcutsDialog` (`?`) are lazy-loaded via `next/dynamic(..., { ssr: false })`. Supports Vim chords (`g h`, `g p`, `g a`, `g c`), numeric jumps (`1`–`4`), theme toggle (`t`), and scroll-to-top (`r`).
+- **Command Palette & Keyboard Navigation**: `CommandPalette` (`⌘K` / `Ctrl+K` / `/`) and `KeyboardShortcutsDialog` (`?`) are lazy-loaded via `next/dynamic(..., { ssr: false })`. The frosted-glass command palette (`components/ui/command-palette.tsx` + `components/ui/command-palette/`) uses a fixed `h-[min(72vh,580px)]` layout with `[scrollbar-gutter:stable]` and non-blur sticky category headers to avoid flicker when switching `All` / `Navigation` / `Projects` / `Blog` / `Actions` tabs, shows live counts, real project logos (`object-contain p-1.5` for `.svg`, `object-cover` for raster, eager/sync decode), blog gradient swatches, `<mark>` query match highlighting, WAI-ARIA combobox controls, empty-state recovery, and contextual footer action verbs. Global shortcuts support Vim chords (`g h`, `g p`, `g a`, `g c`), numeric jumps (`1`–`4`), theme toggle (`t`), and scroll-to-top (`r`).
 - **Card Grid Navigation (`useCardGridNav`)**: Synchronizes hover and keyboard focus with sibling spotlight dimming (`opacity: 0.7`, `scale-[0.98]`), stationary cursor suppression, and `#main-content` focus handoff after modal dismissal or route chords.
 - **Showcase Media**:
   - `CoverflowCarousel`: 3D phone mockup carousel (`19.5:9` aspect ratio) for mobile projects.

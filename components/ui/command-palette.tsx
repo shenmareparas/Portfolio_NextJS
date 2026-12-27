@@ -2,22 +2,33 @@
 
 import { useEffect, useState, useMemo, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
-import { AnimatePresence, m } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { createPortal } from "react-dom";
-import { profile } from "@/data/profile";
-import { useToast } from "@/hooks/use-toast";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { setGlobalKeyboardNav } from "@/hooks/use-card-grid-nav";
-import { copyText } from "@/lib/clipboard";
-import { CommandPaletteProps, PaletteItem } from "./command-palette/types";
+import {
+  CommandPaletteProps,
+  PaletteCategoryFilter,
+  PaletteItem,
+} from "./command-palette/types";
+import { useCommandPaletteActions } from "./command-palette/use-command-palette-actions";
 import { useCommandPaletteItems } from "./command-palette/use-command-palette-items";
 import { useCommandPaletteHoverScroll } from "./command-palette/use-command-palette-hover-scroll";
+import { CommandPaletteFilterBar } from "./command-palette/command-palette-filter-bar";
 import {
   CommandPaletteHeader,
   CommandPaletteResults,
   CommandPaletteFooter,
 } from "./command-palette/command-palette-parts";
+
+function focusMainContent() {
+  requestAnimationFrame(() => {
+    const main = document.getElementById("main-content");
+    if (main) {
+      main.focus({ preventScroll: true });
+    }
+  });
+}
 
 function CommandPaletteModal({
   onClose,
@@ -27,10 +38,11 @@ function CommandPaletteModal({
   onOpenShortcuts?: () => void;
 }) {
   const [query, setQuery] = useState("");
+  const [activeCategory, setActiveCategory] =
+    useState<PaletteCategoryFilter>("All");
   const [selectedIndex, setSelectedIndex] = useState(0);
   const router = useRouter();
-  const { resolvedTheme, setTheme } = useTheme();
-  const { toast } = useToast();
+  const prefersReducedMotion = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -48,68 +60,8 @@ function CommandPaletteModal({
     setSelectedIndex,
   });
 
-  const toggleTheme = useCallback(() => {
-    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-    if (document.startViewTransition) {
-      document.startViewTransition(() => {
-        setTheme(nextTheme);
-      });
-    } else {
-      setTheme(nextTheme);
-    }
-  }, [resolvedTheme, setTheme]);
-
-  const copyEmail = useCallback(async () => {
-    const ok = await copyText(profile.email);
-    if (!ok) {
-      toast({
-        title: "Copy failed",
-        description: `Reach me directly at ${profile.email}`,
-        variant: "destructive",
-      });
-      return;
-    }
-    toast({
-      title: "Email copied",
-      description: `${profile.email} copied to clipboard.`,
-      variant: "success",
-    });
-  }, [toast]);
-
-  const copyPhone = useCallback(async () => {
-    const ok = await copyText(profile.phone);
-    if (!ok) {
-      toast({
-        title: "Copy failed",
-        description: `Reach me directly at ${profile.phone}`,
-        variant: "destructive",
-      });
-      return;
-    }
-    toast({
-      title: "Phone number copied",
-      description: `${profile.phone} copied to clipboard.`,
-      variant: "success",
-    });
-  }, [toast]);
-
-  const copyCurrentUrl = useCallback(async () => {
-    const url = typeof window !== "undefined" ? window.location.href : "";
-    const ok = url ? await copyText(url) : false;
-    if (!ok) {
-      toast({
-        title: "Copy failed",
-        description: "Unable to copy the current page link.",
-        variant: "destructive",
-      });
-      return;
-    }
-    toast({
-      title: "Link copied",
-      description: "Current page URL copied to clipboard.",
-      variant: "success",
-    });
-  }, [toast]);
+  const { resolvedTheme, toggleTheme, copyEmail, copyPhone, copyCurrentUrl } =
+    useCommandPaletteActions();
 
   const allItems = useCommandPaletteItems({
     router,
@@ -123,9 +75,9 @@ function CommandPaletteModal({
 
   useScrollLock(true);
 
-  const filteredItems = useMemo(() => {
-    if (!query.trim()) return allItems;
+  const queryMatchedItems = useMemo(() => {
     const q = query.toLowerCase().trim();
+    if (!q) return allItems;
     return allItems.filter(
       (item) =>
         item.title.toLowerCase().includes(q) ||
@@ -134,6 +86,25 @@ function CommandPaletteModal({
         item.keywords?.some((k) => k.toLowerCase().includes(q)),
     );
   }, [allItems, query]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<PaletteCategoryFilter, number> = {
+      All: queryMatchedItems.length,
+      Navigation: 0,
+      Projects: 0,
+      Blog: 0,
+      Actions: 0,
+    };
+    for (const item of queryMatchedItems) {
+      counts[item.category] += 1;
+    }
+    return counts;
+  }, [queryMatchedItems]);
+
+  const filteredItems = useMemo(() => {
+    if (activeCategory === "All") return queryMatchedItems;
+    return queryMatchedItems.filter((item) => item.category === activeCategory);
+  }, [queryMatchedItems, activeCategory]);
 
   // Scroll active item into view ONLY during keyboard navigation
   useEffect(() => {
@@ -147,18 +118,19 @@ function CommandPaletteModal({
     }
   }, [isKeyboardNavRef, selectedIndex]);
 
+  const handleCloseWithFocusRestore = useCallback(() => {
+    inputRef.current?.blur();
+    onClose();
+    focusMainContent();
+  }, [onClose]);
+
   const handleSelectItem = useCallback(
     (item: PaletteItem) => {
       setGlobalKeyboardNav(true);
       inputRef.current?.blur();
       onClose();
       item.onSelect();
-      requestAnimationFrame(() => {
-        const main = document.getElementById("main-content");
-        if (main) {
-          main.focus({ preventScroll: true });
-        }
-      });
+      focusMainContent();
     },
     [onClose],
   );
@@ -173,11 +145,13 @@ function CommandPaletteModal({
       return;
     }
     if (e.key === "ArrowDown" || (e.key === "Tab" && !e.shiftKey)) {
+      if (filteredItems.length === 0) return;
       e.preventDefault();
       setSelectedIndex((prev) =>
         prev < filteredItems.length - 1 ? prev + 1 : 0,
       );
     } else if (e.key === "ArrowUp" || (e.key === "Tab" && e.shiftKey)) {
+      if (filteredItems.length === 0) return;
       e.preventDefault();
       setSelectedIndex((prev) =>
         prev > 0 ? prev - 1 : filteredItems.length - 1,
@@ -191,14 +165,7 @@ function CommandPaletteModal({
       }
     } else if (e.key === "Escape") {
       e.preventDefault();
-      inputRef.current?.blur();
-      onClose();
-      requestAnimationFrame(() => {
-        const main = document.getElementById("main-content");
-        if (main) {
-          main.focus({ preventScroll: true });
-        }
-      });
+      handleCloseWithFocusRestore();
     }
   };
 
@@ -211,24 +178,38 @@ function CommandPaletteModal({
     [setKeyboardNavActive],
   );
 
+  const handleSelectCategory = useCallback(
+    (category: PaletteCategoryFilter) => {
+      setKeyboardNavActive(true);
+      setActiveCategory(category);
+      setSelectedIndex(0);
+      if (listRef.current) {
+        listRef.current.scrollTop = 0;
+      }
+    },
+    [setKeyboardNavActive],
+  );
+
+  const handleResetFilters = useCallback(() => {
+    setKeyboardNavActive(true);
+    setQuery("");
+    setActiveCategory("All");
+    setSelectedIndex(0);
+    inputRef.current?.focus({ preventScroll: true });
+  }, [setKeyboardNavActive]);
+
+  const activeItem =
+    selectedIndex >= 0 ? filteredItems[selectedIndex] : undefined;
+
   return (
-    <div className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-16 sm:pt-24 overscroll-contain">
+    <div className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-[10vh] sm:pt-[12vh] overscroll-contain">
       <m.div
-        initial={{ opacity: 0 }}
+        initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.15 }}
-        onClick={() => {
-          inputRef.current?.blur();
-          onClose();
-          requestAnimationFrame(() => {
-            const main = document.getElementById("main-content");
-            if (main) {
-              main.focus({ preventScroll: true });
-            }
-          });
-        }}
-        className="fixed inset-0 bg-background/80 backdrop-blur-md overscroll-contain touch-none"
+        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
+        onClick={handleCloseWithFocusRestore}
+        className="fixed inset-0 bg-background/60 backdrop-blur-sm dark:bg-black/60 overscroll-contain touch-none"
         aria-hidden="true"
       />
 
@@ -236,18 +217,36 @@ function CommandPaletteModal({
         role="dialog"
         aria-modal="true"
         aria-label="Command Palette"
-        initial={{ opacity: 0, scale: 0.96, y: -8 }}
+        initial={
+          prefersReducedMotion
+            ? { opacity: 1 }
+            : { opacity: 0, scale: 0.97, y: -10 }
+        }
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: -8 }}
-        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-xl max-h-[70vh] flex flex-col rounded-xl border border-border bg-card shadow-2xl overflow-hidden overscroll-contain"
+        exit={
+          prefersReducedMotion
+            ? { opacity: 0 }
+            : { opacity: 0, scale: 0.97, y: -8 }
+        }
+        transition={{
+          duration: prefersReducedMotion ? 0 : 0.2,
+          ease: [0.16, 1, 0.3, 1],
+        }}
+        className="relative z-10 flex h-[min(72vh,580px)] max-h-[calc(100svh-5rem)] w-full max-w-[640px] flex-col overflow-hidden rounded-xl border border-border/60 bg-background/85 text-foreground shadow-[0_24px_70px_-18px_rgb(0_0_0/0.28)] backdrop-blur-xl backdrop-saturate-150 dark:bg-background/75 dark:shadow-[0_28px_80px_-18px_rgb(0_0_0/0.8)] overscroll-contain"
       >
         <CommandPaletteHeader
           inputRef={inputRef}
           query={query}
-          activeItemId={filteredItems[selectedIndex]?.id}
+          activeItemId={activeItem?.id}
           onQueryChange={handleQueryChange}
+          onClearQuery={() => handleQueryChange("")}
           onKeyDown={handleKeyDown}
+        />
+
+        <CommandPaletteFilterBar
+          activeCategory={activeCategory}
+          counts={categoryCounts}
+          onSelectCategory={handleSelectCategory}
         />
 
         <CommandPaletteResults
@@ -255,8 +254,10 @@ function CommandPaletteModal({
           filteredItems={filteredItems}
           selectedIndex={selectedIndex}
           query={query}
+          activeCategory={activeCategory}
           onSelectItem={handleSelectItem}
           onHoverIndex={handleHoverIndex}
+          onResetFilters={handleResetFilters}
           onWheel={handleWheel}
           onScroll={handleScroll}
           onPointerDown={handlePointerDown}
@@ -264,6 +265,7 @@ function CommandPaletteModal({
         />
 
         <CommandPaletteFooter
+          actionLabel={activeItem?.actionLabel}
           onOpenShortcuts={() => {
             onClose();
             onOpenShortcuts?.();

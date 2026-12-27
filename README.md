@@ -41,7 +41,7 @@ Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 - **3D ID Badge** — Interactive Three.js lanyard on `/about` and `/qr` with drag-to-swing and tap-to-flip physics, plus mobile vCard support.
 - **Contact & Testimonials** — Validated Formspree contact form (`Cmd/Ctrl+Enter` to send), quick-copy actions, and a draggable testimonial marquee.
 - **Link Previews & SEO** — Statically prerendered `1200×630` PNG Open Graph and Twitter/X cards for every route, project, and blog post (`next/og`, local Inter WOFF fonts in `assets/fonts/`, PNG project logos in `assets/og/logos/`, `lib/metadata.ts`, and `app/manifest.ts`).
-- **Keyboard Navigation** — Command palette (`Cmd/Ctrl+K` or `/`), route chords (`g h/p/a/c`), theme toggle (`t`), and a shortcuts modal (`?`).
+- **Keyboard Navigation** — Frosted-glass command palette (`Cmd/Ctrl+K` or `/`) with category filter pills and live counts, project logos and blog gradient swatches, match highlighting, contextual action hints, route chords (`g h/p/a/c`), theme toggle (`t`), and a shortcuts modal (`?`).
 
 ## Development
 
