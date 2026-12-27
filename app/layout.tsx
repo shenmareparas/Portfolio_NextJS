@@ -16,13 +16,13 @@ import { projects } from "@/data/projects";
 import { PortraitLock } from "@/components/ui/portrait-lock";
 
 const inter = Inter({
-  variable: "--font-sans",
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
 });
@@ -75,10 +75,22 @@ export default function RootLayout({
     .map(({ slug, title }) => ({ slug, title }));
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var n=navigator,d=n.userAgentData,m=false;if(d&&d.platform){m=/^mac/i.test(d.platform);}else{var u=n.userAgent||'',p=n.platform||'';m=(/Mac/i.test(p)||/Macintosh|Mac OS X/i.test(u))&&!/iPhone|iPad|iPod/i.test(p)&&!/iPhone|iPad|iPod/i.test(u)&&!(p==='MacIntel'&&n.maxTouchPoints>1);}if(m)document.documentElement.dataset.os='mac';}catch(e){}})();",
+          }}
+        />
+      </head>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans antialiased min-h-svh flex flex-col`}
+        className="font-sans antialiased min-h-svh flex flex-col"
       >
         <ThemeProvider
           attribute="class"

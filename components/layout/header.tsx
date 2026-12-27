@@ -241,10 +241,10 @@ export function Header() {
                     <Search className="h-3.5 w-3.5" aria-hidden="true" />
                     <kbd
                       aria-hidden="true"
-                      suppressHydrationWarning
                       className="inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground"
                     >
-                      {isMac ? "⌘K" : "Ctrl+K"}
+                      <span className="shortcut-mac">⌘K</span>
+                      <span className="shortcut-other">Ctrl+K</span>
                     </kbd>
                   </button>
                 </WarmTooltip>

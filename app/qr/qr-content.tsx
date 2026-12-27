@@ -6,7 +6,6 @@ import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
-  ChevronDown,
   FileDown,
   Globe,
   Mail,
@@ -14,6 +13,7 @@ import {
   Share2,
   UserPlus,
 } from "lucide-react";
+import { ScrollHint } from "@/components/ui/scroll-hint";
 import { siWhatsapp } from "simple-icons";
 import type { HapticInput } from "web-haptics";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
@@ -200,7 +200,7 @@ export function QrContent() {
       </div>
 
       {/* Foreground spacer + above-the-fold hero (ID card, name, title, 3 quick actions) */}
-      <div className="pointer-events-none relative z-30 flex min-h-svh w-full max-w-sm flex-col justify-end pb-5">
+      <div className="pointer-events-none relative z-30 flex min-h-svh w-full max-w-sm flex-col justify-end pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:pb-6">
         <section
           aria-label="Profile"
           className="flex flex-col items-center text-center"
@@ -267,30 +267,19 @@ export function QrContent() {
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              triggerHaptic("light");
-              document
-                .getElementById("qr-more-links")
-                ?.scrollIntoView({ behavior: "smooth" });
-            }}
-            aria-label="Scroll to more links"
-            className="pointer-events-auto mt-6 flex flex-col items-center gap-0.5 text-[11px] font-medium tracking-wider text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full px-3 py-1"
-          >
-            <span>More links</span>
-            <ChevronDown
-              className="h-4 w-4 animate-bounce"
-              aria-hidden="true"
-            />
-          </button>
+          <ScrollHint
+            label="More links"
+            targetId="qr-more-links"
+            ariaLabel="Scroll to more links"
+            className="pointer-events-auto mt-6"
+          />
         </section>
       </div>
 
       {/* Below-the-fold links revealed on scroll */}
       <div
         id="qr-more-links"
-        className="pointer-events-none relative z-10 flex w-full max-w-sm flex-col justify-between gap-7 pt-6"
+        className="pointer-events-none relative z-10 flex w-full max-w-sm flex-col justify-between gap-7 pt-6 scroll-mt-10"
       >
         <div className="space-y-7">
           {/* Primary & Secondary CTAs */}

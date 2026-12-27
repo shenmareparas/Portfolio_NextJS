@@ -1,8 +1,37 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
+
+interface ScrollToTargetOptions {
+  duration?: number;
+}
+
+interface SmoothScrollContextValue {
+  scrollToTarget: (targetId: string, options?: ScrollToTargetOptions) => void;
+}
+
+const SmoothScrollContext = createContext<SmoothScrollContextValue>({
+  scrollToTarget: (targetId) => {
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth" });
+  },
+});
+
+export function useSmoothScroll() {
+  return useContext(SmoothScrollContext);
+}
+
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
 export function SmoothScrollProvider({
   children,
@@ -47,5 +76,43 @@ export function SmoothScrollProvider({
     }
   }, [pathname]);
 
-  return children;
+  const scrollToTarget = useCallback(
+    (targetId: string, options?: ScrollToTargetOptions) => {
+      const target = document.getElementById(targetId);
+      if (!target) return;
+
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      const scrollMarginTop =
+        Number.parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+
+      if (prefersReduced) {
+        const top =
+          target.getBoundingClientRect().top + window.scrollY - scrollMarginTop;
+        window.scrollTo({ top, behavior: "auto" });
+        return;
+      }
+
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, {
+          offset: -scrollMarginTop,
+          duration: options?.duration ?? 1.1,
+          easing: easeOutCubic,
+        });
+        return;
+      }
+
+      target.scrollIntoView({ behavior: "smooth" });
+    },
+    [],
+  );
+
+  const value = useMemo(() => ({ scrollToTarget }), [scrollToTarget]);
+
+  return (
+    <SmoothScrollContext.Provider value={value}>
+      {children}
+    </SmoothScrollContext.Provider>
+  );
 }

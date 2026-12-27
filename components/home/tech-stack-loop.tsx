@@ -4,8 +4,9 @@ import { techLogos } from "@/data/tech-logos";
 export function TechStackLoop() {
   return (
     <section
+      id="tech-stack"
       aria-label="Technologies and frameworks"
-      className="w-full py-6 md:py-8 relative overflow-hidden"
+      className="w-full py-6 md:py-8 relative overflow-hidden scroll-mt-20 sm:scroll-mt-22 lg:scroll-mt-24"
     >
       <LogoLoop
         logos={techLogos}

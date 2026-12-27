@@ -19,13 +19,15 @@ export default function Template({ children }: { children: React.ReactNode }) {
   const shouldAnimate =
     previousPath !== null && !isBackFromProjectDetails && pathname !== "/about";
 
+  if (!shouldAnimate) {
+    return <div className="flex-1 flex flex-col">{children}</div>;
+  }
+
   return (
     <m.div
-      initial={shouldAnimate ? { y: 12, opacity: 0 } : false}
+      initial={{ y: 12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={
-        shouldAnimate ? { ease: "easeOut", duration: 0.35 } : { duration: 0 }
-      }
+      transition={{ ease: "easeOut", duration: 0.35 }}
       className="flex-1 flex flex-col"
     >
       {children}

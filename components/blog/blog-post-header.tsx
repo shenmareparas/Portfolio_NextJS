@@ -4,7 +4,8 @@ import dynamic from "next/dynamic";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { m } from "framer-motion";
-import { ArrowLeft, ChevronDown } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { ScrollHint } from "@/components/ui/scroll-hint";
 import { BackButton } from "@/components/ui/back-button";
 import { Badge } from "@/components/ui/badge";
 import { BlogCopyLink } from "@/components/blog/blog-copy-link";
@@ -198,10 +199,13 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
             ? { duration: 0.5, delay: 0.36, ease: HERO_EASE }
             : { duration: 0 }
         }
-        aria-hidden="true"
-        className="relative z-10 flex justify-center pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:pb-6 text-muted-foreground/80"
+        className="relative z-10 flex justify-center pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:pb-6"
       >
-        <ChevronDown className="h-5 w-5 animate-bounce" />
+        <ScrollHint
+          label="Scroll"
+          targetId="blog-article-content"
+          ariaLabel="Scroll to article"
+        />
       </m.div>
     </header>
   );

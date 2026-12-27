@@ -112,7 +112,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         }}
       />
 
-      <div className="container mx-auto max-w-6xl px-4 pt-12">
+      <div
+        id="blog-article-content"
+        className="container mx-auto max-w-6xl px-4 pt-12 scroll-mt-10 sm:scroll-mt-12 lg:scroll-mt-14"
+      >
         <div className="xl:grid xl:grid-cols-[1fr_minmax(0,48rem)_1fr] xl:gap-10">
           <div className="hidden xl:block" aria-hidden="true" />
           <div className="mx-auto w-full max-w-3xl space-y-10">

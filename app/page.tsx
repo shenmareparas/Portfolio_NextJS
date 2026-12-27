@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HapticSlot } from "@/components/ui/haptic-slot";
-import { ArrowRight, FileText, Mouse } from "lucide-react";
+import { ArrowRight, FileText } from "lucide-react";
+import { ScrollHint } from "@/components/ui/scroll-hint";
 import { Metadata } from "next";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/data/config";
@@ -46,7 +47,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-1 flex-col items-center w-full max-w-full overflow-x-clip">
-      <section className="space-y-6 pb-20 pt-6 md:pb-12 md:pt-10 lg:py-24 [@media(max-height:750px)]:py-8 min-h-[calc(100svh-4rem)] flex flex-col justify-center relative w-full">
+      <section className="space-y-6 pb-20 pt-6 md:pb-12 md:pt-10 lg:py-24 [@media(max-height:750px)]:py-8 min-h-[calc(100svh-5rem)] sm:min-h-[calc(100svh-5.5rem)] lg:min-h-[calc(100svh-6rem)] flex flex-col justify-center relative w-full">
         <div className="container mx-auto px-4 flex max-w-[64rem] flex-col items-center gap-6 text-center">
           <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
             Hi, I&apos;m <span className="text-primary">{profile.name}</span>
@@ -85,10 +86,11 @@ export default function Home() {
         </div>
 
         {/* Scroll Hint */}
-        <div className="absolute bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:bottom-8 left-0 right-0 flex justify-center animate-bounce pointer-events-none [@media(max-height:500px)]:hidden md:[@media(max-height:750px)]:hidden">
-          <Mouse
-            className="h-7 w-7 text-muted-foreground opacity-50"
-            aria-hidden="true"
+        <div className="absolute inset-x-0 bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:bottom-6 flex justify-center [@media(max-height:500px)]:hidden md:[@media(max-height:750px)]:hidden">
+          <ScrollHint
+            label="Scroll"
+            targetId="tech-stack"
+            ariaLabel="Scroll to content"
           />
         </div>
       </section>

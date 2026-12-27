@@ -28,10 +28,10 @@ Overview of the architecture, file layout, design system, and key technical deta
 │   ├── projects/            # Project index & dynamic [slug] detail pages
 │   └── qr/                  # Digital QR business card with 3D Lanyard
 ├── components/
-│   ├── ui/                  # Reusable primitives & custom widgets (Button, FoldSend, SwipeToast, Toaster, WarmTooltip, CommandPalette, KeyboardShortcutsDialog, Preloader, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel, MasonryGallery, Masonry, Lanyard, Beams, GradientASCII, LogoLoop)
+│   ├── ui/                  # Reusable primitives & custom widgets (Button, FoldSend, SwipeToast, Toaster, WarmTooltip, CommandPalette, KeyboardShortcutsDialog, Preloader, ScrollHint, Marquee, SimpleIcon, AzureIcon, JavaIcon, CoverflowCarousel, MasonryGallery, Masonry, Lanyard, Beams, GradientASCII, LogoLoop)
 │   ├── blog/                # BlogPostHeader, BlogReadingProgress, BlogCopyLink, BlogToc, BlogCodeBlock (+ highlighter), blog-inline-text
 │   ├── layout/              # Header, in-flow Footer (+ footer/), ClientLayout
-│   ├── providers/           # ThemeProvider, NavigationProvider, KeyboardProvider
+│   ├── providers/           # ThemeProvider, NavigationProvider, KeyboardProvider, SmoothScrollProvider
 │   ├── motion/              # Client-navigation-aware FadeIn
 │   ├── home/                # FeaturedProjects, TechStackLoop, Expertise, GitHubActivity (`github-activity/`), Testimonials
 │   ├── projects/            # ProjectCard, ProjectsClient, project-detail-parts, ProjectNavLink
@@ -78,6 +78,7 @@ Update portfolio content in `data/` rather than hardcoding in page components:
   - **FoldSend (`components/ui/fold-send.tsx`)**: Paper-plane folding submit button in `ContactForm` using `scaleX` (`radius={12}`).
   - **SwipeToast (`components/ui/swipe-toast.tsx`)**: Replaced the removed Radix toast UI (`components/ui/toast.tsx` and `@radix-ui/react-toast`) in `components/ui/toaster.tsx` while keeping `useToast()` unchanged (`ToastVariant` and `ToasterToast` inlined in `hooks/use-toast.ts`).
   - **WarmTooltip (`components/ui/warm-tooltip.tsx`)**: Replaced the removed Radix tooltip UI (`components/ui/tooltip.tsx` and `@radix-ui/react-tooltip`) with a shared spring-gliding portal across `<WarmTooltipGroup>`.
+- **ScrollHint & Navbar Polish**: `components/ui/scroll-hint.tsx` provides a consistent bottom scroll cue across `/` (`#tech-stack`), `/blog/[slug]` (`#blog-article-content`), and `/qr` (`#qr-more-links`), anchored at `calc(1.5rem + env(safe-area-inset-bottom, 0px))` on mobile and `1.5rem` on desktop. Clicking triggers a light haptic and `useSmoothScroll().scrollToTarget()` (`components/providers/smooth-scroll-provider.tsx`) using an eased Lenis scroll (`duration: 1.1`) that honors each target's CSS `scroll-margin-top` for navbar clearance. `ThemeSwitcher` swaps `<Sun />` and `<Moon />` instantaneously via `dark:` classes, and the navbar search `<kbd>` uses a pre-paint `html[data-os="mac"]` script in `app/layout.tsx` to avoid a `Ctrl+K` to `⌘K` hydration flash.
 - **Haptics**: `useMobileHaptics` wraps `web-haptics` via the shared singleton in `lib/haptics.ts` (touch/mobile guarded, `35ms` burst dedupe, Android `selection` calibration).
 - **GitHub Activity (`components/home/github-activity/` & `app/api/github-contributions/route.ts`)**: Unboxed, full-width HiDPI `<canvas>` 53-week contribution grid (full year across all viewports with no horizontal scrolling) mounted between `<Expertise />` and `<Testimonials />` on `/`. Server-side `lib/github-contributions.ts` reads the handle from `data/socials.tsx` and supports optional `GITHUB_TOKEN` GraphQL fetching with automatic zero-token public HTML fallback (`revalidate = 3600`, `Cache-Control: public, s-maxage=3600, stale-while-revalidate=86400`). Fetches early via `rootMargin: "300px"`, triggers the diagonal wave animation on scroll-in (`threshold: 0.25`), disables tooltips on touch devices, right-aligns the `LESS ... MORE` legend, and stacks the `Replay` / streaks + active days / `GitHub` footer bar as 2 rows on mobile and 1 row on desktop.
 
