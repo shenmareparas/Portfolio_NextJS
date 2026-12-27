@@ -85,7 +85,7 @@ Content is separated from UI components under `data/`:
 
 - `data/profile.ts` — bio, contact info, resume link
 - `data/projects.ts` — project list, tags, accent colors, gallery media
-- `data/posts.ts` — blog posts, draft flags, header presets, `featuredProjectSlug`, chart IDs
+- `data/posts.ts` — blog posts, draft flags, header presets, `featuredProjectSlug`, chart IDs (avoid em dashes and hyphens in prose)
 - `data/chess-analytics.ts` — Play Console metrics backing the interactive blog charts
 - `data/experience.ts`, `data/education.ts` — work history and credentials
 - `data/skills.tsx`, `data/tech-logos.tsx` — skills and tech stack icons

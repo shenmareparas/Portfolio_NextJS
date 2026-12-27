@@ -52,7 +52,7 @@ const rawPosts: BlogPost[] = [
     slug: "chess-app-analytics-deep-dive",
     title: "Chess App Analytics Deep Dive: What the Numbers Actually Taught Me",
     description:
-      "What 961k+ downloads, a slow 2025, and a 6-month comeback taught me about building a real product people keep coming back to.",
+      "What 961k+ downloads, a slow 2025, and a 6 month comeback taught me about building a real product people keep coming back to.",
     publishedAt: "2026-12-27",
     readingTime: "4 min read",
     tags: ["Product", "Growth", "Analytics"],
@@ -68,13 +68,13 @@ const rawPosts: BlogPost[] = [
         paragraphs: [
           "I put [Chess Offline](/projects/chess) on Google Play in August 2023 without much of a plan. I just wanted a clean chess app that worked offline. Over the next 40 months it picked up **961,673 total device acquisitions** with no paid ads.",
           "Honestly, the download count isn't the most interesting part to me anymore. What actually taught me the most was what happened when I stopped paying attention to it. For almost all of 2025 I barely touched the repo (just four commits the whole year). Installs still trickled in, so I assumed things were fine. Meanwhile the rating sat stuck at 3.59★, and by July 2026 monthly downloads had dropped below 10k.",
-          "Between July and December 2026 I finally sat down and treated it seriously. I read the reviews, fixed the stuff people complained about, updated the store listing, and kept shipping small improvements. Watching every chart turn back around over those six months was eye-opening.",
+          "Between July and December 2026 I finally sat down and treated it seriously. I read the reviews, fixed the stuff people complained about, updated the store listing, and kept shipping small improvements. Watching every chart turn back around over those six months taught me a lot.",
         ],
       },
       {
         heading: "The numbers so far",
         paragraphs: [
-          "Here is where things stand from August 2023 through December 24, 2026. You can see the early growth, the mid-2026 dip, and the late-year rebound pretty clearly.",
+          "Here is where things stand from August 2023 through December 24, 2026. You can see the early growth, the dip in mid 2026, and the rebound late in the year pretty clearly.",
         ],
         bullets: [
           "**961,673 total device acquisitions**, with 65,564 active installed devices right now.",
@@ -89,7 +89,7 @@ const rawPosts: BlogPost[] = [
         paragraphs: [
           "I didn't try any clever growth hacks. I just stopped ignoring obvious problems and focused on the changes players were asking for.",
           "First, in July, I replaced my custom chess AI with Stockfish and added proper timer modes. People wanted a tougher, fairer game, and that single change did a lot of the heavy lifting to stop the slide.",
-          "Then from September through November I started treating Play Store reviews like my to-do list. When users asked to see captured pieces, rotate the pieces in two-player mode, or fix stalemate bugs, I shipped them and replied once the update was live. Seeing people come back and flip old reviews to 5 stars was honestly the best part of the whole process.",
+          "Then from September through November I started treating Play Store reviews like my task list. When users asked to see captured pieces, rotate the pieces in two player mode, or fix stalemate bugs, I shipped them and replied once the update was live. Seeing people come back and flip old reviews to 5 stars was honestly the best part of the whole process.",
           "In late November and December I upgraded the board experience, added foldable fullscreen support, cleaned up the settings screen, fixed startup stability, and refreshed the Play Store screenshots. That's when December really took off.",
         ],
       },
@@ -112,7 +112,7 @@ const rawPosts: BlogPost[] = [
       {
         heading: "A small store listing win",
         paragraphs: [
-          "From July to December the store page had **167k visitors and 88.9k install clicks**, which works out to a **53% click-through rate**. After updating the screenshots and copy in early December, it started pushing toward 58%.",
+          "From July to December the store page had **167k visitors and 88.9k install clicks**, which works out to a **53% click through rate**. After updating the screenshots and copy in early December, it started pushing toward 58%.",
           "I also tested one custom store listing. Even though it brought in under 10% of total traffic, it converted better than the default page. Good reminder that even small experiments are worth trying.",
         ],
       },
@@ -120,7 +120,7 @@ const rawPosts: BlogPost[] = [
         heading: "What still needs work",
         paragraphs: [
           "It wasn't all smooth. After the December update, Play Console flagged a small set of startup freezes affecting a handful of users each day. I pushed a quick fix to delay background setup until after the app opens, and I wish I had checked startup performance before the traffic spike happened.",
-          "Two other things to keep in mind: old 1-star reviews still make up 15.7% of the lifetime total because of that quiet year in 2025, and this export only covers global totals. I still want better per-country and in-app feature tracking so I'm not guessing which screens people use most.",
+          "Two other things to keep in mind: old one star reviews still make up 15.7% of the lifetime total because of that quiet year in 2025, and this export only covers global totals. I still want better country level and in app feature tracking so I'm not guessing which screens people use most.",
         ],
       },
       {
@@ -191,14 +191,14 @@ const rawPosts: BlogPost[] = [
         heading: "Why it matters",
         paragraphs: [
           "Most people who open a portfolio are skimming between tabs, often on their phone. If they have to wait for text to show up, watch the layout jump around, or squint at faint gray labels, they leave before they even see your projects.",
-          "When I built this site, I didn't want a bare-bones white page just to chase a score. I still wanted a 3D badge on the About page, animated backgrounds, a live GitHub graph, and smooth page transitions. I just wanted all of it to feel instant and stay easy to use whether you're on a phone, a trackpad, or a keyboard.",
+          "When I built this site, I didn't want a plain white page just to chase a score. I still wanted a 3D badge on the About page, animated backgrounds, a live GitHub graph, and smooth page transitions. I just wanted all of it to feel instant and stay easy to use whether you're on a phone, a trackpad, or a keyboard.",
         ],
       },
       {
         heading: "Instant first load",
         paragraphs: [
-          "Early on, I had a fade-in animation wrapped around every page that started at zero opacity. It felt great when clicking from Home to Projects, so I didn't notice the problem at first. On a fresh load, though, it hid my name and intro until JavaScript finished waking up.",
-          "Fixing it was simpler than I expected. The very first screen now shows up immediately, and the fade-in only kicks in once you start clicking around inside the site. I also set my fonts to render text right away instead of leaving blank space while they download, and stopped the browser from preloading images that aren't even visible yet.",
+          "Early on, I had a fade animation wrapped around every page that started at zero opacity. It felt great when clicking from Home to Projects, so I didn't notice the problem at first. On a fresh load, though, it hid my name and intro until JavaScript finished waking up.",
+          "Fixing it was simpler than I expected. The very first screen now shows up immediately, and the fade only kicks in once you start clicking around inside the site. I also set my fonts to render text right away instead of leaving blank space while they download, and stopped the browser from preloading images that aren't even visible yet.",
         ],
         codeBlocks: [
           {
@@ -241,7 +241,7 @@ return (
           "My original gray secondary text looked fine on my monitor in dark mode, yet felt slightly washed out in light mode. I darkened it to pass WCAG AA contrast everywhere and gave each project badge its own light and dark color pair instead of forcing one shade to work on both.",
         ],
         bullets: [
-          "You can get around the whole site with a keyboard, including a quick-search palette (Cmd+K or Ctrl+K) that adapts to your device.",
+          "You can get around the whole site with a keyboard, including a quick search palette (Cmd+K or Ctrl+K) that adapts to your device.",
           "When you close a dialog or jump to a page, focus lands on the main content so you aren't stuck tabbing through the navbar again.",
           "Duplicate elements in looping marquees are hidden from screen readers so nobody hears the same item twice.",
           "If you have reduced motion turned on in your system settings, animations calm down automatically.",
