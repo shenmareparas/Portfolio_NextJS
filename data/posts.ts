@@ -1,12 +1,13 @@
+import { estimateReadingTime } from "@/lib/blog-reading-time";
 import { BlogPost } from "@/types/blog";
 
-export const posts: BlogPost[] = [
+const rawPosts: BlogPost[] = [
   {
     slug: "building-and-launching-my-chess-app",
     title: "Building & Launching My Chess App: From Idea to Real Users",
     description:
       "The story behind my chess app, key tech stack and design choices, and what surprised me in the first 30 days after launch.",
-    publishedAt: "2026-12-27",
+    publishedAt: "2026-12-12",
     readingTime: "5 min read",
     tags: ["Chess App", "Mobile", "Launch"],
     draft: true,
@@ -51,44 +52,82 @@ export const posts: BlogPost[] = [
     slug: "chess-app-analytics-deep-dive",
     title: "Chess App Analytics Deep Dive: What the Numbers Actually Taught Me",
     description:
-      "A transparent look at downloads, retention, active users, top regions, and monetization lessons from my chess app.",
+      "What 961k+ downloads, a slow 2025, and a 6-month comeback taught me about building a real product people keep coming back to.",
     publishedAt: "2026-12-27",
-    readingTime: "6 min read",
-    tags: ["Analytics", "Growth", "Indie Dev"],
-    draft: true,
+    readingTime: "4 min read",
+    tags: ["Product", "Growth", "Analytics"],
+    featuredProjectSlug: "chess",
     header: {
       shape: "horizon",
       colors: ["#0f766e", "#f0fdfa", "#5eead4", "#14b8a6"],
       variation: 1,
     },
-    brief: {
-      angle: "Data-driven breakdown (high engagement).",
-      cover:
-        "Downloads, active users, retention, top regions, and which features got used vs. ignored. Include monetization lessons and revenue milestones/ranges if you're comfortable sharing.",
-      visuals: "2–3 clean analytics charts with short takeaways under each.",
-    },
     sections: [
       {
-        heading: "Key metrics at a glance",
+        heading: "How a side project hit nearly 1M installs",
         paragraphs: [
-          "Summarize downloads, active users, retention, and top countries with clean charts or screenshots.",
+          "I put [Chess Offline](/projects/chess) on Google Play in August 2023 without much of a plan. I just wanted a clean chess app that worked offline. Over the next 40 months it picked up **961,673 total device acquisitions** with no paid ads.",
+          "Honestly, the download count isn't the most interesting part to me anymore. What actually taught me the most was what happened when I stopped paying attention to it. For almost all of 2025 I barely touched the repo (just four commits the whole year). Installs still trickled in, so I assumed things were fine. Meanwhile the rating sat stuck at 3.59★, and by July 2026 monthly downloads had dropped below 10k.",
+          "Between July and December 2026 I finally sat down and treated it seriously. I read the reviews, fixed the stuff people complained about, updated the store listing, and kept shipping small improvements. Watching every chart turn back around over those six months was eye-opening.",
+        ],
+      },
+      {
+        heading: "The numbers so far",
+        paragraphs: [
+          "Here is where things stand from August 2023 through December 24, 2026. You can see the early growth, the mid-2026 dip, and the late-year rebound pretty clearly.",
         ],
         bullets: [
-          "Total installs and monthly active users",
-          "Day 1 / Day 7 / Day 30 retention",
-          "Top traffic sources and regions",
+          "**961,673 total device acquisitions**, with 65,564 active installed devices right now.",
+          "**July low to December high:** Monthly acquisitions hit **9,884 in July 2026**, then jumped back to **35,593 in the first 24 days of December** (peaking at 2,028 in a single day).",
+          "**More than 4x daily players:** Average daily active users went from **1,612 in July to 6,730 in December**. On Dec 24 it peaked at **9,676 DAU and 57,219 MAU** (note that Play Console marks Dec 22 to 24 as preliminary).",
+          "**Free store discovery:** Over the last six months the app got 2.45M store impressions, and **Google Play Explore brought in +57.8k acquisitions** in just the last 90 days.",
+        ],
+        charts: ["chess-acquisitions", "chess-active-users"],
+      },
+      {
+        heading: "What actually made a difference",
+        paragraphs: [
+          "I didn't try any clever growth hacks. I just stopped ignoring obvious problems and focused on the changes players were asking for.",
+          "First, in July, I replaced my custom chess AI with Stockfish and added proper timer modes. People wanted a tougher, fairer game, and that single change did a lot of the heavy lifting to stop the slide.",
+          "Then from September through November I started treating Play Store reviews like my to-do list. When users asked to see captured pieces, rotate the pieces in two-player mode, or fix stalemate bugs, I shipped them and replied once the update was live. Seeing people come back and flip old reviews to 5 stars was honestly the best part of the whole process.",
+          "In late November and December I upgraded the board experience, added foldable fullscreen support, cleaned up the settings screen, fixed startup stability, and refreshed the Play Store screenshots. That's when December really took off.",
         ],
       },
       {
-        heading: "What worked vs. what got ignored",
+        heading: "Retention doubled",
         paragraphs: [
-          "Highlight the features players came back for and the ones that barely moved the needle.",
+          "Downloads are fun to look at, but retention is what tells you if people actually like the app. Between April and December 2026, **retention roughly doubled at every mark**.",
+          "Twice as many new players are still opening the app days and weeks later. That also explains why Google Play started recommending it more often in Explore without me spending a rupee on ads.",
+        ],
+        charts: ["chess-retention"],
+      },
+      {
+        heading: "Going from 3.59★ to 4.56★",
+        paragraphs: [
+          "In both 2024 and 2025 the average rating sat flat at **3.59★**. In 2026 the app received **638 ratings averaging 4.29★** (more than half of every rating it has ever gotten). Across November and December alone, **335 ratings averaged 4.49★**, bringing the official Play Store score up to **4.558★** since Google weights recent feedback higher.",
+          "What stood out most in the written reviews wasn't anything fancy. People liked playing offline with their family, customizing the board, getting fast replies when something broke, and **not getting hit with constant ads** after every game.",
+        ],
+        charts: ["chess-ratings"],
+      },
+      {
+        heading: "A small store listing win",
+        paragraphs: [
+          "From July to December the store page had **167k visitors and 88.9k install clicks**, which works out to a **53% click-through rate**. After updating the screenshots and copy in early December, it started pushing toward 58%.",
+          "I also tested one custom store listing. Even though it brought in under 10% of total traffic, it converted better than the default page. Good reminder that even small experiments are worth trying.",
         ],
       },
       {
-        heading: "Monetization & earnings lessons",
+        heading: "What still needs work",
         paragraphs: [
-          "Share revenue milestones or ranges, what worked with ads/IAP/subscriptions, and what you would change next time.",
+          "It wasn't all smooth. After the December update, Play Console flagged a small set of startup freezes affecting a handful of users each day. I pushed a quick fix to delay background setup until after the app opens, and I wish I had checked startup performance before the traffic spike happened.",
+          "Two other things to keep in mind: old 1-star reviews still make up 15.7% of the lifetime total because of that quiet year in 2025, and this export only covers global totals. I still want better per-country and in-app feature tracking so I'm not guessing which screens people use most.",
+        ],
+      },
+      {
+        heading: "What I'm taking forward",
+        paragraphs: [
+          "Working on an app at this scale changed how I think about software. Good code matters, sure, but what actually grew this app was listening to users, fixing what frustrated them, and showing up consistently.",
+          "If you want to see the app itself, the screenshots, tech stack, and Play Store link are all on the [Chess Offline: Play 2 Player project page](/projects/chess).",
         ],
       },
     ],
@@ -98,7 +137,7 @@ export const posts: BlogPost[] = [
     title: "My Year in Review (2026): Apps Shipped, Milestones & Lessons",
     description:
       "A look back at the apps I shipped, milestones achieved, mistakes made, and what I am building next in 2027.",
-    publishedAt: "2026-12-27",
+    publishedAt: "2026-12-31",
     readingTime: "4 min read",
     tags: ["Year in Review", "Milestones", "Reflection"],
     draft: true,
@@ -139,10 +178,9 @@ export const posts: BlogPost[] = [
     title: "How I Built a Fast, Accessible Next.js Portfolio",
     description:
       "What I actually changed to get 100/100 across Lighthouse on mobile and desktop without stripping out the fun parts.",
-    publishedAt: "2026-12-27",
-    readingTime: "5 min read",
+    publishedAt: "2026-12-20",
+    readingTime: "4 min read",
     tags: ["Next.js", "Performance", "Accessibility"],
-    draft: true,
     header: {
       shape: "horizon",
       colors: ["#4338ca", "#eef2ff", "#a5b4fc", "#6366f1"],
@@ -260,7 +298,7 @@ return (
     title: "3 Small UX Details That Make Mobile Apps Feel Native",
     description:
       "Tactile haptics, smooth micro-animations, and thoughtful edge-case handling that elevate mobile interfaces.",
-    publishedAt: "2026-12-27",
+    publishedAt: "2027-01-05",
     readingTime: "4 min read",
     tags: ["UX", "Mobile", "Design"],
     draft: true,
@@ -297,3 +335,9 @@ return (
     ],
   },
 ];
+
+export const posts: BlogPost[] = rawPosts.map((post) =>
+  post.draft
+    ? post
+    : { ...post, readingTime: estimateReadingTime(post.sections) },
+);

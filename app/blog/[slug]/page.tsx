@@ -3,10 +3,13 @@ import { notFound } from "next/navigation";
 import { BlogCodeBlock } from "@/components/blog/blog-code-block";
 import { renderBlogInlineText } from "@/components/blog/blog-inline-text";
 import { BlogPostHeader } from "@/components/blog/blog-post-header";
+import { BlogProjectCard } from "@/components/blog/blog-project-card";
 import { BlogReadingProgress } from "@/components/blog/blog-reading-progress";
 import { BlogToc } from "@/components/blog/blog-toc";
+import { ChessAnalyticsChart } from "@/components/blog/chess-charts";
 import { ProjectNavLink } from "@/components/projects/project-nav-link";
 import { posts } from "@/data/posts";
+import { projects } from "@/data/projects";
 import { siteConfig } from "@/data/config";
 
 function slugifyHeading(heading: string): string {
@@ -87,6 +90,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const prevPost = visiblePosts[currentIndex - 1];
   const nextPost = visiblePosts[currentIndex + 1];
+  const featuredProject = post.featuredProjectSlug
+    ? projects.find((project) => project.slug === post.featuredProjectSlug)
+    : undefined;
   const sectionsWithIds = post.sections.map((section) => ({
     ...section,
     id: slugifyHeading(section.heading),
@@ -113,6 +119,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="xl:grid xl:grid-cols-[1fr_minmax(0,48rem)_1fr] xl:gap-10">
           <div className="hidden xl:block" aria-hidden="true" />
           <div className="mx-auto w-full max-w-3xl space-y-10">
+            {featuredProject && <BlogProjectCard project={featuredProject} />}
             {post.draft && post.brief && (
               <aside
                 aria-label="Draft brief"
@@ -183,17 +190,36 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                       ))}
                     </div>
                   )}
+                  {section.charts && section.charts.length > 0 && (
+                    <div className="space-y-4 pt-2">
+                      {section.charts.map((chartId) => (
+                        <ChessAnalyticsChart key={chartId} id={chartId} />
+                      ))}
+                    </div>
+                  )}
                   {section.images && section.images.length > 0 && (
-                    <div className="pt-2">
-                      <MasonryGallery
-                        images={section.images.map((image) => image.src)}
-                        title={section.heading}
-                        itemMeta={section.images.map((image) => ({
-                          alt: image.alt,
-                          title: image.caption,
-                        }))}
-                        className="h-auto xl:overflow-visible xl:px-0 xl:py-0"
-                      />
+                    <div className="space-y-8 pt-3">
+                      {section.images.map((image) => (
+                        <figure key={image.alt} className="space-y-3">
+                          <MasonryGallery
+                            images={[image.src]}
+                            title={section.heading}
+                            itemMeta={[
+                              {
+                                alt: image.alt,
+                                title: image.caption,
+                              },
+                            ]}
+                            captions="none"
+                            className="h-auto xl:overflow-visible xl:px-0 xl:py-0"
+                          />
+                          {image.caption && (
+                            <figcaption className="text-center text-sm leading-relaxed text-muted-foreground">
+                              {image.caption}
+                            </figcaption>
+                          )}
+                        </figure>
+                      ))}
                     </div>
                   )}
                 </section>

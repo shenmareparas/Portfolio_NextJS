@@ -13,6 +13,8 @@ export interface BlogCodeBlock {
   language: string;
   filename?: string;
   caption?: string;
+  showLineNumbers?: boolean;
+  highlightLines?: number[];
 }
 
 export interface BlogImage {
@@ -23,12 +25,19 @@ export interface BlogImage {
   caption?: string;
 }
 
+export type BlogChartId =
+  | "chess-acquisitions"
+  | "chess-active-users"
+  | "chess-retention"
+  | "chess-ratings";
+
 export interface BlogSection {
   heading: string;
   paragraphs: string[];
   bullets?: string[];
   codeBlocks?: BlogCodeBlock[];
   images?: BlogImage[];
+  charts?: BlogChartId[];
 }
 
 export interface BlogPostBrief {
@@ -45,6 +54,7 @@ export interface BlogPost {
   readingTime: string;
   tags: string[];
   draft?: boolean;
+  featuredProjectSlug?: string;
   header?: BlogHeaderConfig;
   brief?: BlogPostBrief;
   sections: BlogSection[];

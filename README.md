@@ -36,7 +36,7 @@ Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 
 - **Projects (`/projects`, `/projects/[slug]`):** 3D coverflow carousel for mobile apps and a masonry screenshot gallery with lightbox for desktop and web apps.
 - **GitHub Activity (`/`):** Unboxed full-width HiDPI `<canvas>` 53-week contribution grid with live data (`/api/github-contributions`), scroll-triggered diagonal wave animation (theme-safe redraw), bottom-right legend, `WarmTooltip` hover tooltips (disabled on touch), streak/active-days summary, and replay control.
-- **Blog (`/blog`, `/blog/[slug]`):** Statically generated write-ups from `data/posts.ts` with draft filtering, `horizon` WebGL2 ASCII headers, reading progress bar, animated copy-link button, sticky `Contents` sidebar (with smooth scroll-spy), zero-dependency syntax-highlighted code blocks, and theme-aware `MasonryGallery` screenshot lightboxes.
+- **Blog (`/blog`, `/blog/[slug]`):** Statically generated write-ups from `data/posts.ts` with draft filtering, automatic 200 WPM reading-time calculation (`lib/blog-reading-time.ts`), `horizon` WebGL2 ASCII headers (`flicker`, `scale`, tuned `speed`/`intro`), optional un-boxed featured project header (`BlogProjectCard`), interactive monochrome analytics charts (`components/blog/chess-charts/`), reading progress bar, animated copy-link button, sticky `Contents` sidebar (with smooth scroll-spy), zero-dependency syntax-highlighted code blocks (line numbers, line highlighting, word-wrap toggle, and shell command highlighting), inline bold/code/link/`<kbd>` formatting, and theme-aware `MasonryGallery` screenshot lightboxes with centered `<figcaption>` descriptions.
 - **3D ID Badge (`/about`, `/qr`):** Lazy-loaded Three.js lanyard with drag-to-swing and tap-to-flip physics, cached WebP textures, and mobile vCard actions.
 - **Contact (`/contact`):** Formspree-backed form with Zod validation, `Cmd/Ctrl+Enter` submit, quick-copy contact controls with consistent animated checkmarks, and testimonial carousel.
 - **Keyboard-first navigation:** Grouped `Cmd/Ctrl+K` or `/` command palette (navigation, projects, blog posts, copy current page link, theme toggle, socials), `g h/p/a/c` route chords, `t` theme toggle, and `?` shortcuts modal.
@@ -73,7 +73,7 @@ app/            App Router pages, API routes, metadata routes, and global styles
 components/     UI primitives, layout, feature sections, and 3D/WebGL views
 data/           All portfolio content and site configuration
 hooks/          Custom hooks (keyboard nav, marquee, haptics, OS detection)
-lib/            Shared helpers (`cn`, `copyText`, `haptics`, `github-contributions`)
+lib/            Shared helpers (`cn`, `copyText`, `haptics`, `github-contributions`, `blog-reading-time`)
 types/          Shared TypeScript types
 public/         Static assets, project media, portraits, and resume
 vercel.json     Skips Vercel rebuilds on docs-only (*.md, .agents/**) commits
@@ -85,7 +85,8 @@ Content is separated from UI components under `data/`:
 
 - `data/profile.ts` — bio, contact info, resume link
 - `data/projects.ts` — project list, tags, accent colors, gallery media
-- `data/posts.ts` — blog posts, draft flags, header presets
+- `data/posts.ts` — blog posts, draft flags, header presets, `featuredProjectSlug`, chart IDs
+- `data/chess-analytics.ts` — Play Console metrics backing the interactive blog charts
 - `data/experience.ts`, `data/education.ts` — work history and credentials
 - `data/skills.tsx`, `data/tech-logos.tsx` — skills and tech stack icons
 - `data/config.ts`, `data/contact.ts` — site metadata, Formspree URL, contact copy

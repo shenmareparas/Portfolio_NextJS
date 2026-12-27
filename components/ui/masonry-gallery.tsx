@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { GalleryItem } from "@/types/project";
 import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-import { Masonry, type MasonryItem } from "./masonry";
+import { Masonry, type MasonryItem, type MasonryCaptionMode } from "./masonry";
 import { EMPTY_SUBSCRIBE } from "./masonry/layout";
 
 interface MasonryGalleryItemMeta {
@@ -17,6 +17,7 @@ interface MasonryGalleryProps {
   images: GalleryItem[];
   title: string;
   itemMeta?: MasonryGalleryItemMeta[];
+  captions?: MasonryCaptionMode;
   className?: string;
 }
 
@@ -24,6 +25,7 @@ export function MasonryGallery({
   images,
   title,
   itemMeta,
+  captions = "none",
   className,
 }: MasonryGalleryProps) {
   const { resolvedTheme } = useTheme();
@@ -72,9 +74,10 @@ export function MasonryGallery({
         gap={12}
         radius={12}
         animateFrom="bottom"
+        revealOnScroll={false}
         hoverEffect="none"
         focusOnHover={false}
-        captions="none"
+        captions={captions}
         lightbox
         draggable
         onItemClick={handleItemClick}

@@ -54,7 +54,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
         initial={shouldAnimate ? { opacity: 0, scale: 1.03 } : false}
         animate={{ opacity: 1, scale: 1 }}
         transition={
-          shouldAnimate ? { duration: 0.85, ease: HERO_EASE } : { duration: 0 }
+          shouldAnimate ? { duration: 0.4, ease: HERO_EASE } : { duration: 0 }
         }
         className="pointer-events-none absolute inset-0"
         aria-hidden="true"
@@ -71,6 +71,9 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
           gradientOpacity={isLight ? 0.75 : 0.9}
           glow={0.2}
           grain={0.08}
+          flicker={0.2}
+          scale={1.8}
+          speed={1.5}
           intro={true}
           mouseInteraction={true}
           clickEffect="wave"
