@@ -13,7 +13,7 @@ export function BlogReadingProgress() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed top-16 left-0 right-0 z-40 h-[2px] bg-transparent"
+      className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-transparent"
     >
       <m.div
         style={{ scaleX }}

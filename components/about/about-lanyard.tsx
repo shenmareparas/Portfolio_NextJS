@@ -55,7 +55,7 @@ export function AboutLanyard() {
   return (
     <>
       <div
-        className="absolute top-16 left-0 right-0 h-[calc(100svh-4rem)] w-full z-20 select-none lg:fixed lg:z-20 lg:h-[calc(100dvh-4rem)]"
+        className="absolute top-0 left-0 right-0 h-svh w-full z-20 select-none lg:fixed lg:z-20 lg:h-dvh"
         role="img"
         aria-label="Interactive 3D developer badge for Paras Shenmare. Drag to swing or click to flip."
       >

@@ -56,7 +56,7 @@ export function ClientLayout({
       <main
         id="main-content"
         tabIndex={-1}
-        className={`flex-1 flex flex-col focus:outline-none ${isBlogDetailPage ? "" : "pt-16"}`}
+        className={`flex-1 flex flex-col focus:outline-none ${isBlogDetailPage ? "" : "pt-20 sm:pt-22 lg:pt-24"}`}
       >
         {children}
       </main>

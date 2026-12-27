@@ -95,10 +95,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       : project.accentColor;
 
   return (
-    <div className="container mx-auto px-4 pt-8 pb-36 md:pb-12 xl:py-8 xl:min-h-[calc(100dvh-4rem)] xl:flex xl:flex-col">
+    <div className="container mx-auto px-4 pt-8 pb-36 md:pb-12 xl:pt-0 xl:pb-0 xl:min-h-[calc(100dvh-6rem)] xl:flex xl:flex-col">
       <div className="grid gap-8 xl:grid-cols-2 xl:flex-1">
         {/* Content Column */}
-        <div className="flex flex-col gap-6 xl:gap-4 xl:justify-between xl:pr-8">
+        <div className="flex flex-col gap-6 xl:gap-3 xl:justify-between xl:pr-8 xl:sticky xl:top-24 xl:self-start xl:h-[calc(100dvh-7.5rem)]">
           {/* Back Button */}
           <FadeIn>
             <BackButton
@@ -115,7 +115,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </BackButton>
           </FadeIn>
 
-          <FadeIn className="space-y-5 xl:my-auto xl:py-4" delay={0.1}>
+          <FadeIn
+            className="space-y-5 xl:my-auto xl:py-2 xl:space-y-3.5"
+            delay={0.1}
+          >
             <div className="flex items-center gap-4">
               <Image
                 src={project.logo}
@@ -152,11 +155,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               ))}
             </div>
 
-            <p className="text-base xl:text-[15.5px] 2xl:text-lg text-muted-foreground leading-relaxed">
+            <p className="text-base xl:text-[15px] 2xl:text-lg text-muted-foreground leading-relaxed xl:leading-normal">
               {project.fullDescription}
             </p>
 
-            <div className="grid grid-cols-2 gap-4 py-3 border-y border-border/40">
+            <div className="grid grid-cols-2 gap-4 py-3 xl:py-2.5 border-y border-border/40">
               <div>
                 <h3 className="font-semibold text-xs text-muted-foreground uppercase tracking-wider">
                   Role
@@ -179,7 +182,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </FadeIn>
 
           {/* Desktop Project Navigation anchored to bottom of left column */}
-          <div className="hidden xl:block pt-4">
+          <div className="hidden xl:block pt-4 xl:pt-2">
             <ProjectNavigation
               prevProject={prevProject}
               nextProject={nextProject}
@@ -188,7 +191,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </div>
 
         {/* Media Column */}
-        <div className="w-full mx-auto xl:fixed xl:top-16 xl:right-0 xl:h-[calc(100dvh-4rem)] xl:w-1/2 xl:flex xl:items-center xl:justify-center pointer-events-none xl:pointer-events-auto">
+        <div className="w-full mx-auto xl:min-h-[calc(100dvh-8rem)] xl:flex xl:items-center xl:justify-center">
           <FadeIn className="pointer-events-auto w-full h-full" delay={0.1}>
             <ProjectMedia project={project} />
           </FadeIn>

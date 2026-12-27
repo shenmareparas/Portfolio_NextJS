@@ -1,22 +1,38 @@
 "use client";
 
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { Search } from "lucide-react";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
-import { cn } from "@/lib/utils";
-import { Home, FolderCode, BookOpen, User, Send, Search } from "lucide-react";
-import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
+import { WarmTooltip } from "@/components/ui/warm-tooltip";
 import { useKeyboard } from "@/components/providers/keyboard-provider";
 import { useIsMac, useIsMobile } from "@/hooks/use-is-windows";
-import { WarmTooltip } from "@/components/ui/warm-tooltip";
+import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
+import { useScrollLock } from "@/hooks/use-scroll-lock";
+import { cn } from "@/lib/utils";
+import { MobileNavPanel } from "./mobile-nav-panel";
+import {
+  NAV_FOCUS_RING,
+  NAV_PILL_SPRING,
+  isNavItemActive,
+  primaryNavItems,
+} from "./nav-items";
 
-const navItems = [
-  { name: "Home", href: "/", icon: Home },
-  { name: "Projects", href: "/projects", icon: FolderCode },
-  { name: "Blog", href: "/blog", icon: BookOpen },
-  { name: "About", href: "/about", icon: User },
-  { name: "Contact", href: "/contact", icon: Send },
-];
+interface PillState {
+  x: number;
+  width: number;
+  visible: boolean;
+  slide: boolean;
+}
+
+const INITIAL_PILL: PillState = {
+  x: 0,
+  width: 0,
+  visible: false,
+  slide: false,
+};
 
 export function Header() {
   const pathname = usePathname();
@@ -25,159 +41,242 @@ export function Header() {
   const { openCommandPalette } = useKeyboard();
   const isMac = useIsMac();
   const isMobile = useIsMobile();
+  const prefersReducedMotion = useReducedMotion();
+
+  const panelId = useId();
+  const toggleButtonRef = useRef<HTMLButtonElement>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [pill, setPill] = useState<PillState>(INITIAL_PILL);
+
+  const isDrawerOpen = isMenuOpen && isMobile;
+
+  useScrollLock(isDrawerOpen);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!isDrawerOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        toggleButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isDrawerOpen]);
+
+  const handleLinkEnter = (e: React.SyntheticEvent<HTMLElement>) => {
+    const { offsetLeft, offsetWidth } = e.currentTarget;
+    setPill((prev) => ({
+      x: offsetLeft,
+      width: offsetWidth,
+      visible: true,
+      slide: prev.visible,
+    }));
+  };
+
+  const handleListLeave = () => {
+    setPill((prev) => ({ ...prev, visible: false }));
+  };
+
+  const pillTransition =
+    prefersReducedMotion || !pill.slide ? { duration: 0 } : NAV_PILL_SPRING;
 
   return (
     <>
-      <header className="fixed top-0 z-50 w-full border-b backdrop-blur supports-[backdrop-filter]:bg-background/60 bg-background/95 border-border/40">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4 relative">
-          <div className="flex items-center gap-2 z-50">
+      <AnimatePresence>
+        {isDrawerOpen && (
+          <m.div
+            key="nav-scrim"
+            aria-hidden="true"
+            onClick={() => setIsMenuOpen(false)}
+            className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm dark:bg-black/50 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
+          />
+        )}
+      </AnimatePresence>
+
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 sm:pt-5 lg:pt-6">
+        <div
+          data-scrolled={isScrolled || isDrawerOpen}
+          className="pointer-events-auto w-full max-w-[420px] rounded-[26px] border border-border/50 bg-background/60 text-foreground backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.14)] dark:bg-background/55 dark:shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] transition-shadow duration-300 data-[scrolled=true]:shadow-[0_14px_36px_-14px_rgb(0_0_0/0.22)] dark:data-[scrolled=true]:shadow-[0_18px_44px_-14px_rgb(0_0_0/0.75)] md:w-auto md:max-w-none"
+        >
+          <nav
+            aria-label="Primary"
+            className="flex h-[52px] items-center pr-1.5 pl-4 md:pl-5"
+          >
             <Link
               href="/"
               prefetch={false}
               onMouseEnter={() => router.prefetch("/")}
-              onClick={() => haptic.trigger("light")}
-              className="flex items-center space-x-2 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background no-underline"
-            >
-              <span className="text-xl font-bold">Paras Shenmare</span>
-            </Link>
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav
-            aria-label="Primary"
-            className="hidden md:flex items-center gap-2 absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
-          >
-            {navItems.map((item) => {
-              const isCurrentPage = pathname === item.href;
-              const isActive =
-                item.href === "/"
-                  ? isCurrentPage
-                  : isCurrentPage || pathname.startsWith(`${item.href}/`);
-
-              const handleClick = (e: React.MouseEvent) => {
-                if (isCurrentPage) {
+              onClick={(e) => {
+                haptic.trigger("light");
+                setIsMenuOpen(false);
+                if (pathname === "/") {
                   e.preventDefault();
-                  window.scrollTo({
-                    top: 0,
-                    behavior: "smooth",
-                  });
+                  window.scrollTo({ top: 0, behavior: "smooth" });
                 }
-              };
+              }}
+              className={cn(
+                "inline-flex shrink-0 items-center rounded-full text-[16px] leading-none font-bold tracking-[-0.02em] text-foreground no-underline transition-opacity duration-200 hover:opacity-80",
+                NAV_FOCUS_RING,
+              )}
+            >
+              <span className="min-[360px]:hidden">Paras</span>
+              <span className="hidden min-[360px]:inline">Paras Shenmare</span>
+            </Link>
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  prefetch={false}
-                  onMouseEnter={() => router.prefetch(item.href)}
-                  onFocus={() => router.prefetch(item.href)}
-                  onClick={handleClick}
-                  className={cn(
-                    "relative px-4 py-2 text-sm font-medium transition-colors hover:text-primary rounded-full no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-                    isActive
-                      ? "bg-secondary text-foreground"
-                      : "text-muted-foreground",
-                  )}
+            {/* Desktop sliding-pill navigation */}
+            <ul
+              onPointerLeave={handleListLeave}
+              className="relative ml-6 hidden h-9 items-center md:flex lg:ml-8"
+            >
+              <m.li
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-secondary"
+                initial={false}
+                animate={{
+                  x: pill.x,
+                  width: pill.width,
+                  opacity: pill.visible ? 1 : 0,
+                }}
+                transition={{
+                  x: pillTransition,
+                  width: pillTransition,
+                  opacity: { duration: prefersReducedMotion ? 0 : 0.18 },
+                }}
+              />
+              {primaryNavItems.map((item) => {
+                const isCurrentPage = pathname === item.href;
+                const isActive = isNavItemActive(pathname, item.href);
+
+                const handleClick = (e: React.MouseEvent) => {
+                  if (isCurrentPage) {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                };
+
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      prefetch={false}
+                      aria-current={isActive ? "page" : undefined}
+                      onMouseEnter={() => router.prefetch(item.href)}
+                      onPointerEnter={handleLinkEnter}
+                      onFocus={(e) => {
+                        router.prefetch(item.href);
+                        handleLinkEnter(e);
+                      }}
+                      onBlur={handleListLeave}
+                      onClick={handleClick}
+                      className={cn(
+                        "relative flex h-9 items-center rounded-full px-3.5 text-sm leading-none transition-colors duration-200 no-underline",
+                        isActive
+                          ? "font-medium text-foreground"
+                          : "text-muted-foreground hover:text-foreground",
+                        NAV_FOCUS_RING,
+                      )}
+                    >
+                      {item.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="ml-auto flex items-center gap-1 md:ml-6 lg:ml-8">
+              {!isMobile && (
+                <WarmTooltip content="Search" side="bottom" delay={250}>
+                  <button
+                    type="button"
+                    onClick={openCommandPalette}
+                    aria-label="Search commands and projects"
+                    aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
+                    className={cn(
+                      "hidden h-9 cursor-pointer items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 px-2.5 text-muted-foreground transition-[colors,border-color] duration-200 hover:border-border hover:bg-muted/70 hover:text-foreground md:inline-flex",
+                      NAV_FOCUS_RING,
+                    )}
+                  >
+                    <Search className="h-3.5 w-3.5" aria-hidden="true" />
+                    <kbd
+                      aria-hidden="true"
+                      suppressHydrationWarning
+                      className="inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground"
+                    >
+                      {isMac ? "⌘K" : "Ctrl+K"}
+                    </kbd>
+                  </button>
+                </WarmTooltip>
+              )}
+
+              <ThemeSwitcher className="h-9 w-9 text-foreground" />
+
+              <button
+                ref={toggleButtonRef}
+                type="button"
+                aria-expanded={isDrawerOpen}
+                aria-controls={panelId}
+                aria-label={isDrawerOpen ? "Close menu" : "Open menu"}
+                onClick={() => {
+                  haptic.trigger("light");
+                  setIsMenuOpen((prev) => !prev);
+                }}
+                className={cn(
+                  "flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-foreground transition-colors duration-200 hover:bg-muted md:hidden",
+                  NAV_FOCUS_RING,
+                )}
+              >
+                <svg
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  aria-hidden="true"
+                  className="size-5"
                 >
-                  <span className="relative z-10">{item.name}</span>
-                </Link>
-              );
-            })}
+                  <path
+                    d="M4 7.5h12"
+                    className={cn(
+                      "origin-center transition-transform duration-300 [transform-box:fill-box]",
+                      isDrawerOpen && "translate-y-[2.5px] rotate-45",
+                    )}
+                  />
+                  <path
+                    d="M4 12.5h12"
+                    className={cn(
+                      "origin-center transition-transform duration-300 [transform-box:fill-box]",
+                      isDrawerOpen && "-translate-y-[2.5px] -rotate-45",
+                    )}
+                  />
+                </svg>
+              </button>
+            </div>
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-2 z-50">
-            {!isMobile && (
-              <WarmTooltip content="Search" side="bottom" delay={250}>
-                <button
-                  type="button"
-                  onClick={openCommandPalette}
-                  aria-label="Search commands and projects"
-                  aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
-                  className="group hidden md:inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-muted/40 hover:bg-muted/70 hover:border-border px-2.5 py-1.5 text-muted-foreground hover:text-foreground transition-[colors,border-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background cursor-pointer"
-                >
-                  <Search className="h-4 w-4" aria-hidden="true" />
-                  <kbd
-                    aria-hidden="true"
-                    suppressHydrationWarning
-                    className="inline-flex items-center rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground group-hover:text-foreground transition-colors"
-                  >
-                    {isMac ? "⌘K" : "Ctrl+K"}
-                  </kbd>
-                </button>
-              </WarmTooltip>
-            )}
-
-            <ThemeSwitcher />
-          </div>
+          <MobileNavPanel
+            id={panelId}
+            isOpen={isDrawerOpen}
+            pathname={pathname}
+            onClose={() => setIsMenuOpen(false)}
+            onOpenSearch={openCommandPalette}
+          />
         </div>
       </header>
-
-      <nav
-        aria-label="Mobile"
-        className="fixed bottom-0 left-0 right-0 z-50 md:hidden"
-      >
-        <div className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-t border-border/40">
-          <div className="flex items-center justify-around h-16 px-2">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isCurrentPage = pathname === item.href;
-              const isActive =
-                item.href === "/"
-                  ? isCurrentPage
-                  : isCurrentPage || pathname.startsWith(`${item.href}/`);
-
-              const handleClick = (e: React.MouseEvent) => {
-                haptic.trigger(isCurrentPage ? "light" : "selection");
-                if (isCurrentPage) {
-                  e.preventDefault();
-                  window.scrollTo({
-                    top: 0,
-                    behavior: "smooth",
-                  });
-                }
-              };
-
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  prefetch={false}
-                  onClick={handleClick}
-                  className={cn(
-                    "relative flex flex-col items-center justify-center flex-1 h-full py-2 transition-colors no-underline",
-                    isActive ? "text-primary" : "text-muted-foreground",
-                  )}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute inset-x-2 top-1 bottom-1 z-0 rounded-xl transition-opacity duration-200",
-                      isActive ? "bg-primary/10 opacity-100" : "opacity-0",
-                    )}
-                  />
-                  <Icon
-                    className={cn(
-                      "relative z-10 w-5 h-5 mb-1 transition-transform",
-                      isActive && "scale-110",
-                    )}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={cn(
-                      "relative z-10 text-xs font-medium transition-colors",
-                      isActive && "font-semibold",
-                    )}
-                  >
-                    {item.name}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-          {/* Safe area padding for devices with home indicator */}
-          <div className="h-[env(safe-area-inset-bottom)]" />
-        </div>
-      </nav>
     </>
   );
 }

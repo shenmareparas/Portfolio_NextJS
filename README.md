@@ -34,8 +34,9 @@ Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4,
 
 ## Features
 
-- **Projects** — 3D coverflow carousel for mobile apps and a masonry gallery with lightbox for desktop and web builds.
-- **Blog** — Statically generated articles with live search, topic filters, reading-time estimates, syntax-highlighted code blocks, interactive charts, WebGL ASCII headers, and a sticky table of contents.
+- **Navigation & Scroll** — Frosted-glass floating pill navbar on desktop and mobile with a spring-animated sliding hover highlight, scroll-elevated shadow, expandable mobile drawer with staggered mono-indexed links, command palette shortcut (`Cmd/Ctrl+K`), Lenis smooth scrolling (resetting to top on route changes), and `overscroll-behavior: none` to prevent browser rubber-banding.
+- **Projects** — 3D coverflow carousel for mobile apps and a masonry gallery with lightbox for desktop and web builds, paired with a sticky desktop detail column so only the gallery scrolls.
+- **Blog** — Statically generated articles with live search, topic filters, top-edge reading progress bar, reading-time estimates, syntax-highlighted code blocks, interactive charts, WebGL ASCII headers, and a sticky table of contents.
 - **GitHub Activity** — Full-year contribution graph rendered on a HiDPI canvas with live data, streak stats, and interactive tooltips.
 - **3D ID Badge** — Interactive Three.js lanyard on `/about` and `/qr` with drag-to-swing and tap-to-flip physics, plus mobile vCard support.
 - **Contact & Testimonials** — Validated Formspree contact form (`Cmd/Ctrl+Enter` to send), quick-copy actions, and a draggable testimonial marquee.

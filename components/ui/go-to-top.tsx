@@ -43,7 +43,7 @@ export function GoToTop() {
           exit={{ opacity: 0, scale: 0.5 }}
           className="fixed right-6 z-50 md:hidden"
           style={{
-            bottom: "calc(5rem + env(safe-area-inset-bottom, 0px))",
+            bottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
           }}
         >
           <Button

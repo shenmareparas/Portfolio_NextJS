@@ -61,12 +61,7 @@ export function MasonryGallery({
   if (!images || images.length === 0) return null;
 
   return (
-    <div
-      className={cn(
-        "w-full h-full xl:overflow-y-auto xl:px-8 xl:py-6",
-        className,
-      )}
-    >
+    <div className={cn("w-full h-full xl:px-0 xl:pt-0 xl:pb-8", className)}>
       <Masonry
         items={items}
         columns={1}

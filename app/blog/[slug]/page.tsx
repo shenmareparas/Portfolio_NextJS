@@ -87,7 +87,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const tocItems = sectionsWithIds.map(({ id, heading }) => ({ id, heading }));
 
   return (
-    <article className="w-full pb-24 md:pb-16">
+    <article className="w-full pb-16">
       <BlogReadingProgress />
       <BlogPostHeader
         post={{

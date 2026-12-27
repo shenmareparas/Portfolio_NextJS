@@ -7,6 +7,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { NavigationProvider } from "@/components/providers/navigation-provider";
 import { KeyboardProvider } from "@/components/providers/keyboard-provider";
+import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { ClientLayout } from "@/components/layout/client-layout";
 import { Toaster } from "@/components/ui/toaster";
 import { Preloader } from "@/components/ui/preloader";
@@ -88,16 +89,18 @@ export default function RootLayout({
           <LazyMotion features={domAnimation} strict>
             <MotionConfig reducedMotion="user">
               <NavigationProvider>
-                <KeyboardProvider>
-                  <Preloader />
-                  <ClientLayout
-                    featuredProjects={featuredProjects}
-                    projectCount={projects.length}
-                  >
-                    {children}
-                  </ClientLayout>
-                  <Toaster />
-                </KeyboardProvider>
+                <SmoothScrollProvider>
+                  <KeyboardProvider>
+                    <Preloader />
+                    <ClientLayout
+                      featuredProjects={featuredProjects}
+                      projectCount={projects.length}
+                    >
+                      {children}
+                    </ClientLayout>
+                    <Toaster />
+                  </KeyboardProvider>
+                </SmoothScrollProvider>
               </NavigationProvider>
             </MotionConfig>
           </LazyMotion>

@@ -39,7 +39,7 @@ export function Footer({ featuredProjects, projectCount }: FooterProps) {
 
   return (
     <footer className="relative z-30 w-full border-t border-border/60 bg-background text-foreground">
-      <div className="container mx-auto px-4 pt-12 pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pt-16 md:pb-8">
+      <div className="container mx-auto px-4 pt-12 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] md:pt-16 md:pb-8">
         {!isContactPage && <FooterCta />}
 
         <div
