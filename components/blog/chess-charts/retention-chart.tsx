@@ -25,7 +25,7 @@ export function RetentionChart() {
           </span>
           <span className="inline-flex items-center gap-1.5">
             <span
-              className="h-2.5 w-2.5 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf]"
+              className="h-2.5 w-2.5 rounded-full bg-[#227A51] dark:bg-[#2EA66E]"
               aria-hidden="true"
             />
             Dec mean
@@ -58,7 +58,7 @@ export function RetentionChart() {
                   <span className="text-sm font-semibold text-foreground">
                     {row.apr.toFixed(1)}% → {row.dec.toFixed(1)}%
                   </span>
-                  <span className="ml-2 text-[11px] font-medium text-[#0f766e] dark:text-[#2dd4bf]">
+                  <span className="ml-2 text-[11px] font-medium text-[#227A51] dark:text-[#2EA66E]">
                     {mult}×
                   </span>
                 </div>
@@ -67,7 +67,7 @@ export function RetentionChart() {
               <div className="relative flex h-5 sm:h-6 items-center">
                 <div className="h-1.5 w-full rounded-full bg-muted" />
                 <div
-                  className="absolute h-1.5 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf]"
+                  className="absolute h-1.5 rounded-full bg-[#227A51] dark:bg-[#2EA66E]"
                   style={{
                     left: `${aprLeft}%`,
                     width: `${Math.max(1, decLeft - aprLeft)}%`,
@@ -79,7 +79,7 @@ export function RetentionChart() {
                   aria-hidden="true"
                 />
                 <span
-                  className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf] ring-2 ring-background"
+                  className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-[#227A51] dark:bg-[#2EA66E] ring-2 ring-background"
                   style={{ left: `${decLeft}%` }}
                   aria-hidden="true"
                 />
@@ -89,7 +89,7 @@ export function RetentionChart() {
                 <p className="text-sm font-semibold text-foreground">
                   {row.apr.toFixed(1)}% → {row.dec.toFixed(1)}%
                 </p>
-                <p className="text-[11px] font-medium text-[#0f766e] dark:text-[#2dd4bf]">
+                <p className="text-[11px] font-medium text-[#227A51] dark:text-[#2EA66E]">
                   +{diff} pp · {mult}×
                 </p>
               </div>

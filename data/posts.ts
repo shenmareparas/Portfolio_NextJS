@@ -59,7 +59,7 @@ const rawPosts: BlogPost[] = [
     featuredProjectSlug: "chess",
     header: {
       shape: "horizon",
-      colors: ["#0f766e", "#f0fdfa", "#5eead4", "#14b8a6"],
+      colors: ["#166534", "#ecfdf5", "#6ee7b7", "#2ea66e"],
       variation: 1,
     },
     sections: [

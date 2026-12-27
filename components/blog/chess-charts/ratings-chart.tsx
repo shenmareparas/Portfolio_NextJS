@@ -8,8 +8,8 @@ const MAX_RATING = 5.0;
 const OFFICIAL_PLAY_RATING = 4.558;
 
 const STAR_BAR_CLASSES = new Map<number, string>([
-  [5, "bg-[#0f766e] dark:bg-[#2dd4bf]"],
-  [4, "bg-[#0f766e]/65 dark:bg-[#2dd4bf]/65"],
+  [5, "bg-[#227A51] dark:bg-[#2EA66E]"],
+  [4, "bg-[#227A51]/65 dark:bg-[#2EA66E]/65"],
   [3, "bg-foreground/30"],
   [2, "bg-foreground/45"],
   [1, "bg-foreground/70"],
@@ -39,7 +39,7 @@ export function RatingsChart() {
           </div>
         </div>
         <div className="sm:text-right tabular-nums">
-          <p className="text-sm font-semibold text-[#0f766e] dark:text-[#2dd4bf]">
+          <p className="text-sm font-semibold text-[#227A51] dark:text-[#2EA66E]">
             4.49★ in Nov–Dec
           </p>
           <p className="text-[11px] text-muted-foreground">335 new ratings</p>
@@ -52,7 +52,7 @@ export function RatingsChart() {
           aria-hidden="true"
         >
           <div
-            className="absolute inset-y-0 border-l border-dashed border-[#0f766e]/60 dark:border-[#2dd4bf]/60"
+            className="absolute inset-y-0 border-l border-dashed border-[#227A51]/60 dark:border-[#2EA66E]/60"
             style={{ left: `${refPct}%` }}
           />
         </div>
@@ -73,7 +73,7 @@ export function RatingsChart() {
                   className={[
                     "h-full rounded-md transition-opacity",
                     isCurrent
-                      ? "bg-[#0f766e] dark:bg-[#2dd4bf]"
+                      ? "bg-[#227A51] dark:bg-[#2EA66E]"
                       : "bg-foreground/20 dark:bg-foreground/25",
                   ].join(" ")}
                   style={{ width: `${widthPct}%` }}
@@ -94,7 +94,7 @@ export function RatingsChart() {
         <div className="hidden sm:flex pl-12 pr-20 pt-1 text-[11px] tabular-nums text-muted-foreground justify-between">
           <span>2.5★</span>
           <span>3.5★</span>
-          <span className="text-[#0f766e] dark:text-[#2dd4bf] font-medium">
+          <span className="text-[#227A51] dark:text-[#2EA66E] font-medium">
             4.56★ Play score
           </span>
           <span>5.0★</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { CHESS_WEEKLY_ACTIVE_USERS } from "@/data/chess-analytics";
 
 const W = 600;
@@ -73,6 +73,7 @@ const MONTH_TICKS = CHESS_WEEKLY_ACTIVE_USERS.reduce<
 
 export function ActiveUsersChart() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
   const active =
     hoveredIdx !== null
       ? CHESS_WEEKLY_ACTIVE_USERS[hoveredIdx]
@@ -85,6 +86,35 @@ export function ActiveUsersChart() {
     hoveredIdx !== null ? DAU_POINTS[hoveredIdx][1] : DAU_POINTS.at(-1)![1];
 
   const stickiness = ((active.dau / active.mau) * 100).toFixed(1);
+
+  function selectFromClientX(clientX: number) {
+    const svg = svgRef.current;
+    if (!svg) return;
+    const rect = svg.getBoundingClientRect();
+    const viewX = ((clientX - rect.left) / Math.max(1, rect.width)) * W;
+    const ratio = (viewX - PAD_L) / CHART_W;
+    const idx = Math.min(
+      CHESS_WEEKLY_ACTIVE_USERS.length - 1,
+      Math.max(0, Math.round(ratio * (CHESS_WEEKLY_ACTIVE_USERS.length - 1))),
+    );
+    setHoveredIdx(idx);
+  }
+
+  function handlePointerDown(e: PointerEvent<SVGSVGElement>) {
+    selectFromClientX(e.clientX);
+  }
+
+  function handlePointerMove(e: PointerEvent<SVGSVGElement>) {
+    if (e.pointerType === "mouse" || e.buttons > 0 || e.pressure > 0) {
+      selectFromClientX(e.clientX);
+    }
+  }
+
+  function handlePointerLeave(e: PointerEvent<SVGSVGElement>) {
+    if (e.pointerType === "mouse") {
+      setHoveredIdx(null);
+    }
+  }
 
   return (
     <figure className="my-2 border-y border-border/60 py-6">
@@ -106,7 +136,7 @@ export function ActiveUsersChart() {
             </div>
             <div className="flex items-baseline gap-1.5">
               <span
-                className="h-2 w-2 rounded-full bg-[#0f766e] dark:bg-[#2dd4bf]"
+                className="h-2 w-2 rounded-full bg-[#227A51] dark:bg-[#2EA66E]"
                 aria-hidden="true"
               />
               <span className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">
@@ -121,17 +151,31 @@ export function ActiveUsersChart() {
           <p className="text-xs text-muted-foreground">
             {formatDate(active.date)}
             {active.milestone ? ` · Shipped ${active.milestone}` : ""}
+            {hoveredIdx !== null ? (
+              <button
+                type="button"
+                onClick={() => setHoveredIdx(null)}
+                className="ml-2 font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              >
+                Reset
+              </button>
+            ) : (
+              " · Drag or hover to inspect"
+            )}
           </p>
         </div>
       </figcaption>
 
       <div className="pt-4">
         <svg
+          ref={svgRef}
           viewBox={`0 0 ${W} ${H}`}
-          className="h-auto w-full select-none overflow-visible"
+          className="h-auto w-full cursor-crosshair select-none overflow-visible touch-pan-y"
           role="img"
           aria-label="Weekly 2026 DAU and MAU chart showing a July trough near 1,485 DAU and 21,302 MAU rebounding to 9,676 DAU and 57,219 MAU on December 24."
-          onPointerLeave={() => setHoveredIdx(null)}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
         >
           <defs>
             <linearGradient id="chess-mau-fill" x1="0" y1="0" x2="0" y2="1">
@@ -176,7 +220,7 @@ export function ActiveUsersChart() {
                 y={y + 4}
                 textAnchor="start"
                 fontSize="12"
-                className="fill-[#0f766e] dark:fill-[#2dd4bf]"
+                className="fill-[#227A51] dark:fill-[#2EA66E]"
                 fillOpacity="0.9"
               >
                 {val === 0 ? "0" : `${val / 1000}k`}
@@ -235,7 +279,7 @@ export function ActiveUsersChart() {
           <path
             d={DAU_PATH}
             fill="none"
-            className="stroke-[#0f766e] dark:stroke-[#2dd4bf]"
+            className="stroke-[#227A51] dark:stroke-[#2EA66E]"
             strokeWidth="1.9"
             strokeLinejoin="round"
           />
@@ -249,6 +293,15 @@ export function ActiveUsersChart() {
             strokeOpacity={hoveredIdx !== null ? "0.28" : "0"}
             strokeWidth="1"
           />
+          {hoveredIdx !== null && (
+            <circle
+              cx={activeX}
+              cy={activeDauY}
+              r="7"
+              className="fill-[#227A51]/20 dark:fill-[#2EA66E]/25"
+              aria-hidden="true"
+            />
+          )}
           <circle
             cx={activeX}
             cy={activeMauY}
@@ -260,7 +313,7 @@ export function ActiveUsersChart() {
             cx={activeX}
             cy={activeDauY}
             r="3.5"
-            className="fill-[#0f766e] dark:fill-[#2dd4bf] stroke-background"
+            className="fill-[#227A51] dark:fill-[#2EA66E] stroke-background"
             strokeWidth="1.75"
           />
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { CHESS_MONTHLY_ACQUISITIONS } from "@/data/chess-analytics";
 
 const MONTH_SHORT = [
@@ -34,8 +34,39 @@ function formatShortMonth(month: string): string {
 
 export function AcquisitionsChart() {
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
   const active =
     hoveredIdx !== null ? CHESS_MONTHLY_ACQUISITIONS[hoveredIdx] : null;
+
+  function selectFromClientX(clientX: number) {
+    const el = trackRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = (clientX - rect.left) / Math.max(1, rect.width);
+    const idx = Math.min(
+      CHESS_MONTHLY_ACQUISITIONS.length - 1,
+      Math.max(0, Math.floor(ratio * CHESS_MONTHLY_ACQUISITIONS.length)),
+    );
+    setHoveredIdx((prev) => (prev === idx ? prev : idx));
+  }
+
+  function handlePointerMove(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === "mouse" || e.buttons > 0 || e.pressure > 0) {
+      selectFromClientX(e.clientX);
+    }
+  }
+
+  function handlePointerDown(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== "mouse") {
+      selectFromClientX(e.clientX);
+    }
+  }
+
+  function handlePointerLeave(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType === "mouse") {
+      setHoveredIdx(null);
+    }
+  }
 
   return (
     <figure className="my-2 border-y border-border/60 py-6">
@@ -45,34 +76,39 @@ export function AcquisitionsChart() {
             Monthly device acquisitions
           </p>
           <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <span
+              className="h-2 w-2 self-center rounded-full bg-[#227A51] dark:bg-[#2EA66E]"
+              aria-hidden="true"
+            />
             <span className="text-2xl sm:text-3xl font-semibold tracking-tight tabular-nums text-foreground">
               {active ? active.value.toLocaleString("en-US") : "961,673"}
             </span>
             <span className="text-xs text-muted-foreground">
               {active ? formatMonth(active.month) : "Sep 2023 – Dec 24, 2026"}
             </span>
+            {active && (
+              <button
+                type="button"
+                onClick={() => setHoveredIdx(null)}
+                className="text-xs font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground"
+              >
+                Reset
+              </button>
+            )}
           </div>
           <p className="text-xs text-muted-foreground min-h-4">
             {active?.note ??
-              "Hover or tap any bar to inspect volume and major releases."}
+              "Hover or drag across bars to inspect volume and releases."}
           </p>
         </div>
 
-        <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              className="h-2 w-2 rounded-[2px] bg-foreground/20"
-              aria-hidden="true"
-            />
-            2023–Oct &apos;26
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <span
-              className="h-2 w-2 rounded-[2px] bg-[#0f766e] dark:bg-[#2dd4bf]"
-              aria-hidden="true"
-            />
-            Nov–Dec rebound
-          </span>
+        <div className="sm:text-right tabular-nums">
+          <p className="text-sm font-semibold text-[#227A51] dark:text-[#2EA66E]">
+            35.6k in Dec*
+          </p>
+          <p className="text-[11px] text-muted-foreground">
+            Peak day: 2,028 (Dec 19)
+          </p>
         </div>
       </figcaption>
 
@@ -96,15 +132,16 @@ export function AcquisitionsChart() {
           })}
 
           <div
-            className="absolute inset-y-0 left-8 sm:left-10 right-0 flex items-end gap-[2px] sm:gap-[3px]"
-            onPointerLeave={() => setHoveredIdx(null)}
+            ref={trackRef}
+            className="absolute inset-y-0 left-8 sm:left-10 right-0 flex items-end gap-[2px] sm:gap-[3px] touch-pan-y select-none"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
             role="group"
             aria-label="Monthly device acquisitions from September 2023 to December 2026, totaling 961,673 devices. Reached a July 2026 low of 9,884 and rebounded to 35,593 through December 24."
           >
             {CHESS_MONTHLY_ACQUISITIONS.map((item, idx) => {
               const heightPct = Math.max(2, (item.value / MAX_VALUE) * 100);
-              const isRebound = item.month >= "2026-11";
-              const isLow = item.month === "2026-07";
               const isActive = hoveredIdx === idx;
               const isDimmed = hoveredIdx !== null && !isActive;
 
@@ -113,7 +150,6 @@ export function AcquisitionsChart() {
                   key={item.month}
                   type="button"
                   aria-label={`${formatMonth(item.month)}: ${item.value.toLocaleString("en-US")} acquisitions${item.note ? `, ${item.note}` : ""}`}
-                  onPointerEnter={() => setHoveredIdx(idx)}
                   onClick={() =>
                     setHoveredIdx((prev) => (prev === idx ? null : idx))
                   }
@@ -123,15 +159,11 @@ export function AcquisitionsChart() {
                 >
                   <span
                     className={[
-                      "block w-full rounded-t-[3px] transition-opacity duration-150",
-                      isRebound
-                        ? "bg-[#0f766e] dark:bg-[#2dd4bf]"
-                        : isLow
-                          ? "bg-foreground/60 dark:bg-foreground/65"
-                          : item.month >= "2026-08"
-                            ? "bg-[#0f766e]/45 dark:bg-[#2dd4bf]/40"
-                            : "bg-foreground/15 dark:bg-foreground/20",
-                      isDimmed ? "opacity-35" : "opacity-100",
+                      "block w-full rounded-t-[3px] transition-opacity duration-75",
+                      isActive
+                        ? "bg-[#227A51] dark:bg-[#2EA66E]"
+                        : "bg-foreground/20 dark:bg-foreground/25",
+                      isDimmed ? "opacity-40" : "opacity-100",
                     ].join(" ")}
                     style={{ height: `${heightPct}%` }}
                   />
