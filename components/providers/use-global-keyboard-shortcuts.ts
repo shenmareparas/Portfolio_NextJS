@@ -95,7 +95,7 @@ export function useGlobalKeyboardShortcuts(config: GlobalShortcutsConfig) {
           target.blur();
           return;
         }
-        if (document.querySelector('[role="dialog"]')) return;
+        if (document.querySelector('[role="dialog"], dialog[open]')) return;
 
         if (navigateBackFromProject()) {
           e.preventDefault();
@@ -105,7 +105,7 @@ export function useGlobalKeyboardShortcuts(config: GlobalShortcutsConfig) {
 
       if (e.key === "Backspace") {
         if (isInput || s.isCommandPaletteOpen || s.isHelpOpen) return;
-        if (document.querySelector('[role="dialog"]')) return;
+        if (document.querySelector('[role="dialog"], dialog[open]')) return;
 
         if (navigateBackFromProject()) {
           e.preventDefault();

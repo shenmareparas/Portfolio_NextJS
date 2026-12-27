@@ -260,18 +260,33 @@ export function animateLightboxClose(
   }
   const current = image.getBoundingClientRect();
   const scale = rect.width / Math.max(current.width, 1);
+  const startTransform = image.style.transform || "none";
+  const startOpacity = backdrop?.style.opacity || "1";
+  const targetLeft = image.style.left
+    ? Number.parseFloat(image.style.left)
+    : current.left;
+  const targetTop = image.style.top
+    ? Number.parseFloat(image.style.top)
+    : current.top;
+  const targetWidth = image.style.width
+    ? Number.parseFloat(image.style.width)
+    : current.width;
+  const targetScale = rect.width / Math.max(targetWidth, 1);
+  const hasInlineTransform = Boolean(image.style.transform);
   image.getAnimations().forEach((animation) => animation.cancel());
   const animation = image.animate(
     [
-      { transform: "none", borderRadius: "6px" },
+      { transform: startTransform, borderRadius: "6px" },
       {
-        transform: `translate(${rect.left - current.left}px, ${rect.top - current.top}px) scale(${scale})`,
-        borderRadius: `${radius / Math.max(scale, 0.01)}px`,
+        transform: hasInlineTransform
+          ? `translate(${rect.left - targetLeft}px, ${rect.top - targetTop}px) scale(${targetScale})`
+          : `translate(${rect.left - current.left}px, ${rect.top - current.top}px) scale(${scale})`,
+        borderRadius: `${radius / Math.max(hasInlineTransform ? targetScale : scale, 0.01)}px`,
       },
     ],
     { duration: 380, easing: LIGHTBOX_EASE, fill: "forwards" },
   );
-  backdrop?.animate([{ opacity: 1 }, { opacity: 0 }], {
+  backdrop?.animate([{ opacity: startOpacity }, { opacity: 0 }], {
     duration: 300,
     easing: "ease",
     fill: "forwards",

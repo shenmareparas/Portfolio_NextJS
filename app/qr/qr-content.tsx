@@ -14,11 +14,13 @@ import {
   Share2,
   UserPlus,
 } from "lucide-react";
+import { siWhatsapp } from "simple-icons";
 import type { HapticInput } from "web-haptics";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import { RenderedIcon } from "@/components/ui/rendered-icon";
+import { SimpleIconComponent } from "@/components/ui/simple-icon";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import {
   createBadgeTextures,
@@ -198,7 +200,7 @@ export function QrContent() {
       </div>
 
       {/* Foreground spacer + above-the-fold hero (ID card, name, title, 3 quick actions) */}
-      <div className="pointer-events-none relative z-10 flex min-h-svh w-full max-w-sm flex-col justify-end pb-5">
+      <div className="pointer-events-none relative z-30 flex min-h-svh w-full max-w-sm flex-col justify-end pb-5">
         <section
           aria-label="Profile"
           className="flex flex-col items-center text-center"
@@ -211,7 +213,7 @@ export function QrContent() {
           </p>
 
           {/* Quick Contact Dock */}
-          <div className="pointer-events-auto mt-6 flex w-full items-center justify-center gap-7">
+          <div className="pointer-events-auto mt-6 flex w-full items-center justify-center gap-5">
             <a
               href={`tel:${profile.phone.replace(/\s/g, "")}`}
               onClick={() => triggerHaptic("medium")}
@@ -221,6 +223,19 @@ export function QrContent() {
                 <Phone className="h-5 w-5" aria-hidden="true" />
               </span>
               <span className="text-xs font-medium">Call</span>
+            </a>
+
+            <a
+              href={`https://wa.me/${profile.phone.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi ${profile.name}, I found your contact card and would love to connect!`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => triggerHaptic("medium")}
+              className="group flex flex-col items-center gap-2 text-muted-foreground transition-colors hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-xl"
+            >
+              <span className="flex h-13 w-13 items-center justify-center rounded-full bg-muted text-foreground transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <SimpleIconComponent icon={siWhatsapp} className="h-5 w-5" />
+              </span>
+              <span className="text-xs font-medium">WhatsApp</span>
             </a>
 
             <a

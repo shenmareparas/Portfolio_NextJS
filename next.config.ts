@@ -33,7 +33,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   compress: true,
-  allowedDevOrigins: ["10.71.167.177", "localhost:3000"],
+  allowedDevOrigins: ["10.71.167.177", "192.168.1.107", "localhost:3000"],
   images: {
     minimumCacheTTL: 2678400,
   },

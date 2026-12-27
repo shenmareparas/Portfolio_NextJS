@@ -203,6 +203,7 @@
   padding: 0;
   border: 0;
   background: transparent;
+  touch-action: none;
 }
 
 .masonry-lightbox__backdrop {
