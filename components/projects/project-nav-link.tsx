@@ -11,6 +11,7 @@ interface ProjectNavLinkProps {
   label: string;
   title: string;
   truncate?: boolean;
+  compact?: boolean;
 }
 
 export function ProjectNavLink({
@@ -19,6 +20,7 @@ export function ProjectNavLink({
   label,
   title,
   truncate = true,
+  compact = false,
 }: ProjectNavLinkProps) {
   const haptic = useMobileHaptics();
   const isPrev = direction === "prev";
@@ -28,11 +30,17 @@ export function ProjectNavLink({
       href={href}
       onClick={() => haptic.trigger("light")}
       className={cn(
-        "group flex flex-1 min-w-0 max-w-[48%] flex-col gap-1.5 sm:gap-2 rounded-xl py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "group flex flex-1 min-w-0 max-w-[48%] flex-col rounded-xl py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        compact ? "gap-1" : "gap-1.5 sm:gap-2",
         isPrev ? "items-start text-left" : "items-end text-right",
       )}
     >
-      <span className="text-[10px] sm:text-xs text-muted-foreground flex items-center gap-2 uppercase tracking-wider font-semibold whitespace-nowrap">
+      <span
+        className={cn(
+          "flex items-center gap-1.5 whitespace-nowrap font-semibold uppercase tracking-wider text-muted-foreground",
+          compact ? "text-[10px]" : "text-[10px] sm:text-xs sm:gap-2",
+        )}
+      >
         {isPrev && (
           <ArrowLeft
             className="h-3 w-3 transition-transform group-hover:-translate-x-1"
@@ -49,8 +57,10 @@ export function ProjectNavLink({
       </span>
       <span
         className={cn(
-          "w-full text-sm sm:text-xl font-bold group-hover:text-primary transition-colors",
-          truncate && "line-clamp-2 sm:line-clamp-1",
+          "w-full font-semibold transition-colors group-hover:text-primary",
+          compact ? "text-sm sm:text-base" : "text-sm sm:text-xl font-bold",
+          truncate &&
+            (compact ? "line-clamp-1" : "line-clamp-2 sm:line-clamp-1"),
         )}
       >
         {title}

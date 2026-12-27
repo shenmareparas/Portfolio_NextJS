@@ -11,32 +11,32 @@ export function ProjectLinks({ links }: { links?: Project["links"] }) {
   if (!links) return null;
 
   return (
-    <div className="flex flex-wrap gap-4 underline-offset-4">
+    <div className="flex flex-wrap gap-3 underline-offset-4">
       {links.githubAdmin && (
-        <Button asChild variant="outline" className="gap-2">
+        <Button asChild variant="outline" className="gap-2 rounded-xl">
           <HapticSlot haptic="light">
             <a
               href={links.githubAdmin}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github className="h-4 w-4" /> GitHub (Admin)
+              <Github className="h-4 w-4" aria-hidden="true" /> GitHub (Admin)
             </a>
           </HapticSlot>
         </Button>
       )}
       {links.github && (
-        <Button asChild variant="outline" className="gap-2">
+        <Button asChild variant="outline" className="gap-2 rounded-xl">
           <HapticSlot haptic="light">
             <a href={links.github} target="_blank" rel="noopener noreferrer">
-              <Github className="h-4 w-4" />{" "}
+              <Github className="h-4 w-4" aria-hidden="true" />{" "}
               {links.githubAdmin ? "GitHub (User)" : "GitHub"}
             </a>
           </HapticSlot>
         </Button>
       )}
       {links.playStore && (
-        <Button asChild className="gap-2">
+        <Button asChild className="gap-2 rounded-xl">
           <HapticSlot haptic="medium">
             <a href={links.playStore} target="_blank" rel="noopener noreferrer">
               <SimpleIconComponent icon={siGoogleplay} className="h-4 w-4" />{" "}
@@ -46,19 +46,19 @@ export function ProjectLinks({ links }: { links?: Project["links"] }) {
         </Button>
       )}
       {links.appStore && (
-        <Button asChild className="gap-2">
+        <Button asChild className="gap-2 rounded-xl">
           <HapticSlot haptic="medium">
             <a href={links.appStore} target="_blank" rel="noopener noreferrer">
-              <Smartphone className="h-4 w-4" /> App Store
+              <Smartphone className="h-4 w-4" aria-hidden="true" /> App Store
             </a>
           </HapticSlot>
         </Button>
       )}
       {links.demo && (
-        <Button asChild className="gap-2">
+        <Button asChild className="gap-2 rounded-xl">
           <HapticSlot haptic="medium">
             <a href={links.demo} target="_blank" rel="noopener noreferrer">
-              <Globe className="h-4 w-4" /> Live Demo
+              <Globe className="h-4 w-4" aria-hidden="true" /> Live Demo
             </a>
           </HapticSlot>
         </Button>
@@ -70,16 +70,22 @@ export function ProjectLinks({ links }: { links?: Project["links"] }) {
 export function ProjectNavigation({
   prevProject,
   nextProject,
+  compact = false,
 }: {
   prevProject?: Project;
   nextProject?: Project;
+  compact?: boolean;
 }) {
   return (
     <div className="w-full">
       <FadeIn delay={0.2}>
         <nav
           aria-label="Project navigation"
-          className="flex flex-row justify-between items-start gap-4 pt-6 border-t border-border/40"
+          className={
+            compact
+              ? "flex flex-row items-start justify-between gap-4 border-t border-border/50 pt-4"
+              : "flex flex-row items-start justify-between gap-4 border-t border-border/40 pt-6"
+          }
         >
           {prevProject ? (
             <ProjectNavLink
@@ -87,6 +93,7 @@ export function ProjectNavigation({
               direction="prev"
               label="Previous"
               title={prevProject.title}
+              compact={compact}
             />
           ) : (
             <div className="flex-1" />
@@ -97,6 +104,7 @@ export function ProjectNavigation({
             direction="next"
             label="Next"
             title={nextProject ? nextProject.title : "Get in touch"}
+            compact={compact}
           />
         </nav>
       </FadeIn>

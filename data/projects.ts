@@ -5,9 +5,9 @@ export const projects: Project[] = [
     slug: "play-store-ai-review",
     title: "Play Store AI Console",
     description:
-      "AI-powered dev console for fetching Google Play reviews, generating Gemini replies, and pushing to Play Console.",
+      "Developer console for fetching Google Play reviews, translating feedback, and publishing Gemini AI replies.",
     fullDescription:
-      "A specialized console for Android developer teams to streamline app reputation and user engagement. Fetches live reviews via the Google Play Developer API (androidpublisher v3), imports historical CSV reports directly from Google Cloud Storage, and automatically translates multi-lingual feedback at zero API cost. Generates contextual developer replies using Google Gemini with dynamic model resolution, custom system prompts with 12 placeholders, targeted per-review directions ('Instruct AI'), and strict 350-character Play Store response limit guardrails before pushing directly to the Play Console with one click.",
+      "A developer console for managing Google Play reviews in one place. Pulls live feedback from the Google Play Developer API, imports historical CSV exports from Google Cloud Storage, and translates multilingual reviews at zero API cost. Generates on-brand replies with Gemini using custom prompts, per-review instructions, and 350-character guardrails, then publishes straight to the Play Console in one click.",
     featured: true,
     tags: ["Next.js", "Gemini AI", "Google Play API", "TypeScript"],
     links: {
