@@ -105,7 +105,7 @@ export function ProjectShowcaseCard({
         <div className="relative min-h-[13rem] overflow-hidden bg-muted sm:min-h-[14rem]">
           <Image
             src={project.image}
-            alt={project.title}
+            alt={`${project.title} — ${project.description}`}
             fill
             priority={priority}
             loading={priority ? undefined : "lazy"}

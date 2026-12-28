@@ -56,13 +56,20 @@ function ProjectMedia({ project }: { project: Project }) {
           ? [project.image]
           : [];
 
-    return <MasonryGallery images={images} title={project.title} />;
+    return (
+      <MasonryGallery
+        images={images}
+        title={project.title}
+        itemMeta={project.galleryMeta}
+      />
+    );
   }
 
   return (
     <CoverflowCarousel
       className="h-full xl:py-0 w-[calc(100%+2rem)] -mx-4 xl:w-full xl:mx-0"
       images={project.gallery || []}
+      itemMeta={project.galleryMeta}
     />
   );
 }

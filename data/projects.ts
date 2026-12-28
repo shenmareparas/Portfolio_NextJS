@@ -39,6 +39,20 @@ export const projects: Project[] = [
         dark: "/project/play_store_ai_review/3b.webp",
       },
     ],
+    galleryMeta: [
+      {
+        title: "Live Reviews & AI Replies",
+        alt: "Play Store AI Console showing live Google Play reviews, automatic Japanese to English translation, and a published Gemini reply",
+      },
+      {
+        title: "Patch Notes & Release Context",
+        alt: "Play Store AI Console patch notes screen used to supply release highlights and bug fixes as context for Gemini replies",
+      },
+      {
+        title: "System Settings & AI Config",
+        alt: "Play Store AI Console settings screen for Google Play service account credentials, Cloud Storage URI, and Gemini AI model selection",
+      },
+    ],
   },
   {
     slug: "chess",
@@ -77,6 +91,52 @@ export const projects: Project[] = [
       "/project/chess/9.webp",
       "/project/chess/10.webp",
       "/project/chess/11.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Match Setup",
+        alt: "Chess home screen for choosing one-player or two-player mode, AI difficulty level, piece side, and time limit",
+      },
+      {
+        title: "Settings & Customization",
+        alt: "Chess settings screen with app theme picker, piece style selector, piece color toggle, sound, and haptic feedback options",
+      },
+      {
+        title: "Forest Mint Board",
+        alt: "Chess gameplay board using the Classic piece style on the Forest Mint theme against Stockfish AI",
+      },
+      {
+        title: "8-Bit Piece Style",
+        alt: "Chess gameplay board featuring the pixel art 8-Bit piece style on the Jargon Jade theme",
+      },
+      {
+        title: "Angular Piece Style",
+        alt: "Chess gameplay board featuring the geometric Angular piece style on the Lavender Dusk theme",
+      },
+      {
+        title: "Fairy Tale Piece Style",
+        alt: "Chess gameplay board featuring the illustrated Fairy Tale piece style on a slate board theme",
+      },
+      {
+        title: "Letters Piece Style",
+        alt: "Chess gameplay board featuring minimalist letter pieces on a teal board theme",
+      },
+      {
+        title: "Burgundy Theme",
+        alt: "Chess gameplay board with a crimson burgundy palette and outlined classic pieces",
+      },
+      {
+        title: "Walnut Wood Theme",
+        alt: "Chess gameplay board with a warm brown walnut wood palette and classic pieces",
+      },
+      {
+        title: "Slate Blue Theme",
+        alt: "Chess gameplay board with a slate blue palette and cream classic pieces",
+      },
+      {
+        title: "Charcoal & Gold Theme",
+        alt: "Chess gameplay board with a charcoal and muted gold palette and classic pieces",
+      },
     ],
   },
   {
@@ -134,6 +194,32 @@ export const projects: Project[] = [
         dark: "/project/live_wallpaper/5b.webp",
       },
       "/project/live_wallpaper/6.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Engine Dashboard",
+        alt: "Live Wallpaper for macOS dashboard showing active engine status, current HEVC wallpaper preview, quick controls, and diagnostics",
+      },
+      {
+        title: "Wallpaper Library",
+        alt: "Live Wallpaper library grid displaying video wallpaper thumbnails, file sizes, and the active wallpaper indicator",
+      },
+      {
+        title: "Preferences",
+        alt: "Live Wallpaper preferences panel with playback speed slider, transition fade options, automatic rotation, and launch at login",
+      },
+      {
+        title: "About",
+        alt: "Live Wallpaper for macOS about view displaying app icon, version 1.1.0, and app summary",
+      },
+      {
+        title: "Menu Bar Controls",
+        alt: "macOS menu bar dropdown for Live Wallpaper showing Pause, Settings, and Quit keyboard shortcuts",
+      },
+      {
+        title: "Desktop Playback",
+        alt: "Animated black hole HEVC video playing seamlessly as a live macOS desktop wallpaper",
+      },
     ],
   },
   {
@@ -201,6 +287,40 @@ export const projects: Project[] = [
         dark: "/project/vitbmess/8b.webp",
       },
     ],
+    galleryMeta: [
+      {
+        title: "Welcome Onboarding",
+        alt: "VIT Bhopal Mess onboarding welcome screen introducing real-time campus meal tracking",
+      },
+      {
+        title: "Select Mess Caterer",
+        alt: "Onboarding step allowing students to pick their hostel block mess caterer",
+      },
+      {
+        title: "App Theme Setup",
+        alt: "Onboarding step for selecting System Default, Light, or Dark appearance",
+      },
+      {
+        title: "Live Mess Menu",
+        alt: "VIT Bhopal Mess menu view showing Monday breakfast items with day, meal, and Now quick-jump controls",
+      },
+      {
+        title: "UnderBelly Canteen Search",
+        alt: "UnderBelly canteen menu search with category filter pills, prices, and add-to-cart buttons",
+      },
+      {
+        title: "Order Cart",
+        alt: "Shopping cart screen with quantity steppers, itemized totals, and WhatsApp Send Order button",
+      },
+      {
+        title: "About VITB Mess",
+        alt: "About screen showing VITB Mess version 1.2.0, feedback button, and Play Store download count",
+      },
+      {
+        title: "Settings",
+        alt: "Settings screen for switching hostel mess caterer preferences and light or dark theme modes",
+      },
+    ],
   },
   {
     slug: "yodoc",
@@ -231,6 +351,28 @@ export const projects: Project[] = [
       "/project/yodoc/3.webp",
       "/project/yodoc/4.webp",
       "/project/yodoc/5.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Welcome & Profile",
+        alt: "YoDoc welcome screen with name and age input fields to start a symptom check",
+      },
+      {
+        title: "Symptom Picker",
+        alt: "YoDoc symptom selection grid featuring options such as headache, cold, fever, and stomach ache",
+      },
+      {
+        title: "Location Follow-up",
+        alt: "Follow-up prompt asking which part of the stomach is affected",
+      },
+      {
+        title: "Fever Check",
+        alt: "Yes or no follow-up question asking whether the user is feeling feverish",
+      },
+      {
+        title: "Medicine Suggestions",
+        alt: "Suggested over-the-counter medicines screen showing packaging photos and medication names",
+      },
     ],
   },
   {
@@ -290,6 +432,40 @@ export const projects: Project[] = [
         dark: "/project/cropshop/8b.webp",
       },
     ],
+    galleryMeta: [
+      {
+        title: "Storefront Home",
+        alt: "CropShop customer home screen featuring a farmer banner, produce categories, and latest arrivals",
+      },
+      {
+        title: "Product Search",
+        alt: "CropShop search grid showing fresh vegetables with prices, wishlist toggles, and add-to-cart buttons",
+      },
+      {
+        title: "Shopping Cart",
+        alt: "CropShop cart screen displaying item quantity selectors, total cost, and checkout button",
+      },
+      {
+        title: "User Profile",
+        alt: "CropShop user profile screen with orders, wishlist, recently viewed, addresses, theme toggle, and logout",
+      },
+      {
+        title: "Admin Dashboard",
+        alt: "CropShop admin dashboard with quick actions to add products, inspect inventory, and view orders",
+      },
+      {
+        title: "Upload Product",
+        alt: "Admin form for uploading a new produce listing with image picker, category, title, price, quantity, and description",
+      },
+      {
+        title: "Admin Inventory Search",
+        alt: "CropShop admin search view displaying listed produce items and prices",
+      },
+      {
+        title: "Placed Orders",
+        alt: "CropShop admin placed orders queue listing customer purchases, quantities, and prices",
+      },
+    ],
   },
   {
     slug: "apple-vision-pro-ui",
@@ -308,6 +484,16 @@ export const projects: Project[] = [
       dark: "#DBDED6",
     },
     gallery: ["/project/vision_pro/1.webp", "/project/vision_pro/2.webp"],
+    galleryMeta: [
+      {
+        title: "Spatial Hero Screen",
+        alt: "Apple Vision Pro UI concept hero screen highlighting eye, hand, and voice navigation with a Buy Now button",
+      },
+      {
+        title: "Product Detail View",
+        alt: "Apple Vision Pro concept detail screen displaying headset render, $3,499 pricing, and Preorder button",
+      },
+    ],
     share: {
       title: "Apple Vision Pro UI - Spatial Design Concept in Flutter",
       description:
@@ -334,6 +520,20 @@ export const projects: Project[] = [
       "/project/music_player/1.webp",
       "/project/music_player/2.webp",
       "/project/music_player/3.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Now Playing",
+        alt: "Music Player now playing screen with swipeable album art carousel, adaptive background gradient, scrubber, and playback controls",
+      },
+      {
+        title: "Track List & Mini Player",
+        alt: "For You track list screen with circular album art, tab navigation, and docked mini player bar",
+      },
+      {
+        title: "For You Feed",
+        alt: "For You track list view alongside the Top Tracks tab switcher",
+      },
     ],
     share: {
       title: "Music Player - Kotlin & Jetpack Compose Streaming App",
@@ -367,6 +567,16 @@ export const projects: Project[] = [
       {
         light: "/project/stopwatch/2a.webp",
         dark: "/project/stopwatch/2b.webp",
+      },
+    ],
+    galleryMeta: [
+      {
+        title: "Idle Timer Dial",
+        alt: "Neumorphic analog stopwatch dial in idle state at 00:00:00 with start button",
+      },
+      {
+        title: "Active Stopwatch",
+        alt: "Running neumorphic stopwatch showing 0:0:10 elapsed time with play and stop controls",
       },
     ],
     links: {
@@ -442,6 +652,44 @@ export const projects: Project[] = [
         dark: "/project/expense_tracker/9b.webp",
       },
     ],
+    galleryMeta: [
+      {
+        title: "Sign In",
+        alt: "Expense Tracker sign in screen with email and password authentication fields",
+      },
+      {
+        title: "Transactions Feed",
+        alt: "Daily grouped transactions feed displaying expenses, settlements, payment method tags, and split badges",
+      },
+      {
+        title: "Add Transaction",
+        alt: "Add Transaction form with expense or income toggle, category chips, payment method, date picker, and split shortcut",
+      },
+      {
+        title: "Split Expenses",
+        alt: "Split Expenses dashboard showing overall balance, owed versus owing totals, and searchable friend balances",
+      },
+      {
+        title: "Create Split Expense",
+        alt: "Split Expense form with friend picker, payer selector, split mode dropdown, and category chips",
+      },
+      {
+        title: "Analytics Overview",
+        alt: "Analytics screen with date range filters, category chips, total spending summary, and interactive expense trend bar chart",
+      },
+      {
+        title: "Financial Insights",
+        alt: "Analytics Financial Insights grid displaying daily average spend, highest spend day, top category, payment mix, and category breakdown",
+      },
+      {
+        title: "Settings",
+        alt: "Expense Tracker settings screen for theme mode, category management, haptic feedback, swipe gestures, and analytics defaults",
+      },
+      {
+        title: "Manage Categories",
+        alt: "Manage Categories screen with reorderable expense and income categories plus edit and delete controls",
+      },
+    ],
   },
   {
     slug: "nexu5-discord-music-bot",
@@ -467,5 +715,11 @@ export const projects: Project[] = [
     },
     galleryLayout: "vertical",
     gallery: ["/project/nexu5_music_bot/banner.webp"],
+    galleryMeta: [
+      {
+        title: "Now Playing Interface",
+        alt: "NEXU5 Discord Music Bot interface showcasing the Now Playing card with skip, pause, stop, queue, volume, and loop controls",
+      },
+    ],
   },
 ];

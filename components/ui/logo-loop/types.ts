@@ -175,6 +175,8 @@ export interface EngineState {
   introDone: boolean;
   itemMode: boolean;
   active: Item | null;
+  selected: Item | null;
+  selectedTimer: ReturnType<typeof setTimeout> | null;
   raf: number;
   last: number;
   reduced: boolean;

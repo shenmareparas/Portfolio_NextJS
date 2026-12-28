@@ -1,80 +1,124 @@
 "use client";
 
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useCallback,
-  useReducer,
-} from "react";
-import ReactDOM from "react-dom";
-import { cn } from "@/lib/utils";
-import { useTheme } from "next-themes";
-import { GalleryItem } from "@/types/project";
-import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import {
-  CarouselCard,
-  NavigationButton,
-  ThemeToggle,
-} from "./coverflow-carousel/carousel-card";
-import { carouselReducer } from "./coverflow-carousel/carousel-reducer";
+  useCallback,
+  useEffect,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { useTheme } from "next-themes";
+import { cn } from "@/lib/utils";
+import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
+import type { GalleryItem, GalleryItemMeta } from "@/types/project";
+import { CarouselCard } from "./coverflow-carousel/carousel-card";
+import { CarouselControls } from "./coverflow-carousel/carousel-controls";
+import {
+  carouselReducer,
+  wrapIndex,
+} from "./coverflow-carousel/carousel-reducer";
+import { useCarouselDrag } from "./coverflow-carousel/use-carousel-drag";
+
+const EMPTY_SUBSCRIBE = () => () => {};
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mql = window.matchMedia(REDUCED_MOTION_QUERY);
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined") return false;
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
 
 interface CoverflowCarouselProps {
   images: GalleryItem[];
+  itemMeta?: GalleryItemMeta[];
   className?: string;
   autoScrollInterval?: number;
 }
 
 export function CoverflowCarousel({
   images,
+  itemMeta,
   className,
-  autoScrollInterval = 3000,
+  autoScrollInterval = 5000,
 }: CoverflowCarouselProps) {
+  const total = images.length;
   const [state, dispatch] = useReducer(carouselReducer, {
     active: 0,
     isPaused: false,
+    isUserPaused: false,
+    isDragging: false,
     dragOffset: 0,
-    mounted: false,
     forcedTheme: null,
     interactionPause: false,
   });
+  const [liveAnnouncement, setLiveAnnouncement] = useState("");
+
+  const mounted = useSyncExternalStore(
+    EMPTY_SUBSCRIBE,
+    () => true,
+    () => false,
+  );
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false,
+  );
 
   const { resolvedTheme } = useTheme();
   const haptic = useMobileHaptics();
-  const interactionTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
   const containerRef = useRef<HTMLDivElement>(null);
+  const interactionTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+  const lastStepAtRef = useRef(0);
+
   const [lastTheme, setLastTheme] = useState(resolvedTheme);
   if (resolvedTheme !== lastTheme) {
     setLastTheme(resolvedTheme);
     dispatch({ type: "SET_FORCED_THEME", payload: null });
   }
 
-  const currentTheme = state.forcedTheme || resolvedTheme || "light";
+  const forcedTheme = state.forcedTheme;
+  const currentTheme: "light" | "dark" = mounted
+    ? (forcedTheme ?? (resolvedTheme === "dark" ? "dark" : "light"))
+    : "light";
   const isDark = currentTheme === "dark";
-  const themeToSet = currentTheme === "light" ? "dark" : "light";
+  const hasThemePairs = images.some((img) => typeof img !== "string");
 
-  const getImageUrl = useCallback(
-    (item: GalleryItem) => {
-      if (typeof item === "string") return item;
-      // Fallback to light if not mounted or theme not resolved yet
-      if (!state.mounted || !resolvedTheme) return item.light;
-      return isDark ? item.dark : item.light;
+  const announceSlide = useCallback(
+    (index: number) => {
+      const normalized = wrapIndex(index, total);
+      const label =
+        itemMeta?.[normalized]?.title ?? `Screenshot ${normalized + 1}`;
+      setLiveAnnouncement(`${label}, slide ${normalized + 1} of ${total}`);
     },
-    [state.mounted, resolvedTheme, isDark],
+    [itemMeta, total],
   );
-
-  useEffect(() => {
-    dispatch({ type: "SET_MOUNTED" });
-  }, []);
 
   const triggerInteractionPause = useCallback(() => {
     dispatch({ type: "SET_INTERACTION_PAUSE", payload: true });
-    if (interactionTimeoutRef.current)
+    if (interactionTimeoutRef.current) {
       clearTimeout(interactionTimeoutRef.current);
+    }
     interactionTimeoutRef.current = setTimeout(() => {
       dispatch({ type: "SET_INTERACTION_PAUSE", payload: false });
-    }, 3000);
+      interactionTimeoutRef.current = null;
+    }, 4500);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (interactionTimeoutRef.current) {
+        clearTimeout(interactionTimeoutRef.current);
+      }
+    };
   }, []);
 
   useEffect(() => {
@@ -86,235 +130,237 @@ export function CoverflowCarousel({
       document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, []);
 
+  const isAutoPlaying =
+    total > 1 &&
+    !reducedMotion &&
+    !state.isUserPaused &&
+    !state.isPaused &&
+    !state.isDragging &&
+    !state.interactionPause;
+
   useEffect(() => {
-    if (state.isPaused || state.interactionPause) return;
+    if (!isAutoPlaying) return;
     const interval = setInterval(() => {
-      dispatch({ type: "NEXT_SLIDE", total: images.length });
+      if (performance.now() - lastStepAtRef.current < 1200) return;
+      dispatch({ type: "NEXT_SLIDE", total });
     }, autoScrollInterval);
     return () => clearInterval(interval);
-  }, [
-    state.isPaused,
-    state.interactionPause,
-    images.length,
-    autoScrollInterval,
-  ]);
+  }, [isAutoPlaying, total, autoScrollInterval]);
+
+  const handleDragStart = useCallback(() => {
+    dispatch({ type: "SET_DRAGGING", payload: true });
+    triggerInteractionPause();
+  }, [triggerInteractionPause]);
+
+  const handleDragOffset = useCallback((offset: number) => {
+    dispatch({ type: "SET_DRAG_OFFSET", payload: offset });
+  }, []);
+
+  const handleDragEnd = useCallback(
+    (delta: number) => {
+      dispatch({ type: "SNAP_SLIDE", delta, total });
+      if (delta !== 0) {
+        lastStepAtRef.current = performance.now();
+        haptic.trigger("selection");
+        announceSlide(state.active + delta);
+      }
+    },
+    [total, haptic, announceSlide, state.active],
+  );
+
+  const handleHoverChange = useCallback((hovered: boolean) => {
+    dispatch({ type: "SET_PAUSED", payload: hovered });
+  }, []);
+
+  const { shouldSuppressClick } = useCarouselDrag({
+    containerRef,
+    total,
+    onDragStart: handleDragStart,
+    onDragOffset: handleDragOffset,
+    onDragEnd: handleDragEnd,
+    onHoverChange: handleHoverChange,
+  });
+
+  const handleSelect = useCallback(
+    (index: number) => {
+      const normalized = wrapIndex(index, total);
+      lastStepAtRef.current = performance.now();
+      if (normalized !== state.active) {
+        haptic.trigger("selection");
+        announceSlide(normalized);
+      }
+      triggerInteractionPause();
+      dispatch({ type: "SET_ACTIVE", payload: normalized, total });
+    },
+    [total, state.active, haptic, announceSlide, triggerInteractionPause],
+  );
+
+  const handleStep = useCallback(
+    (direction: 1 | -1) => {
+      if (total <= 1) return;
+      lastStepAtRef.current = performance.now();
+      haptic.trigger("selection");
+      triggerInteractionPause();
+      announceSlide(state.active + direction);
+      dispatch({
+        type: direction === 1 ? "NEXT_SLIDE" : "PREV_SLIDE",
+        total,
+      });
+    },
+    [total, state.active, haptic, triggerInteractionPause, announceSlide],
+  );
+
+  const handleCardClick = useCallback(
+    (index: number) => {
+      if (shouldSuppressClick() || index === state.active) return;
+      handleSelect(index);
+    },
+    [shouldSuppressClick, state.active, handleSelect],
+  );
+
+  const handleTogglePlay = useCallback(() => {
+    haptic.trigger("light");
+    dispatch({ type: "TOGGLE_USER_PAUSED" });
+  }, [haptic]);
+
+  const handleToggleTheme = useCallback(() => {
+    haptic.trigger("light");
+    dispatch({
+      type: "SET_FORCED_THEME",
+      payload: currentTheme === "light" ? "dark" : "light",
+    });
+  }, [haptic, currentTheme]);
+
+  const keyCallbacksRef = useRef({
+    handleStep,
+    handleSelect,
+    handleTogglePlay,
+    total,
+    reducedMotion,
+  });
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") {
-        triggerInteractionPause();
-        dispatch({ type: "PREV_SLIDE", total: images.length });
-      } else if (e.key === "ArrowRight") {
-        triggerInteractionPause();
-        dispatch({ type: "NEXT_SLIDE", total: images.length });
-      }
+    keyCallbacksRef.current = {
+      handleStep,
+      handleSelect,
+      handleTogglePlay,
+      total,
+      reducedMotion,
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [images.length, triggerInteractionPause]);
-
-  const touchStart = useRef<number | null>(null);
-  const touchEnd = useRef<number | null>(null);
-  const minSwipeDistance = 50;
-
-  const isDraggingRef = useRef(false);
-  const mouseStart = useRef<number | null>(null);
+  }, [handleStep, handleSelect, handleTogglePlay, total, reducedMotion]);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    const handleMouseEnter = () =>
-      dispatch({ type: "SET_PAUSED", payload: true });
-    const handleMouseLeave = () =>
-      dispatch({ type: "SET_PAUSED", payload: false });
-
-    const handleMouseDown = (e: MouseEvent) => {
-      isDraggingRef.current = true;
-      mouseStart.current = e.clientX;
-    };
-
-    const handleMouseUp = (e: MouseEvent) => {
-      if (!isDraggingRef.current) return;
-      isDraggingRef.current = false;
-      if (mouseStart.current === null) return;
-      const distance = mouseStart.current - e.clientX;
-      if (Math.abs(distance) > minSwipeDistance) {
-        haptic.trigger("selection");
-        triggerInteractionPause();
-        if (distance > 0)
-          dispatch({ type: "NEXT_SLIDE", total: images.length });
-        else dispatch({ type: "PREV_SLIDE", total: images.length });
-      }
-    };
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchEnd.current = null;
-      touchStart.current = e.targetTouches[0].clientX;
-    };
-
-    const handleTouchMove = (e: TouchEvent) => {
-      touchEnd.current = e.targetTouches[0].clientX;
-    };
-
-    const handleTouchEnd = () => {
-      if (touchStart.current === null || touchEnd.current === null) return;
-      const distance = touchStart.current - touchEnd.current;
-      if (Math.abs(distance) > minSwipeDistance) {
-        haptic.trigger("selection");
-        triggerInteractionPause();
-        if (distance > 0)
-          dispatch({ type: "NEXT_SLIDE", total: images.length });
-        else dispatch({ type: "PREV_SLIDE", total: images.length });
-      }
-    };
-
-    container.addEventListener("mouseenter", handleMouseEnter);
-    container.addEventListener("mouseleave", handleMouseLeave);
-    container.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("mouseup", handleMouseUp);
-    container.addEventListener("touchstart", handleTouchStart, {
-      passive: true,
-    });
-    container.addEventListener("touchmove", handleTouchMove, { passive: true });
-    container.addEventListener("touchend", handleTouchEnd, { passive: true });
-
-    return () => {
-      container.removeEventListener("mouseenter", handleMouseEnter);
-      container.removeEventListener("mouseleave", handleMouseLeave);
-      container.removeEventListener("mousedown", handleMouseDown);
-      window.removeEventListener("mouseup", handleMouseUp);
-      container.removeEventListener("touchstart", handleTouchStart);
-      container.removeEventListener("touchmove", handleTouchMove);
-      container.removeEventListener("touchend", handleTouchEnd);
-    };
-  }, [images.length, triggerInteractionPause, haptic]);
-
-  const handleCardClick = useCallback(
-    (index: number) => {
-      if (index === state.active) return;
-      haptic.trigger("selection");
-      triggerInteractionPause();
-      dispatch({ type: "SET_ACTIVE", payload: index });
-    },
-    [state.active, triggerInteractionPause, haptic],
-  );
-
-  const toggleTheme = useCallback(
-    (e: React.MouseEvent) => {
-      e.stopPropagation();
-      haptic.trigger("light");
-      const switchTheme = () => {
-        ReactDOM.flushSync(() => {
-          dispatch({
-            type: "SET_FORCED_THEME",
-            payload: themeToSet,
-          });
-        });
-      };
-      if (!document.startViewTransition) {
-        switchTheme();
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target?.closest("[role='dialog']") ||
+        target?.closest("input, textarea, select, [contenteditable='true']")
+      ) {
         return;
       }
 
-      const transition = document.startViewTransition(switchTheme);
+      const cb = keyCallbacksRef.current;
+      const isFocusedInside = !!target && container.contains(target);
 
-      transition.ready.then(() => {
-        document.documentElement.animate(
-          {
-            clipPath: ["inset(0 0 100% 0)", "inset(0 0 0 0)"],
-          },
-          {
-            duration: 700,
-            easing: "ease-in-out",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      });
-    },
-    [themeToSet, haptic, dispatch],
-  );
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        cb.handleStep(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        cb.handleStep(1);
+      } else if (isFocusedInside && e.key === "Home") {
+        e.preventDefault();
+        cb.handleSelect(0);
+      } else if (isFocusedInside && e.key === "End") {
+        e.preventDefault();
+        cb.handleSelect(cb.total - 1);
+      } else if (
+        e.key === " " &&
+        target === container &&
+        !cb.reducedMotion &&
+        cb.total > 1
+      ) {
+        e.preventDefault();
+        cb.handleTogglePlay();
+      }
+    };
 
-  const effectiveActive = Math.round(state.active + state.dragOffset);
-  const normalizedActive =
-    ((effectiveActive % images.length) + images.length) % images.length;
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  if (total === 0) return null;
+
+  const effectiveActive = state.active + state.dragOffset;
+  const normalizedActive = wrapIndex(state.active, total);
+  const activeTitle = itemMeta?.[normalizedActive]?.title;
 
   return (
     <div
       ref={containerRef}
       tabIndex={0}
       role="region"
-      aria-label="App screenshots coverflow (Use Left/Right arrow keys to navigate)"
+      aria-roledescription="carousel"
+      aria-label="App screenshots"
+      onFocus={() => dispatch({ type: "SET_PAUSED", payload: true })}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          dispatch({ type: "SET_PAUSED", payload: false });
+        }
+      }}
       className={cn(
-        "relative w-full max-w-6xl mx-auto py-12 xl:flex xl:flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded-xl",
+        "relative mx-auto flex w-full max-w-6xl flex-col justify-center gap-3 py-4 xl:h-full xl:gap-4 xl:py-4 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        state.isDragging ? "cursor-grabbing" : total > 1 ? "cursor-grab" : "",
         className,
       )}
     >
-      <div className="relative w-full h-[640px] sm:h-[700px] xl:h-auto xl:flex-1 xl:min-h-0 xl:pb-7 flex items-center justify-center [perspective:500px] [transform-style:preserve-3d] overflow-hidden">
-        <NavigationButton
-          direction="left"
-          onClick={() => {
-            haptic.trigger("selection");
-            triggerInteractionPause();
-            dispatch({ type: "PREV_SLIDE", total: images.length });
-          }}
-        />
+      <div className="sr-only" aria-live="polite" aria-atomic="true">
+        {liveAnnouncement}
+      </div>
 
+      {/* 3D Phone Stage */}
+      <div className="relative flex h-[560px] w-full items-center justify-center overflow-x-clip [perspective:900px] [transform-style:preserve-3d] sm:h-[630px] md:h-[685px] xl:h-[min(74dvh,740px)]">
         {images.map((item, i) => {
           const itemKey = typeof item === "string" ? item : item.light;
+          const meta = itemMeta?.[i];
           return (
             <CarouselCard
               key={itemKey}
-              src={getImageUrl(item)}
+              item={item}
+              forcedTheme={forcedTheme}
+              alt={meta?.alt}
+              label={meta?.title}
               index={i}
               active={effectiveActive}
-              total={images.length}
+              total={total}
               onClick={handleCardClick}
-              className="w-[260px] sm:w-[290px] xl:w-auto xl:h-[85%] aspect-[1320/2868]"
+              isDragging={state.isDragging}
+              reducedMotion={reducedMotion}
             />
           );
         })}
-
-        <NavigationButton
-          direction="right"
-          onClick={() => {
-            haptic.trigger("selection");
-            triggerInteractionPause();
-            dispatch({ type: "NEXT_SLIDE", total: images.length });
-          }}
-        />
-
-        {images.some((img) => typeof img !== "string") && (
-          <ThemeToggle currentTheme={currentTheme} toggleTheme={toggleTheme} />
-        )}
-
-        <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2 z-50">
-          {images.map((img, idx) => {
-            const dotKey = typeof img === "string" ? img : img.light;
-            return (
-              <button
-                key={`dot-${dotKey}`}
-                type="button"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (idx !== normalizedActive) {
-                    haptic.trigger("selection");
-                  }
-                  triggerInteractionPause();
-                  dispatch({ type: "SET_ACTIVE", payload: idx });
-                }}
-                className={cn(
-                  "h-2 rounded-full transition-[width,background-color] duration-300",
-                  idx === normalizedActive
-                    ? "bg-primary w-8"
-                    : "bg-primary/20 w-2 hover:bg-primary/40",
-                )}
-                aria-label={`Go to slide ${idx + 1}`}
-              />
-            );
-          })}
-        </div>
       </div>
+
+      {/* Unified Bottom Control Dock */}
+      <CarouselControls
+        images={images}
+        activeIndex={normalizedActive}
+        activeTitle={activeTitle}
+        hasThemePairs={hasThemePairs}
+        forcedTheme={forcedTheme}
+        isDark={isDark}
+        isAutoPlaying={!state.isUserPaused && !reducedMotion}
+        reducedMotion={reducedMotion}
+        onPrev={() => handleStep(-1)}
+        onNext={() => handleStep(1)}
+        onSelect={handleSelect}
+        onTogglePlay={handleTogglePlay}
+        onToggleTheme={handleToggleTheme}
+      />
     </div>
   );
 }

@@ -16,6 +16,8 @@ import {
 } from "./math";
 import type { Item, Geo, EngineConfig, EngineState } from "./types";
 
+const SELECT_DURATION_MS = 2200;
+
 export const createEngine = (
   root: HTMLElement,
   track: HTMLElement,
@@ -62,13 +64,36 @@ export const createEngine = (
     introDone: !config.current.intro,
     itemMode: false,
     active: null,
+    selected: null,
+    selectedTimer: null,
     raf: 0,
     last: 0,
     reduced: !!query?.matches,
     destroyed: false,
   };
 
+  const clearSelected = () => {
+    if (st.selectedTimer) {
+      clearTimeout(st.selectedTimer);
+      st.selectedTimer = null;
+    }
+    if (st.selected) {
+      st.selected.el.removeAttribute("data-selected");
+      st.selected = null;
+    }
+  };
+
+  const selectItem = (item: Item) => {
+    const isSame = st.selected === item;
+    clearSelected();
+    if (isSame) return;
+    item.el.setAttribute("data-selected", "");
+    st.selected = item;
+    st.selectedTimer = setTimeout(clearSelected, SELECT_DURATION_MS);
+  };
+
   const collect = () => {
+    clearSelected();
     const items: Item[] = [];
     Array.from(track.children).forEach((list, copy) => {
       Array.from(list.children).forEach((el, index) => {
@@ -805,6 +830,16 @@ export const createEngine = (
       e.preventDefault();
       e.stopPropagation();
       st.suppressUntil = 0;
+      return;
+    }
+    const target = e.target as HTMLElement | null;
+    const item = target
+      ? st.items.find((it) => it.el.contains(target))
+      : undefined;
+    if (item) {
+      selectItem(item);
+    } else {
+      clearSelected();
     }
   };
 
@@ -852,13 +887,20 @@ export const createEngine = (
   const onScroll = () => {
     const now = performance.now();
     const y = window.scrollY;
+    const scrolled = y !== st.scrollY;
+    if (scrolled) {
+      clearSelected();
+      if (!st.pointerInside) {
+        st.hovered = false;
+      }
+    }
     if (st.scrollT && now > st.scrollT) {
       const v = ((y - st.scrollY) / (now - st.scrollT)) * 1000;
       st.scrollVel += (clamp(v, -6000, 6000) - st.scrollVel) * 0.5;
     }
     st.scrollY = y;
     st.scrollT = now;
-    if (config.current.scrollBoost > 0) wake();
+    if (config.current.scrollBoost > 0 || scrolled) wake();
   };
 
   const onMotion = () => {
@@ -931,6 +973,7 @@ export const createEngine = (
 
   const destroy = () => {
     st.destroyed = true;
+    clearSelected();
     if (st.raf) cancelAnimationFrame(st.raf);
     root.removeEventListener("pointerenter", onEnter);
     root.removeEventListener("pointerleave", onLeave);

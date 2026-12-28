@@ -55,10 +55,10 @@ export function ProjectDetailSidebar({
 
       {/* Main content block fitted without internal scroll */}
       <FadeIn
-        className="space-y-6 xl:my-auto xl:space-y-5 2xl:space-y-6"
+        className="space-y-6 md:flex md:flex-col md:items-center md:text-center xl:my-auto xl:items-start xl:space-y-5 xl:text-left 2xl:space-y-6"
         delay={0.08}
       >
-        <div className="flex items-center gap-4 sm:gap-5">
+        <div className="flex items-center gap-4 sm:gap-5 md:flex-col md:gap-4 xl:flex-row xl:gap-5">
           <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-background shadow-sm sm:h-16 sm:w-16">
             <Image
               src={project.logo}
@@ -73,7 +73,7 @@ export function ProjectDetailSidebar({
           </h1>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 md:justify-center xl:justify-start">
           {project.tags.map((tag) => (
             <Badge key={tag} variant="accented" shape="pill" style={badgeStyle}>
               {tag}
@@ -81,11 +81,11 @@ export function ProjectDetailSidebar({
           ))}
         </div>
 
-        <p className="max-w-[54ch] text-base leading-relaxed text-muted-foreground xl:text-[1.05rem] 2xl:text-[1.125rem]">
+        <p className="max-w-[54ch] text-base leading-relaxed text-muted-foreground md:max-w-[62ch] xl:max-w-[54ch] xl:text-[1.05rem] 2xl:text-[1.125rem]">
           {project.fullDescription}
         </p>
 
-        <div className="pt-1">
+        <div className="pt-1 md:flex md:justify-center xl:justify-start">
           <ProjectLinks links={project.links} />
         </div>
       </FadeIn>

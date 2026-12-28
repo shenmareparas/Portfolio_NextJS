@@ -1,5 +1,10 @@
 export type GalleryItem = string | { light: string; dark: string };
 
+export interface GalleryItemMeta {
+  alt: string;
+  title?: string;
+}
+
 export interface ProjectShareInfo {
   title?: string;
   description?: string;
@@ -24,6 +29,7 @@ export interface Project {
   logo: string;
   accentColor?: string | { light: string; dark: string };
   gallery?: GalleryItem[];
+  galleryMeta?: GalleryItemMeta[];
   galleryLayout?: "carousel" | "vertical";
   share?: ProjectShareInfo;
 }

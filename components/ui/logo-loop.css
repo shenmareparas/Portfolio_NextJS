@@ -121,9 +121,16 @@
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.logoloop--scale-hover .logoloop__item:hover img,
-.logoloop--scale-hover .logoloop__item:hover .logoloop__node {
+.logoloop--scale-hover .logoloop__item[data-selected] img,
+.logoloop--scale-hover .logoloop__item[data-selected] .logoloop__node {
   transform: scale(1.2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logoloop--scale-hover .logoloop__item:hover img,
+  .logoloop--scale-hover .logoloop__item:hover .logoloop__node {
+    transform: scale(1.2);
+  }
 }
 
 .logoloop__label {
@@ -167,16 +174,16 @@
   translate: 4px -50%;
 }
 
-.logoloop__item:hover .logoloop__tip,
 .logoloop__item:focus-within .logoloop__tip,
-.logoloop__item[data-active] .logoloop__tip {
+.logoloop__item[data-active] .logoloop__tip,
+.logoloop__item[data-selected] .logoloop__tip {
   opacity: 0.9;
   translate: -50% 0;
 }
 
-.logoloop--vertical .logoloop__item:hover .logoloop__tip,
 .logoloop--vertical .logoloop__item:focus-within .logoloop__tip,
-.logoloop--vertical .logoloop__item[data-active] .logoloop__tip {
+.logoloop--vertical .logoloop__item[data-active] .logoloop__tip,
+.logoloop--vertical .logoloop__item[data-selected] .logoloop__tip {
   translate: 0 -50%;
 }
 
@@ -185,29 +192,53 @@
   opacity: var(--logoloop-dim, 0.5);
 }
 
-.logoloop[data-muted] .logoloop__item:hover .logoloop__content,
 .logoloop[data-muted] .logoloop__item:focus-within .logoloop__content,
-.logoloop[data-muted] .logoloop__item[data-active] .logoloop__content {
+.logoloop[data-muted] .logoloop__item[data-active] .logoloop__content,
+.logoloop[data-muted] .logoloop__item[data-selected] .logoloop__content {
   filter: none;
   opacity: 1;
 }
 
-.logoloop__item:hover .logoloop__content,
 .logoloop__item:focus-within .logoloop__content,
-.logoloop__item[data-active] .logoloop__content {
+.logoloop__item[data-active] .logoloop__content,
+.logoloop__item[data-selected] .logoloop__content {
   color: var(--foreground, currentColor);
 }
 
-.logoloop__item[data-color]:hover .logoloop__content,
 .logoloop__item[data-color]:focus-within .logoloop__content,
-.logoloop__item[data-color][data-active] .logoloop__content {
+.logoloop__item[data-color][data-active] .logoloop__content,
+.logoloop__item[data-color][data-selected] .logoloop__content {
   color: var(--logoloop-item-color);
 }
 
-.logoloop:not([data-muted])
-  .logoloop__item:not([data-color])
-  a.logoloop__content:hover {
-  opacity: 0.8;
+@media (hover: hover) and (pointer: fine) {
+  .logoloop__item:hover .logoloop__tip {
+    opacity: 0.9;
+    translate: -50% 0;
+  }
+
+  .logoloop--vertical .logoloop__item:hover .logoloop__tip {
+    translate: 0 -50%;
+  }
+
+  .logoloop[data-muted] .logoloop__item:hover .logoloop__content {
+    filter: none;
+    opacity: 1;
+  }
+
+  .logoloop__item:hover .logoloop__content {
+    color: var(--foreground, currentColor);
+  }
+
+  .logoloop__item[data-color]:hover .logoloop__content {
+    color: var(--logoloop-item-color);
+  }
+
+  .logoloop:not([data-muted])
+    .logoloop__item:not([data-color])
+    a.logoloop__content:hover {
+    opacity: 0.8;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
