@@ -24,7 +24,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
         data-theme-toggle=""
         onClick={toggleTheme}
         className={cn(
-          "flex items-center justify-center rounded-full p-2 transition-colors hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "flex items-center justify-center rounded-full p-2 touch-manipulation transition-colors hover:bg-muted active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           className,
         )}
         aria-label="Toggle theme (t)"

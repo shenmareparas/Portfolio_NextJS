@@ -9,6 +9,7 @@
     "start": "next start",
     "check": "bun check",
     "lint": "bun lint",
+    "test": "bun test",
     "doctor": "react-doctor"
   },
   "dependencies": {

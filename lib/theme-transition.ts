@@ -5,6 +5,8 @@ type SetTheme = (theme: ThemeMode) => void;
 
 interface ThemeTransitionRun {
   requested: ThemeMode;
+  originEl: HTMLElement | null;
+  cancelCurrent: (() => void) | null;
   done: Promise<void>;
 }
 
@@ -51,30 +53,28 @@ function findOriginElement(originEl?: HTMLElement | null): HTMLElement | null {
 }
 
 function computeCircleMetrics(originEl: HTMLElement | null): {
-  origin: string;
-  endRadiusPct: number;
+  x: number;
+  y: number;
+  endRadiusPx: number;
 } {
   const width = window.innerWidth;
   const height = window.innerHeight;
+  const offsetX = window.visualViewport?.offsetLeft ?? 0;
+  const offsetY = window.visualViewport?.offsetTop ?? 0;
 
   let x = width / 2;
   let y = height / 2;
 
   if (originEl) {
     const rect = originEl.getBoundingClientRect();
-    x = rect.left + rect.width / 2;
-    y = rect.top + rect.height / 2;
+    x = Math.round(rect.left + rect.width / 2 + offsetX);
+    y = Math.round(rect.top + rect.height / 2 + offsetY);
   }
 
   const endRadiusPx =
     Math.ceil(Math.hypot(Math.max(x, width - x), Math.max(y, height - y))) + 2;
-  const reference = Math.hypot(width, height) / Math.SQRT2;
-  const endRadiusPct = reference > 0 ? (endRadiusPx / reference) * 100 : 100;
 
-  return {
-    origin: `${(x / width) * 100}% ${(y / height) * 100}%`,
-    endRadiusPct,
-  };
+  return { x, y, endRadiusPx };
 }
 
 function clearTransitionState(): void {
@@ -84,9 +84,9 @@ function clearTransitionState(): void {
 }
 
 async function runSingleTransition(
+  run: ThemeTransitionRun,
   nextTheme: ThemeMode,
   setTheme: SetTheme,
-  originEl: HTMLElement | null,
 ): Promise<void> {
   const root = document.documentElement;
   const reducedMotion = window.matchMedia(
@@ -109,7 +109,7 @@ async function runSingleTransition(
     return;
   }
 
-  const { origin, endRadiusPct } = computeCircleMetrics(originEl);
+  const { x, y, endRadiusPx } = computeCircleMetrics(run.originEl);
   const bodyBg = getComputedStyle(document.body).backgroundColor;
   const rootBg = getComputedStyle(root).backgroundColor;
   const fromBg =
@@ -119,33 +119,55 @@ async function runSingleTransition(
   root.dataset[TRANSITION_ATTR] = "reveal";
 
   let committed = false;
+  let skipped = false;
   const apply = () => {
+    // If a newer tap already flipped the target back before this frame committed,
+    // skip the stale DOM update to avoid a one-frame flash.
+    if (skipped && run.requested !== nextTheme) {
+      return;
+    }
     commit();
     committed = true;
   };
 
   let animation: Animation | undefined;
+  let transition: ViewTransition | undefined;
+
+  run.cancelCurrent = () => {
+    skipped = true;
+    animation?.cancel();
+    try {
+      transition?.skipTransition();
+    } catch {
+      // Ignore if the browser already finished or skipped the transition
+    }
+  };
+
   try {
-    const transition = document.startViewTransition(apply);
+    transition = document.startViewTransition(apply);
     const updateDone = transition.updateCallbackDone.catch(() => {});
     const finished = transition.finished.catch(() => {});
 
     try {
       await transition.ready;
-      animation = root.animate(
-        {
-          clipPath: [
-            `circle(0% at ${origin})`,
-            `circle(${endRadiusPct}% at ${origin})`,
-          ],
-        },
-        {
-          duration: TRANSITION_DURATION_MS,
-          easing: TRANSITION_EASING,
-          fill: "forwards",
-          pseudoElement: "::view-transition-new(root)",
-        },
-      );
+      if (skipped) {
+        transition.skipTransition();
+      } else {
+        animation = root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadiusPx}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: TRANSITION_DURATION_MS,
+            easing: TRANSITION_EASING,
+            fill: "forwards",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      }
     } catch {
       transition.skipTransition();
     }
@@ -153,14 +175,15 @@ async function runSingleTransition(
     await updateDone;
     await finished;
 
-    if (!committed) {
+    if (!committed && run.requested === nextTheme) {
       apply();
     }
   } catch {
-    if (!committed) {
+    if (!committed && run.requested === nextTheme) {
       apply();
     }
   } finally {
+    run.cancelCurrent = null;
     animation?.cancel();
     clearTransitionState();
   }
@@ -169,15 +192,15 @@ async function runSingleTransition(
 async function processQueue(
   run: ThemeTransitionRun,
   setTheme: SetTheme,
-  originEl: HTMLElement | null,
 ): Promise<void> {
   try {
     while (run.requested !== getCurrentTheme()) {
       const target = run.requested;
-      await runSingleTransition(target, setTheme, originEl);
+      await runSingleTransition(run, target, setTheme);
       if (run.requested === target) break;
     }
   } finally {
+    run.cancelCurrent = null;
     if (activeRun === run) {
       activeRun = undefined;
     }
@@ -194,6 +217,13 @@ export function toggleThemeWithTransition(
 
   if (activeRun) {
     activeRun.requested = activeRun.requested === "dark" ? "light" : "dark";
+    const nextOrigin = findOriginElement(originEl);
+    if (nextOrigin) {
+      activeRun.originEl = nextOrigin;
+    }
+    // Interrupt the in-flight animation immediately so rapid taps respond
+    // without waiting for the full 480ms reveal to finish.
+    activeRun.cancelCurrent?.();
     return activeRun.done;
   }
 
@@ -201,10 +231,12 @@ export function toggleThemeWithTransition(
   const resolvedOrigin = findOriginElement(originEl);
   const run: ThemeTransitionRun = {
     requested: nextTheme,
+    originEl: resolvedOrigin,
+    cancelCurrent: null,
     done: Promise.resolve(),
   };
 
   activeRun = run;
-  run.done = processQueue(run, setTheme, resolvedOrigin);
+  run.done = processQueue(run, setTheme);
   return run.done;
 }

@@ -98,7 +98,7 @@ See the [architecture map](.agents/project_context.md) and [contributor guidelin
 | `bun fmt --check`                                      | Check formatting. Run `bun fmt` to apply fixes.                     |
 | `bun check`                                            | Type check, including unused locals and parameters                  |
 | `bun lint`                                             | Run lint checks                                                     |
-| `bun test`                                             | Run the [regression tests](tests/portfolio.test.ts)                 |
+| `bun test`                                             | Run the [test suite](tests/) (unit, data, layering and API tests)   |
 | `TZ=America/Los_Angeles NODE_ENV=production bun test`  | Check draft filtering and calendar dates in a time zone west of UTC |
 | `bun --bun run doctor -- --yes --verbose --scope full` | Scan the full React codebase                                        |
 | `bun run build`                                        | Build the production site with webpack                              |

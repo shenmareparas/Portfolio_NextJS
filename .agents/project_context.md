@@ -41,7 +41,7 @@ Next.js App Router pages select data on the server. Pass small, serializable rec
 
 ## Verification
 
-Use the [project commands](AGENTS.md#key-commands) and [regression tests](../tests/portfolio.test.ts).
+Use the [project commands](AGENTS.md#key-commands) and [test suite](../tests/) (`portfolio`, `blog`, `projects-and-metadata`, `github-and-stats`, `ui-helpers`, `about-layering`, and `theme-transition`).
 
 - For publishing changes, run the production-mode tests and build. Inspect the generated search index, sitemap and page output for draft slugs.
 - For navigation changes, check search, the shortcuts dialog, Escape, focus return and back links from articles and projects.
