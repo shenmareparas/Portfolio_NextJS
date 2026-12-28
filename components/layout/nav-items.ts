@@ -18,6 +18,7 @@ export const NAV_PILL_SPRING = {
 };
 
 export const NAV_EASE = [0.22, 1, 0.36, 1] as const;
+export const NAV_EXIT_EASE = [0.4, 0, 0.2, 1] as const;
 
 export const NAV_FOCUS_RING =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background";

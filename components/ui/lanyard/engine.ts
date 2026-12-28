@@ -570,8 +570,30 @@ export function createLanyardEngine(
     return hits[0] ?? null;
   };
 
+  const isBlockedTarget = (target: EventTarget | null) =>
+    target instanceof Element &&
+    Boolean(target.closest('[role="dialog"], header, [data-lanyard-ignore]'));
+
+  const isInsideCanvas = (event: { clientX: number; clientY: number }) => {
+    const rect = canvas.getBoundingClientRect();
+    return (
+      rect.width > 0 &&
+      rect.height > 0 &&
+      event.clientX >= rect.left &&
+      event.clientX <= rect.right &&
+      event.clientY >= rect.top &&
+      event.clientY <= rect.bottom
+    );
+  };
+
+  let appliedCursor = "";
+  let suppressClick = false;
+  let suppressTimer: ReturnType<typeof setTimeout> | null = null;
+
   const setCursor = (value: string) => {
-    if (canvas.style.cursor !== value) canvas.style.cursor = value;
+    if (appliedCursor === value) return;
+    appliedCursor = value;
+    document.body.style.cursor = value;
   };
 
   const flip = (point: THREE.Vector3) => {
@@ -592,6 +614,7 @@ export function createLanyardEngine(
 
   const onPointerDown = (event: PointerEvent) => {
     if (!settingsRef.current.interactive || event.button > 0) return;
+    if (isBlockedTarget(event.target) || !isInsideCanvas(event)) return;
     toPointer(event);
     const hit = pickCard();
     if (!hit) return;
@@ -612,7 +635,6 @@ export function createLanyardEngine(
       time: performance.now(),
       point: hit.point.clone(),
     };
-    canvas.setPointerCapture?.(event.pointerId);
     setCursor("grabbing");
     event.preventDefault();
     start();
@@ -620,8 +642,8 @@ export function createLanyardEngine(
 
   const onPointerMove = (event: PointerEvent) => {
     if (!settingsRef.current.interactive) return;
-    toPointer(event);
     if (sim.grab) {
+      toPointer(event);
       if (
         press &&
         Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6
@@ -633,6 +655,12 @@ export function createLanyardEngine(
       return;
     }
     if (event.pointerType === "touch") return;
+    if (isBlockedTarget(event.target) || !isInsideCanvas(event)) {
+      hovering = false;
+      setCursor("");
+      return;
+    }
+    toPointer(event);
     hovering = Boolean(pickCard());
     setCursor(hovering ? "grab" : "");
   };
@@ -647,26 +675,45 @@ export function createLanyardEngine(
     ) {
       flip(press.point);
     }
-    press = null;
-    if (canvas.hasPointerCapture?.(event.pointerId)) {
-      canvas.releasePointerCapture(event.pointerId);
+    if (event.type === "pointerup") {
+      suppressClick = true;
+      if (suppressTimer) clearTimeout(suppressTimer);
+      suppressTimer = setTimeout(() => {
+        suppressClick = false;
+        suppressTimer = null;
+      }, 0);
     }
+    press = null;
     setCursor(hovering && event.pointerType !== "touch" ? "grab" : "");
     start();
   };
 
+  const onClickCapture = (event: MouseEvent) => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    if (suppressTimer) {
+      clearTimeout(suppressTimer);
+      suppressTimer = null;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
   const onTouchStart = (event: TouchEvent) => {
     if (!settingsRef.current.interactive || event.touches.length !== 1) return;
-    toPointer(event.touches[0]);
+    if (isBlockedTarget(event.target)) return;
+    const touch = event.touches[0];
+    if (!isInsideCanvas(touch)) return;
+    toPointer(touch);
     if (pickCard()) event.preventDefault();
   };
 
-  canvas.addEventListener("pointerdown", onPointerDown);
-  canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("pointerup", onPointerUp);
-  canvas.addEventListener("pointercancel", onPointerUp);
-  canvas.addEventListener("lostpointercapture", onPointerUp);
-  canvas.addEventListener("touchstart", onTouchStart, { passive: false });
+  window.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointermove", onPointerMove);
+  window.addEventListener("pointerup", onPointerUp);
+  window.addEventListener("pointercancel", onPointerUp);
+  window.addEventListener("click", onClickCapture, true);
+  window.addEventListener("touchstart", onTouchStart, { passive: false });
 
   const resize = () => {
     view.width = Math.max(1, container.clientWidth);
@@ -698,12 +745,14 @@ export function createLanyardEngine(
     resizeObserver.disconnect();
     intersectionObserver.disconnect();
     document.removeEventListener("visibilitychange", onVisibility);
-    canvas.removeEventListener("pointerdown", onPointerDown);
-    canvas.removeEventListener("pointermove", onPointerMove);
-    canvas.removeEventListener("pointerup", onPointerUp);
-    canvas.removeEventListener("pointercancel", onPointerUp);
-    canvas.removeEventListener("lostpointercapture", onPointerUp);
-    canvas.removeEventListener("touchstart", onTouchStart);
+    if (suppressTimer) clearTimeout(suppressTimer);
+    if (appliedCursor) document.body.style.cursor = "";
+    window.removeEventListener("pointerdown", onPointerDown);
+    window.removeEventListener("pointermove", onPointerMove);
+    window.removeEventListener("pointerup", onPointerUp);
+    window.removeEventListener("pointercancel", onPointerUp);
+    window.removeEventListener("click", onClickCapture, true);
+    window.removeEventListener("touchstart", onTouchStart);
     [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(
       (mesh) => mesh.geometry?.dispose(),
     );

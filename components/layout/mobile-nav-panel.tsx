@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import {
   NAV_EASE,
+  NAV_EXIT_EASE,
   NAV_FOCUS_RING,
   isNavItemActive,
   primaryNavItems,
@@ -62,15 +63,41 @@ export function MobileNavPanel({
           data-lenis-prevent
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{
+            opacity: 0,
+            pointerEvents: "none",
+            transition: {
+              duration: d(0.28),
+              delay: d(0.12),
+              ease: NAV_EXIT_EASE,
+            },
+          }}
           transition={{ duration: d(0.28), ease: NAV_EASE }}
+          onClick={(e) => {
+            if (e.target instanceof Element && !e.target.closest("a, button")) {
+              haptic.trigger("light");
+              onClose();
+            }
+          }}
           className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-background/95 px-6 pt-28 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
         >
           <div className="my-auto flex flex-col">
             <m.p
               initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              exit={
+                prefersReducedMotion
+                  ? undefined
+                  : {
+                      opacity: 0,
+                      y: 6,
+                      transition: {
+                        duration: d(0.2),
+                        delay: d(0.1),
+                        ease: NAV_EXIT_EASE,
+                      },
+                    }
+              }
               transition={{ duration: d(0.32), ease: NAV_EASE }}
               className="mb-3 font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase"
             >
@@ -111,10 +138,13 @@ export function MobileNavPanel({
                             ? undefined
                             : {
                                 opacity: 0,
-                                y: -12,
+                                y: 20,
                                 transition: {
-                                  duration: d(0.16),
-                                  ease: NAV_EASE,
+                                  duration: d(0.22),
+                                  delay: d(
+                                    (primaryNavItems.length - 1 - index) * 0.03,
+                                  ),
+                                  ease: NAV_EXIT_EASE,
                                 },
                               }
                         }
@@ -186,7 +216,14 @@ export function MobileNavPanel({
             exit={
               prefersReducedMotion
                 ? undefined
-                : { opacity: 0, transition: { duration: d(0.12) } }
+                : {
+                    opacity: 0,
+                    y: 10,
+                    transition: {
+                      duration: d(0.18),
+                      ease: NAV_EXIT_EASE,
+                    },
+                  }
             }
             transition={{
               duration: d(0.4),

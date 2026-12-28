@@ -100,7 +100,10 @@ export function DigitalBusinessCard() {
       </p>
 
       {/* Subtle top-right utility controls */}
-      <div className="fixed right-4 top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex items-center gap-2">
+      <div
+        data-lanyard-ignore
+        className="fixed right-4 top-[max(1rem,env(safe-area-inset-top,0px))] z-50 flex items-center gap-2"
+      >
         <button
           type="button"
           onClick={handleShare}
@@ -118,7 +121,7 @@ export function DigitalBusinessCard() {
 
       {/* Interactive 3D ID Lanyard (on top, full viewport height so stretching never clips) */}
       <div
-        className="absolute inset-x-0 top-0 z-20 h-[100svh] w-full select-none"
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[100svh] w-full select-none"
         role="img"
         aria-label={`Interactive 3D developer badge for ${profile.fullName}. Drag to swing or tap to flip.`}
       >
@@ -126,7 +129,7 @@ export function DigitalBusinessCard() {
       </div>
 
       {/* Foreground spacer + above-the-fold hero (ID card, name, title, 3 quick actions) */}
-      <div className="pointer-events-none relative z-30 flex min-h-svh w-full max-w-sm flex-col justify-end pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:pb-6">
+      <div className="pointer-events-none relative z-10 flex min-h-svh w-full max-w-sm flex-col justify-end pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:pb-6">
         <section
           aria-label="Profile"
           className="flex flex-col items-center text-center"

@@ -40,7 +40,7 @@ export function AboutLanyard() {
         >
           <p
             aria-hidden="true"
-            className="pointer-events-none absolute z-10 left-1/2 -translate-x-1/2 top-[calc(4rem+54svh)] lg:fixed lg:top-auto lg:bottom-[15dvh] lg:left-[85%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
+            className="pointer-events-none absolute z-10 left-1/2 -translate-x-1/2 top-[52.5svh] lg:fixed lg:top-auto lg:bottom-[15dvh] lg:left-[85%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
           >
             {isDesktop ? "Drag · Click to flip" : "Drag · Tap to flip"}
           </p>
