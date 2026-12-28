@@ -3,6 +3,7 @@ import type { Project, ProjectIndexItem } from "@/types/project";
 export const projects: Project[] = [
   {
     slug: "play-store-ai-review",
+    categories: ["Web", "AI Features"],
     title: "Play Store AI Console",
     description:
       "Developer console for fetching Google Play reviews, translating feedback, and publishing Gemini AI replies.",
@@ -16,8 +17,8 @@ export const projects: Project[] = [
     image: "/project/play_store_ai_review/banner.webp",
     logo: "/project/play_store_ai_review/logo.webp",
     accentColor: {
-      light: "#267B3D",
-      dark: "#34A853",
+      light: "#171717",
+      dark: "#F5F5F5",
     },
     share: {
       title: "Play Store AI Console - Google Play Reviews with Gemini AI",
@@ -56,6 +57,7 @@ export const projects: Project[] = [
   },
   {
     slug: "chess",
+    categories: ["Mobile", "AI Features"],
     title: "Chess Offline: Play 2 Player",
     description:
       "Feature-rich offline chess game with Stockfish AI and pass-and-play 2-player mode.",
@@ -141,6 +143,7 @@ export const projects: Project[] = [
   },
   {
     slug: "live-wallpaper-engine-for-macos",
+    categories: ["Desktop"],
     title: "Live Wallpaper Engine for macOS",
     description:
       "Native macOS dynamic desktop & lock screen wallpaper engine built with Swift and SwiftUI.",
@@ -223,7 +226,154 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "quickshare-mac",
+    categories: ["Desktop"],
+    title: "QuickShare for macOS",
+    description:
+      "Share files, links, and clipboard text between a Mac and nearby Android devices over Wi-Fi.",
+    fullDescription:
+      "QuickShare builds on the NearDrop protocol core. I added a native macOS transfer panel with accept and decline controls, integrated notifications, and improved Wi-Fi transfers with pipelining and loopback tests.",
+    tags: ["macOS", "Swift", "Quick Share"],
+    links: {
+      github: "https://github.com/shenmareparas/QuickShare-Mac",
+    },
+    image: "/project/quickshare-mac/banner.webp",
+    logo: "/project/quickshare-mac/logo.webp",
+    accentColor: {
+      light: "#1376ce",
+      dark: "#76c7ff",
+    },
+    galleryLayout: "vertical",
+    gallery: [
+      {
+        light: "/project/quickshare-mac/menubar-light.webp",
+        dark: "/project/quickshare-mac/menubar-dark.webp",
+      },
+      {
+        light: "/project/quickshare-mac/preferences-light.webp",
+        dark: "/project/quickshare-mac/preferences.webp",
+      },
+      {
+        light: "/project/quickshare-mac/discovery-light.webp",
+        dark: "/project/quickshare-mac/discovery.webp",
+      },
+      {
+        light: "/project/quickshare-mac/storage-light.webp",
+        dark: "/project/quickshare-mac/storage.webp",
+      },
+    ],
+    galleryMeta: [
+      {
+        title: "Menubar",
+        alt: "QuickShare scanning for nearby devices with options to drop files, choose files, or connect by QR code",
+      },
+      {
+        title: "General Preferences",
+        alt: "QuickShare settings for accepting transfers automatically, launching at login, and naming the Mac",
+      },
+      {
+        title: "Discovery",
+        alt: "QuickShare visibility settings and controls for adding favourite devices",
+      },
+      {
+        title: "Storage",
+        alt: "QuickShare storage settings with a folder picker for received files",
+      },
+    ],
+  },
+  {
+    slug: "insync",
+    categories: ["Desktop"],
+    title: "InSync",
+    description:
+      "Keep playback in sync across macOS and Windows when anyone in a watch room plays, pauses, or seeks.",
+    fullDescription:
+      "InSync is an unofficial fork of Syncplay. I built native interfaces with SwiftUI for macOS and WinUI 3 for Windows. Both communicate with the Python playback engine through a JSON bridge. I also added automated tests that run without a graphical interface.",
+    tags: ["macOS", "Windows", "SwiftUI", "WinUI 3", "Python"],
+    links: {
+      github: "https://github.com/shenmareparas/insync",
+    },
+    image: "/project/insync/banner.webp",
+    logo: "/project/insync/logo.webp",
+    accentColor: {
+      light: "#7043d2",
+      dark: "#bda5ff",
+    },
+    galleryLayout: "vertical",
+    gallery: [
+      {
+        light: "/project/insync/chat-light.webp",
+        dark: "/project/insync/chat-dark.webp",
+      },
+      {
+        light: "/project/insync/playlist-light.webp",
+        dark: "/project/insync/playlist-dark.webp",
+      },
+      {
+        light: "/project/insync/playback-light.webp",
+        dark: "/project/insync/playback-dark.webp",
+      },
+      {
+        light: "/project/insync/settings-light.webp",
+        dark: "/project/insync/settings-dark.webp",
+      },
+    ],
+    galleryMeta: [
+      {
+        title: "Room Chat",
+        alt: "InSync room chat with participant readiness and playback controls",
+      },
+      {
+        title: "Shared Playlist",
+        alt: "Shared playlist showing the current video and upcoming episodes",
+      },
+      {
+        title: "Playback & Sync",
+        alt: "InSync controls for pausing when someone leaves and correcting playback when a viewer gets ahead",
+      },
+      {
+        title: "Connection Settings",
+        alt: "InSync settings for display name, default room, and server address",
+      },
+    ],
+  },
+  {
+    slug: "orbshacker",
+    categories: ["Bots & Automation"],
+    title: "OrbsHacker",
+    description:
+      "A Discord Quest automation script with an in-client dashboard for tracking progress and reward claims.",
+    fullDescription:
+      "OrbsHacker runs inside the Discord desktop client on macOS and Windows. My work on its Orion dashboard focused on keeping the panel open while idle, refreshing quest availability, and showing a clear error with a retry option when a reward claim fails.",
+    tags: ["JavaScript", "macOS", "Windows", "Discord"],
+    links: {
+      github: "https://github.com/shenmareparas/orbshacker",
+    },
+    image: "/project/orbshacker/banner.webp",
+    logo: "/project/orbshacker/orion-bolt.webp",
+    accentColor: {
+      light: "#ab4278",
+      dark: "#ff99cd",
+    },
+    galleryLayout: "vertical",
+    gallery: [
+      "/project/orbshacker/picker.webp",
+      "/project/orbshacker/progress.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Quest Selection",
+        alt: "Orion preview with reward and task filters and five selected sample quests",
+      },
+      {
+        title: "Quest Progress",
+        alt: "Orion preview showing completed, running, and queued sample quests with progress bars",
+      },
+    ],
+  },
+  {
     slug: "vitb-mess",
+    categories: ["Mobile", "Web"],
     title: "VIT Bhopal Mess",
     description:
       "Cross-platform app & website for real-time mess menu search at VIT University.",
@@ -324,6 +474,7 @@ export const projects: Project[] = [
   },
   {
     slug: "yodoc",
+    categories: ["Mobile"],
     title: "YoDoc",
     description: "Symptom checker & first-aid recommendation mobile app.",
     fullDescription:
@@ -377,6 +528,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cropshop",
+    categories: ["Mobile"],
     title: "CropShop",
     description:
       "E-commerce platform connecting farmers directly to consumers.",
@@ -468,12 +620,41 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "apple-vision-pro-ui",
-    title: "Apple Vision Pro UI",
-    description: "App UI design concept for Apple Vision Pro.",
+    slug: "s-rocks-music",
+    categories: ["Mobile", "UI Implementation"],
+    title: "S.Rocks.Music",
+    description:
+      "A Flutter app for browsing music services, built from an existing mobile design.",
     fullDescription:
-      "A Flutter-based application showcasing UI design concepts for the Apple Vision Pro. Features immersive interfaces and spatial design elements, demonstrating the capabilities of Flutter for spatial computing.",
-    tags: ["Flutter", "Dart", "UI Design", "Android", "iOS"],
+      "I turned a reference design into a working Flutter app. I built reusable widgets for the search bar, promotional banner, service cards, and bottom navigation. Tapping a card opens a screen that confirms the selected service. The app uses Firebase for data and Provider for state management.",
+    tags: ["Flutter", "Dart", "UI Implementation", "Firebase", "Provider"],
+    links: {
+      github: "https://github.com/shenmareparas/S.Rocks.Music",
+    },
+    image: "/project/s_rocks_music/banner.webp",
+    logo: "/project/s_rocks_music/logo.webp",
+    accentColor: { light: "#A00045", dark: "#FF82B2" },
+    gallery: ["/project/s_rocks_music/1.webp", "/project/s_rocks_music/2.webp"],
+    galleryMeta: [
+      {
+        title: "Music Services",
+        alt: "Home screen with a free demo offer and cards for production, mixing, lyrics, and vocals",
+      },
+      {
+        title: "Service Selection",
+        alt: "Confirmation screen after tapping Music Production",
+      },
+    ],
+  },
+  {
+    slug: "apple-vision-pro-ui",
+    categories: ["Mobile", "UI Implementation"],
+    title: "Apple Vision Pro UI",
+    description:
+      "A Flutter implementation of an existing Apple Vision Pro shopping app design.",
+    fullDescription:
+      "I built a working Flutter app from a reference design for Apple Vision Pro. I implemented the product introduction and detail screens, including the headset imagery, pricing, and preorder button.",
+    tags: ["Flutter", "Dart", "UI Implementation", "Android", "iOS"],
     links: {
       github: "https://github.com/shenmareparas/Apple_Vision_Pro_UI",
     },
@@ -502,6 +683,7 @@ export const projects: Project[] = [
   },
   {
     slug: "music-player",
+    categories: ["Mobile"],
     title: "Music Player",
     description: "Native Android music streaming app with adaptive UI.",
     fullDescription:
@@ -543,6 +725,7 @@ export const projects: Project[] = [
   },
   {
     slug: "stopwatch",
+    categories: ["Mobile"],
     title: "Stopwatch",
     description: "Neumorphic Timer App",
     share: {
@@ -585,6 +768,7 @@ export const projects: Project[] = [
   },
   {
     slug: "expense-tracker",
+    categories: ["Mobile"],
     title: "Expense Tracker",
     description:
       "Expense tracking & bill splitting app with interactive charts and Supabase sync.",
@@ -693,6 +877,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nexu5-discord-music-bot",
+    categories: ["Bots & Automation"],
     title: "NEXU5 Discord Music Bot",
     description:
       "A clean, modern, and performant Discord Music Bot utilizing discord.js v14, @discordjs/voice, and yt-dlp.",
@@ -714,11 +899,23 @@ export const projects: Project[] = [
         "Clean, modern, and performant Discord music bot built with Bun, discord.js v14, and yt-dlp.",
     },
     galleryLayout: "vertical",
-    gallery: ["/project/nexu5_music_bot/banner.webp"],
+    gallery: [
+      "/project/nexu5_music_bot/player.webp",
+      "/project/nexu5_music_bot/queue.webp",
+      "/project/nexu5_music_bot/search.webp",
+    ],
     galleryMeta: [
       {
-        title: "Now Playing Interface",
-        alt: "NEXU5 Discord Music Bot interface showcasing the Now Playing card with skip, pause, stop, queue, volume, and loop controls",
+        title: "Now Playing",
+        alt: "NEXU5 preview with the current track, upcoming song, and pause, skip, shuffle, queue, and stop buttons",
+      },
+      {
+        title: "Playback Queue",
+        alt: "NEXU5 queue preview listing five upcoming tracks, durations, and sample listener names",
+      },
+      {
+        title: "Track Search",
+        alt: "NEXU5 search preview with five results and a dropdown for adding tracks to the queue",
       },
     ],
   },
@@ -728,12 +925,22 @@ function toProjectIndexItem({
   slug,
   title,
   description,
+  categories,
   tags,
   image,
   logo,
   accentColor,
 }: Project): ProjectIndexItem {
-  return { slug, title, description, tags, image, logo, accentColor };
+  return {
+    slug,
+    title,
+    description,
+    categories,
+    tags,
+    image,
+    logo,
+    accentColor,
+  };
 }
 
 export const projectIndex = projects.map(toProjectIndexItem);

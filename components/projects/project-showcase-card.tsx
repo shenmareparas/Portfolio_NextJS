@@ -9,6 +9,7 @@ import { Card } from "@/components/ui/card";
 import { useNavigation } from "@/components/providers/navigation-provider";
 import { getProjectStyles } from "./project-styles";
 import { triggerMobileHaptic } from "@/lib/haptics";
+import { cn } from "@/lib/utils";
 import type { ProjectIndexItem } from "@/types/project";
 
 const MAX_VISIBLE_TAGS = 4;
@@ -82,16 +83,21 @@ export function ProjectShowcaseCard({
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
           />
 
-          {/* Floating app logo tile */}
+          {/* Floating app logo */}
           <div className="pointer-events-none absolute bottom-3.5 left-3.5 sm:bottom-4 sm:left-4">
-            <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-white/25 bg-background/90 shadow-md backdrop-blur-sm">
+            <div className="relative h-10 w-10">
               <Image
                 src={project.logo}
                 alt=""
                 aria-hidden="true"
                 fill
                 sizes="40px"
-                className={logoIsSvg ? "object-contain p-1.5" : "object-cover"}
+                className={cn(
+                  logoIsSvg ? "object-contain" : "rounded-lg object-cover",
+                  project.slug === "apple-vision-pro-ui" &&
+                    "rounded-lg bg-zinc-950 p-1.5 brightness-125",
+                  project.slug === "music-player" && "rounded-full bg-black",
+                )}
               />
             </div>
           </div>

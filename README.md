@@ -22,11 +22,11 @@
 </div>
 <!-- markdownlint-enable MD033 MD041 -->
 
-My portfolio brings together mobile and web projects, engineering articles, and a [digital business card](https://shenmareparas.tech/qr). It uses the Next.js App Router, React, TypeScript and Tailwind CSS.
+My portfolio brings together mobile apps, web projects, desktop apps and developer tools, engineering articles, and a [digital business card](https://shenmareparas.tech/qr). It uses the Next.js App Router, React, TypeScript and Tailwind CSS.
 
 ## Explore the site
 
-- **Projects** — Search by name or technology, filter by category, or switch between grid and list views. Project pages show either a swipeable 3D carousel or a vertical gallery with a keyboard-accessible lightbox.
+- **Projects** — Search by name, category or technology and switch between grid and list views. Filter by Mobile, Web, Desktop, Bots & Automation, AI Features or UI Implementation. Project pages show either a swipeable 3D carousel or a vertical gallery with a keyboard-accessible lightbox.
 - **Blog** — Browse by topic, search articles and follow the sticky table of contents. Articles support highlighted code, interactive charts and WebGL headers.
 - **About and contact** — Drag or flip the Three.js developer badge, save a vCard, browse testimonials or send a message through the contact form.
 - **GitHub activity** — Explore a year of contributions and streaks on the home page.
@@ -60,10 +60,29 @@ Open [localhost:3000](http://localhost:3000). No environment variables are requi
 
 ### Add a project
 
-1. Add a record to [data/projects.ts](data/projects.ts). Choose a unique slug and set `featured: true` to include it among the first three featured entries. The home page and footer share that selection.
+1. Add a record to [data/projects.ts](data/projects.ts). Choose a unique slug and set `featured: true` to nominate it for the home page. The first three flagged records in source order appear there. The home page and footer share that selection.
 2. Put the banner, logo and screenshots under [public/project](public/project/). Reference them as `/project/<directory>/<file>`. Add a separate PNG for link previews at `assets/og/logos/<slug>.png`.
 3. Choose `galleryLayout: "carousel"` or `"vertical"`. Match each gallery image to a `galleryMeta` entry with descriptive alt text and an optional title. Use `{ light, dark }` for theme-specific screenshots.
-4. Run `bun test` to check media paths and metadata. If a new technology should affect category filtering, update [the tag groups](lib/project-filters.ts).
+4. Set at least one [category](types/project.ts) based on what visitors can use. For example, VIT Bhopal Mess has `categories: ["Mobile", "Web"]`. Technology tags are searchable and do not assign categories. Use `UI Implementation` for working apps built from existing designs, such as [S.Rocks.Music](https://github.com/shenmareparas/S.Rocks.Music) and [Apple Vision Pro UI](https://github.com/shenmareparas/Apple_Vision_Pro_UI). Credit the design source when known. For forks, name the upstream project and describe your changes.
+5. Run `bun test` to check file paths and metadata counts. Open the project in both themes to check the images, captions and lightbox.
+
+For example, QuickShare uses one gallery entry and one caption for two matching screenshots. The site selects the image for the active theme.
+
+```ts
+galleryLayout: "vertical",
+gallery: [
+  {
+    light: "/project/quickshare-mac/menubar-light.webp",
+    dark: "/project/quickshare-mac/menubar-dark.webp",
+  },
+],
+galleryMeta: [
+  {
+    title: "Menubar",
+    alt: "QuickShare scanning for nearby devices with options to send files or connect by QR code",
+  },
+],
+```
 
 ### Publish an article
 

@@ -40,7 +40,7 @@ export function BlogProjectCard({
             alt={`${card.title} icon`}
             width={52}
             height={52}
-            className="h-12 w-12 shrink-0 rounded-xl object-cover ring-1 ring-border/60 sm:h-[52px] sm:w-[52px]"
+            className="h-12 w-12 shrink-0 rounded-xl object-contain sm:h-[52px] sm:w-[52px]"
           />
         )}
         <div className="min-w-0 space-y-0.5">

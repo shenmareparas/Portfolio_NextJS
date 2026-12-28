@@ -47,13 +47,15 @@ export function ProjectDetailSidebar({
         delay={0.08}
       >
         <div className="flex items-center gap-4 sm:gap-5 md:flex-col md:gap-4 xl:flex-row xl:gap-5">
-          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-background shadow-sm sm:h-16 sm:w-16">
+          <div className="relative h-14 w-14 shrink-0 sm:h-16 sm:w-16">
             <Image
               src={project.logo}
               alt={`${project.title} logo`}
               fill
               sizes="64px"
-              className={logoIsSvg ? "object-contain p-2.5" : "object-cover"}
+              className={
+                logoIsSvg ? "object-contain" : "rounded-xl object-cover"
+              }
             />
           </div>
           <h1 className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl xl:text-[2.5rem] 2xl:text-[2.75rem]">

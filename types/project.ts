@@ -16,6 +16,7 @@ export interface Project {
   description: string;
   fullDescription: string;
   featured?: boolean;
+  categories: [ProjectGroup, ...ProjectGroup[]];
   tags: string[];
   links: {
     github?: string;
@@ -33,7 +34,17 @@ export interface Project {
   share?: ProjectShareInfo;
 }
 
-export type ProjectCategory = "All" | "Mobile" | "Web & AI" | "Desktop & Tools";
+export const PROJECT_GROUPS = [
+  "Mobile",
+  "Web",
+  "Desktop",
+  "Bots & Automation",
+  "AI Features",
+  "UI Implementation",
+] as const;
+
+export type ProjectGroup = (typeof PROJECT_GROUPS)[number];
+export type ProjectCategory = "All" | ProjectGroup;
 
 export type ProjectSortOption = "default" | "title";
 
@@ -41,5 +52,12 @@ export type ProjectViewMode = "grid" | "list";
 
 export type ProjectIndexItem = Pick<
   Project,
-  "slug" | "title" | "description" | "tags" | "image" | "logo" | "accentColor"
+  | "slug"
+  | "title"
+  | "description"
+  | "categories"
+  | "tags"
+  | "image"
+  | "logo"
+  | "accentColor"
 >;

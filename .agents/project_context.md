@@ -10,7 +10,7 @@ Next.js App Router pages select data on the server. Pass small, serializable rec
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Root layout](../app/layout.tsx)                            | Sets metadata, fonts, theme, motion, navigation, smooth scrolling and keyboard providers. Passes featured titles, slugs and the total project count to [SiteShell](../components/layout/site-shell.tsx).                  |
 | [Home](../app/page.tsx)                                     | Renders featured projects, skills, expertise, GitHub activity and testimonials. The featured list and footer use the same selection.                                                                                      |
-| [Project index](../app/projects/page.tsx)                   | Passes `projectIndex` to `ProjectsClient`. [Project filters](../lib/project-filters.ts) derive categories from tags. The grid and list share [project styles](../components/projects/project-styles.ts).                  |
+| [Project index](../app/projects/page.tsx)                   | Passes `projectIndex` to `ProjectsClient`. [Project filters](../lib/project-filters.ts) read explicit categories. The grid and list share [project styles](../components/projects/project-styles.ts).                     |
 | [Project detail](../app/projects/[slug]/page.tsx)           | Uses a full project record for the sidebar, links and adjacent projects. The selected gallery receives the images and corresponding metadata.                                                                             |
 | [Blog index](../app/blog/page.tsx)                          | Maps `visiblePosts` through `summarizePost`. `BlogIndexClient` handles search, sorting, topics and grid or list view. Both views use [cover colors](../components/blog/cover-colors.ts).                                  |
 | [Article](../app/blog/[slug]/page.tsx)                      | Selects the article and adjacent posts from `visiblePosts`. Passes a summary to `BlogPostHeader`. Renders sections, code samples, charts, screenshots and optional linked projects.                                       |
@@ -27,6 +27,21 @@ Next.js App Router pages select data on the server. Pass small, serializable rec
 - [GET /api/github-contributions](../app/api/github-contributions/route.ts) revalidates hourly. [The fetcher](../lib/github-contributions.ts) uses GraphQL when a server-side `GITHUB_TOKEN` is available and falls back to public HTML. [GitHub profile data](../data/github-profile.ts) derives the username and URL from [social links](../data/socials.tsx). The [activity canvas](../components/home/github-activity/) defers animation until visible.
 - [Site configuration](../data/config.ts) supplies metadata, the canonical URL, footer copy and the Formspree destination. [Contact settings](../data/contact.ts) control copy and message length. [Profile data](../data/profile.ts) supplies personal details and `profileWebsite` for QR sharing, vCards and preview branding. These URL settings currently differ.
 - [Metadata helpers](../lib/metadata.ts) build page metadata. Route-level preview files use [shared layouts](../components/og/), [local fonts and logos](../lib/og-assets.ts) and [the image response helper](../lib/og-response.ts). A preview logo uses the project slug as its filename even when the public screenshot directory has a different name.
+
+## Project filters and media
+
+[Filter logic](../lib/project-filters.ts) uses the nonempty `categories` array on each project for membership and counts. Search also matches titles, descriptions and technology tags. Categories overlap, so their counts can sum to more than All. VIT Bhopal Mess ships on mobile and web. S.Rocks.Music and Apple Vision Pro UI belong to both Mobile and UI Implementation. A backend service alone does not qualify an app for Web.
+
+| Project                 | Gallery contents                                                                              | Asset directory                                   |
+| ----------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| QuickShare for macOS    | Menubar, General Preferences, Discovery and Storage in both themes                            | [QuickShare](../public/project/quickshare-mac/)   |
+| InSync                  | Room chat, shared playlist, playback and connection settings in both themes, with sample data | [InSync](../public/project/insync/)               |
+| OrbsHacker              | Offline Orion previews for quest selection and progress                                       | [Orion](../public/project/orbshacker/)            |
+| NEXU5 Discord Music Bot | Offline previews of playback controls, queue and search using sample tracks                   | [NEXU5](../public/project/nexu5_music_bot/)       |
+| S.Rocks.Music           | Flutter service list and selection screens                                                    | [S.Rocks.Music](../public/project/s_rocks_music/) |
+| Apple Vision Pro UI     | Flutter introduction and product detail screens                                               | [Vision Pro](../public/project/vision_pro/)       |
+
+Use the paths in [project data](../data/projects.ts) directly. Directory names can differ from route slugs, and dark screenshots sometimes use an unsuffixed filename. The separate [social preview logos](../assets/og/logos/) use the route slug.
 
 ## Interaction ownership
 

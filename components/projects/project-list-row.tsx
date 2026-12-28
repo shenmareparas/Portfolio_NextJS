@@ -37,15 +37,15 @@ export function ProjectListRow({ project }: ProjectListRowProps) {
           PROJECT_LIST_COLUMNS,
         )}
       >
-        {/* Logo tile */}
-        <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-border/60 bg-background md:h-11 md:w-11">
+        {/* Project logo */}
+        <div className="relative h-10 w-10 shrink-0 md:h-11 md:w-11">
           <Image
             src={project.logo}
             alt=""
             aria-hidden="true"
             fill
             sizes="44px"
-            className={logoIsSvg ? "object-contain p-1.5" : "object-cover"}
+            className={logoIsSvg ? "object-contain" : "rounded-lg object-cover"}
           />
         </div>
 

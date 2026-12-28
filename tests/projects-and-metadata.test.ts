@@ -12,11 +12,12 @@ import {
   filterAndSortProjects,
   getCategoryCounts,
 } from "@/lib/project-filters";
-import type { ProjectIndexItem } from "@/types/project";
+import type { ProjectCategory, ProjectIndexItem } from "@/types/project";
 
 const fixtureProjects: ProjectIndexItem[] = [
   {
     slug: "gamma-mobile",
+    categories: ["Mobile"],
     title: "Gamma Mobile",
     description: "Offline-first finance tracker",
     image: "/project/gamma/banner.webp",
@@ -26,6 +27,7 @@ const fixtureProjects: ProjectIndexItem[] = [
   },
   {
     slug: "alpha-tool",
+    categories: ["Desktop"],
     title: "Alpha Tool",
     description: "Menu bar utility for macOS",
     image: "/project/alpha/banner.webp",
@@ -35,6 +37,7 @@ const fixtureProjects: ProjectIndexItem[] = [
   },
   {
     slug: "beta-bot",
+    categories: ["Bots & Automation"],
     title: "Beta Bot",
     description: "Discord automation helper",
     image: "/project/beta/banner.webp",
@@ -44,14 +47,55 @@ const fixtureProjects: ProjectIndexItem[] = [
 ];
 
 describe("project-filters", () => {
-  test("counts multi-category and uncategorized projects accurately", () => {
-    const counts = getCategoryCounts(fixtureProjects);
-    assert.deepEqual(counts, {
-      All: 3,
-      Mobile: 1,
-      "Web & AI": 1,
-      "Desktop & Tools": 1,
+  test("filters by the product even when its technology tags suggest another platform", () => {
+    assert.equal(getCategoryCounts(fixtureProjects).Web, 0);
+    const slugs = (category: ProjectCategory) =>
+      filterAndSortProjects(projects, {
+        category,
+        query: "",
+        sortBy: "default",
+      })
+        .map((project) => project.slug)
+        .sort();
+
+    assert.deepEqual(slugs("Mobile"), [
+      "apple-vision-pro-ui",
+      "chess",
+      "cropshop",
+      "expense-tracker",
+      "music-player",
+      "s-rocks-music",
+      "stopwatch",
+      "vitb-mess",
+      "yodoc",
+    ]);
+    assert.deepEqual(slugs("Web"), ["play-store-ai-review", "vitb-mess"]);
+    assert.deepEqual(slugs("Desktop"), [
+      "insync",
+      "live-wallpaper-engine-for-macos",
+      "quickshare-mac",
+    ]);
+    assert.deepEqual(slugs("Bots & Automation"), [
+      "nexu5-discord-music-bot",
+      "orbshacker",
+    ]);
+    assert.deepEqual(slugs("AI Features"), ["chess", "play-store-ai-review"]);
+    assert.deepEqual(slugs("UI Implementation"), [
+      "apple-vision-pro-ui",
+      "s-rocks-music",
+    ]);
+  });
+
+  test("searches category names within the selected platform", () => {
+    const matches = filterAndSortProjects(projects, {
+      category: "Mobile",
+      query: "  AI FEATURES ",
+      sortBy: "default",
     });
+    assert.deepEqual(
+      matches.map((project) => project.slug),
+      ["chess"],
+    );
   });
 
   test("filters by category and trimmed case-insensitive query across title, description, and tags", () => {
@@ -73,7 +117,7 @@ describe("project-filters", () => {
     );
     assert.deepEqual(
       filterAndSortProjects(fixtureProjects, {
-        category: "Desktop & Tools",
+        category: "Desktop",
         query: "flutter",
         sortBy: "default",
       }),
