@@ -9,7 +9,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { Search } from "lucide-react";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { WarmTooltip } from "@/components/ui/warm-tooltip";
@@ -74,7 +74,13 @@ export function Header() {
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const [pill, setPill] = useState<PillState>(INITIAL_PILL);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setIsMenuOpen(false);
+  }
 
   const isDrawerOpen = isMenuOpen && isMobileViewport;
 
@@ -120,24 +126,16 @@ export function Header() {
 
   return (
     <>
-      <AnimatePresence>
-        {isDrawerOpen && (
-          <m.div
-            key="nav-scrim"
-            aria-hidden="true"
-            onClick={() => setIsMenuOpen(false)}
-            className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm dark:bg-black/50 md:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
-          />
-        )}
-      </AnimatePresence>
+      <MobileNavPanel
+        id={panelId}
+        isOpen={isDrawerOpen}
+        pathname={pathname}
+        onClose={() => setIsMenuOpen(false)}
+      />
 
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-4 sm:pt-5 lg:pt-6">
         <div
-          data-scrolled={isScrolled || isDrawerOpen}
+          data-scrolled={isScrolled && !isDrawerOpen}
           className="pointer-events-auto w-full max-w-[420px] rounded-[26px] border border-border/50 bg-background/60 text-foreground backdrop-blur-xl backdrop-saturate-150 shadow-[0_8px_24px_-12px_rgb(0_0_0/0.14)] dark:bg-background/55 dark:shadow-[0_10px_30px_-12px_rgb(0_0_0/0.6)] transition-shadow duration-300 data-[scrolled=true]:shadow-[0_14px_36px_-14px_rgb(0_0_0/0.22)] dark:data-[scrolled=true]:shadow-[0_18px_44px_-14px_rgb(0_0_0/0.75)] md:w-auto md:max-w-none"
         >
           <nav
@@ -172,16 +170,16 @@ export function Header() {
             >
               <m.li
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-[80px] origin-left rounded-full bg-secondary"
+                className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-secondary"
                 initial={false}
                 animate={{
                   x: pill.x,
-                  scaleX: pill.width / 80,
+                  width: pill.width,
                   opacity: pill.visible ? 1 : 0,
                 }}
                 transition={{
                   x: pillTransition,
-                  scaleX: pillTransition,
+                  width: pillTransition,
                   opacity: { duration: prefersReducedMotion ? 0 : 0.18 },
                 }}
               />
@@ -297,13 +295,6 @@ export function Header() {
               </button>
             </div>
           </nav>
-
-          <MobileNavPanel
-            id={panelId}
-            isOpen={isDrawerOpen}
-            pathname={pathname}
-            onClose={() => setIsMenuOpen(false)}
-          />
         </div>
       </header>
     </>

@@ -7,19 +7,23 @@ wants to understand a rule or change which rules run — not for fixing diagnost
 Triggers: "why did this rule fire", "I disagree with this rule", "turn this rule off",
 "stop flagging X", "too noisy", "disable design rules".
 
+## Check rule compatibility
+
+After a CLI upgrade, verify rule IDs with `bun --bun run doctor -- rules list`. Unknown bundled rule IDs can produce warnings on stderr even with JSON output. Check the installed rule description before using options from newer upstream examples, including `fixedIndexKeyLists` for `no-array-index-as-key`. Only consider that option for a fixed-length, fixed-order list of text spans whose positions never change during the mounted component's lifetime.
+
 ## Workflow
 
 1. Identify the rule key from the diagnostic (e.g. `react-doctor/no-array-index-as-key`).
 2. Explain it before changing anything:
 
 ```bash
-bunx react-doctor@latest rules explain react-doctor/no-array-index-as-key
+bun --bun run doctor -- rules explain react-doctor/no-array-index-as-key
 ```
 
 Or explain why a rule fired at a specific code location:
 
 ```bash
-bunx react-doctor@latest why <file:line>
+bun --bun run doctor -- why <file:line>
 ```
 
 3. Pick the narrowest control that matches the user's intent (see decision guide).
@@ -27,26 +31,26 @@ bunx react-doctor@latest why <file:line>
 5. Validate the change did what they wanted:
 
 ```bash
-bunx react-doctor@latest --verbose --scope changed
+bun --bun run doctor -- --verbose --scope changed
 ```
 
 ## Commands
 
 ```bash
-bunx react-doctor@latest rules list                         # every rule + its effective severity
-bunx react-doctor@latest rules list --configured            # only what your config changed
-bunx react-doctor@latest rules list --category Performance   # filter by category
-bunx react-doctor@latest rules list --tag design            # filter by tag (design, test-noise, ...)
-bunx react-doctor@latest rules list --framework nextjs      # filter by framework (global, nextjs, ...)
-bunx react-doctor@latest rules list --json                  # structured JSON output
-bunx react-doctor@latest rules explain <rule> [--json]      # why it matters + how to configure
-bunx react-doctor@latest why <file:line>                    # explain why a rule fired at a location
-bunx react-doctor@latest rules disable <rule>               # rule never runs
-bunx react-doctor@latest rules enable <rule> [--severity warn|error]
-bunx react-doctor@latest rules set <rule> warn              # off | warn | error
-bunx react-doctor@latest rules category "React Native" off   # whole category
-bunx react-doctor@latest rules ignore-tag design            # skip a rule family (design, test-noise, …)
-bunx react-doctor@latest rules unignore-tag design
+bun --bun run doctor -- rules list                         # every rule + its effective severity
+bun --bun run doctor -- rules list --configured            # only what your config changed
+bun --bun run doctor -- rules list --category Performance   # filter by category
+bun --bun run doctor -- rules list --tag design            # filter by tag (design, test-noise, ...)
+bun --bun run doctor -- rules list --framework nextjs      # filter by framework (global, nextjs, ...)
+bun --bun run doctor -- rules list --json                  # structured JSON output
+bun --bun run doctor -- rules explain <rule> [--json]      # why it matters + how to configure
+bun --bun run doctor -- why <file:line>                    # explain why a rule fired at a location
+bun --bun run doctor -- rules disable <rule>               # rule never runs
+bun --bun run doctor -- rules enable <rule> [--severity warn|error]
+bun --bun run doctor -- rules set <rule> warn              # off | warn | error
+bun --bun run doctor -- rules category "React Native" off   # whole category
+bun --bun run doctor -- rules ignore-tag design            # skip a rule family (design, test-noise, …)
+bun --bun run doctor -- rules unignore-tag design
 ```
 
 Rule references accept the full key (`react-doctor/no-danger`), the bare id (`no-danger`), or a legacy key (`react/no-danger`).

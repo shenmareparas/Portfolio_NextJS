@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { socials } from "@/data/socials";
 import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import {
@@ -28,86 +31,187 @@ export function MobileNavPanel({
   const router = useRouter();
   const haptic = useMobileHaptics();
   const prefersReducedMotion = useReducedMotion();
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  const [wasOpen, setWasOpen] = useState(isOpen);
+
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (!isOpen) {
+      setPendingHref(null);
+    }
+  }
+
+  useEffect(() => {
+    if (!isOpen) return;
+    for (const item of primaryNavItems) {
+      router.prefetch(item.href);
+    }
+  }, [isOpen, router]);
+
+  const d = (seconds: number) => (prefersReducedMotion ? 0 : seconds);
 
   return (
-    <AnimatePresence initial={false}>
+    <AnimatePresence>
       {isOpen && (
         <m.div
+          key="mobile-fullscreen-nav"
           id={id}
-          className="grid overflow-hidden md:hidden"
-          initial={{ gridTemplateRows: "0fr" }}
-          animate={{ gridTemplateRows: "1fr" }}
-          exit={{ gridTemplateRows: "0fr" }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 0.45,
-            ease: NAV_EASE,
-          }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+          data-lenis-prevent
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: d(0.28), ease: NAV_EASE }}
+          className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-background/95 px-6 pt-28 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
         >
-          <div className="min-h-0 overflow-hidden">
-            <div className="px-2 pt-1 pb-2">
-              <ul aria-label="Mobile navigation">
+          <div className="my-auto flex flex-col">
+            <m.p
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: d(0.32), ease: NAV_EASE }}
+              className="mb-3 font-mono text-[11px] tracking-[0.2em] text-muted-foreground uppercase"
+            >
+              Navigation
+            </m.p>
+
+            <nav aria-label="Mobile navigation">
+              <ul className="divide-y divide-border/50 border-y border-border/50">
                 {primaryNavItems.map((item, index) => {
                   const isCurrentPage = pathname === item.href;
-                  const isActive = isNavItemActive(pathname, item.href);
+                  const isActive = pendingHref
+                    ? pendingHref === item.href
+                    : isNavItemActive(pathname, item.href);
 
                   const handleClick = (e: React.MouseEvent) => {
                     haptic.trigger(isCurrentPage ? "light" : "selection");
-                    onClose();
                     if (isCurrentPage) {
+                      onClose();
                       e.preventDefault();
                       window.scrollTo({
                         top: 0,
                         behavior: "smooth",
                       });
+                    } else {
+                      setPendingHref(item.href);
                     }
                   };
 
                   return (
-                    <m.li
-                      key={item.href}
-                      initial={
-                        prefersReducedMotion ? false : { opacity: 0, y: 10 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{
-                        duration: prefersReducedMotion ? 0 : 0.45,
-                        ease: NAV_EASE,
-                        delay: prefersReducedMotion ? 0 : 0.06 + 0.045 * index,
-                      }}
-                    >
-                      <Link
-                        href={item.href}
-                        prefetch={false}
-                        aria-current={isActive ? "page" : undefined}
-                        onTouchStart={() => router.prefetch(item.href)}
-                        onClick={handleClick}
-                        className={cn(
-                          "flex h-[52px] items-center justify-between rounded-2xl border px-3 text-xl leading-none font-medium tracking-[-0.02em] transition-colors duration-200 no-underline",
-                          isActive
-                            ? "border-border/60 bg-foreground/[0.07] text-foreground dark:bg-foreground/[0.1]"
-                            : "border-transparent text-muted-foreground hover:bg-foreground/[0.05] hover:text-foreground",
-                          NAV_FOCUS_RING,
-                        )}
+                    <li key={item.href} className="overflow-hidden">
+                      <m.div
+                        initial={
+                          prefersReducedMotion ? false : { opacity: 0, y: 28 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={
+                          prefersReducedMotion
+                            ? undefined
+                            : {
+                                opacity: 0,
+                                y: -12,
+                                transition: {
+                                  duration: d(0.16),
+                                  ease: NAV_EASE,
+                                },
+                              }
+                        }
+                        transition={{
+                          duration: d(0.45),
+                          ease: NAV_EASE,
+                          delay: d(0.05 + index * 0.045),
+                        }}
                       >
-                        <span>{item.name}</span>
-                        <span
-                          aria-hidden="true"
+                        <Link
+                          href={item.href}
+                          prefetch={false}
+                          aria-current={isActive ? "page" : undefined}
+                          onTouchStart={() => router.prefetch(item.href)}
+                          onClick={handleClick}
                           className={cn(
-                            "font-mono text-xs tracking-tight transition-colors duration-200",
+                            "group flex w-full items-center justify-between py-4 transition-[color,transform] duration-200 active:scale-[0.985] no-underline sm:py-5",
                             isActive
-                              ? "text-foreground/75"
-                              : "text-muted-foreground",
+                              ? "text-foreground"
+                              : "text-muted-foreground hover:text-foreground",
+                            NAV_FOCUS_RING,
                           )}
                         >
-                          0{index + 1}
-                        </span>
-                      </Link>
-                    </m.li>
+                          <div className="flex items-baseline gap-4">
+                            <span
+                              aria-hidden="true"
+                              className={cn(
+                                "font-mono text-xs tabular-nums transition-colors duration-200",
+                                isActive
+                                  ? "text-foreground"
+                                  : "text-muted-foreground",
+                              )}
+                            >
+                              0{index + 1}
+                            </span>
+                            <span className="text-[2.25rem] leading-none font-semibold tracking-[-0.03em] sm:text-5xl">
+                              {item.name}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center gap-2.5">
+                            {isActive ? (
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-foreground/[0.06] px-2.5 py-1 font-mono text-[10px] tracking-wider text-foreground uppercase dark:bg-foreground/[0.1]">
+                                <span
+                                  aria-hidden="true"
+                                  className="h-1.5 w-1.5 rounded-full bg-foreground"
+                                />
+                                Current
+                              </span>
+                            ) : (
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className="h-5 w-5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                              />
+                            )}
+                          </div>
+                        </Link>
+                      </m.div>
+                    </li>
                   );
                 })}
               </ul>
-            </div>
+            </nav>
           </div>
+
+          <m.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={
+              prefersReducedMotion
+                ? undefined
+                : { opacity: 0, transition: { duration: d(0.12) } }
+            }
+            transition={{
+              duration: d(0.4),
+              ease: NAV_EASE,
+              delay: d(0.24),
+            }}
+            className="mt-8 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border/50 pt-5"
+          >
+            {socials.map((social) => (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => haptic.trigger("light")}
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-md py-1 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-foreground no-underline",
+                  NAV_FOCUS_RING,
+                )}
+              >
+                <span>{social.name}</span>
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </a>
+            ))}
+          </m.div>
         </m.div>
       )}
     </AnimatePresence>

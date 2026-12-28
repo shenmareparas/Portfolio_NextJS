@@ -9,7 +9,7 @@ metadata:
 
 # Web Haptics
 
-Install `web-haptics` (`bun add web-haptics`) and add haptic feedback to the app following these rules:
+This portfolio already includes `web-haptics`. Use the shared mobile wrapper for new interactions. The framework examples below describe the underlying library.
 
 ## Package: web-haptics
 
@@ -103,11 +103,18 @@ export function ActionButton() {
 }
 ```
 
-_Implementation notes:_
+#### Portfolio integration
+
+- For clipboard actions, use `useCopyFeedback` from `hooks/use-copy-feedback.ts`. It triggers feedback after the write resolves and handles failure. Avoid a second trigger on the button.
+- In a Client Component such as `ProjectNavLink`, call the hook directly. Reserve `HapticSlot` for links rendered by Server Components.
+- The hook memoizes its return value. Use the stable `trigger` callback for gesture listeners and clean up listeners on unmount. Keep automatic carousel advances and passive scrolling silent.
+- Test the visual result on desktop and check tap, swipe and copy feedback on a physical phone. Desktop rendering alone cannot confirm vibration.
+
+#### Implementation notes
 
 - `lib/haptics.ts` owns a lazy module-level `WebHaptics` singleton and shared `matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)")` store so active multi-pulse patterns survive route transitions, only one hidden iOS `<input switch>` DOM node is ever injected, triggers are skipped when `document.hidden`, bursts within `35ms` are deduplicated, and `"selection"` is calibrated (`12ms @ 0.5`) on Android `navigator.vibrate`.
 - `useMobileHaptics(webHapticsOptions?: WebHapticsOptions)` uses React 19's `useSyncExternalStore` against the shared store (`getServerSnapshot` returns `false`) to avoid hydration mismatches across all client routes (including `app/qr/digital-business-card.tsx`), allocating a dedicated instance only if custom `debug`/`showSwitch` options are passed.
-- For Server Component links and buttons (including nested `<Button asChild>` wrappers), use `HapticSlot` (`components/ui/haptic-slot.tsx`), which forwards all Radix `<Slot>` props (`className`, `ref`, ARIA attributes).
+- For Server Component links inside `<Button asChild>`, use `HapticSlot` (`components/ui/haptic-slot.tsx`), which forwards all Radix `<Slot>` props (`className`, `ref`, ARIA attributes).
 - For imperative non-React engines (such as `components/ui/lanyard/engine.ts`), import and call `triggerMobileHaptic()` directly from `@/lib/haptics`.
 - In `hooks/use-mobile-haptics.ts`, `trigger(input?: HapticInput, options?: TriggerOptions)` forwards the full `useWebHaptics()` signature (presets, numeric ms, `number[]`, `Vibration[]`, `HapticPreset`, and `TriggerOptions`) and returns `Promise<void> | undefined`, alongside `cancel` and `isSupported`.
 

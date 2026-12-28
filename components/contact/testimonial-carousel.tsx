@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Star } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play, Star } from "lucide-react";
 import type { Testimonial } from "@/types/testimonial";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 
@@ -53,11 +53,14 @@ export function TestimonialCarousel({
 }: TestimonialCarouselProps) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isManuallyPaused, setIsManuallyPaused] = useState(false);
+  const [isTouching, setIsTouching] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const reduce = Boolean(useReducedMotion());
   const haptic = useMobileHaptics();
+
+  const isPaused = isManuallyPaused || isTouching;
 
   const total = testimonials.length;
   const active = total > 0 ? testimonials[index % total] : null;
@@ -77,6 +80,11 @@ export function TestimonialCarousel({
     setIndex((prev) => (prev + 1) % total);
   }, [total, haptic]);
 
+  const handleTogglePause = useCallback(() => {
+    haptic.trigger("selection");
+    setIsManuallyPaused((prev) => !prev);
+  }, [haptic]);
+
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel || total <= 1) return;
@@ -88,11 +96,11 @@ export function TestimonialCarousel({
       }
       const touch = e.touches[0];
       touchStartRef.current = { x: touch.clientX, y: touch.clientY };
-      setIsPaused(true);
+      setIsTouching(true);
     };
 
     const onTouchEnd = (e: TouchEvent) => {
-      setIsPaused(false);
+      setIsTouching(false);
       const start = touchStartRef.current;
       touchStartRef.current = null;
       if (!start || e.changedTouches.length !== 1) return;
@@ -110,7 +118,7 @@ export function TestimonialCarousel({
 
     const onTouchCancel = () => {
       touchStartRef.current = null;
-      setIsPaused(false);
+      setIsTouching(false);
     };
 
     panel.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -126,14 +134,6 @@ export function TestimonialCarousel({
   return (
     <div
       ref={panelRef}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) {
-          setIsPaused(false);
-        }
-      }}
       className="relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-xl border border-border/80 bg-[#fafafa] touch-pan-y select-none dark:border-transparent dark:bg-[#0a0a0a] lg:min-h-[600px]"
     >
       <TestimonialBackground />
@@ -217,6 +217,25 @@ export function TestimonialCarousel({
                 {String(total).padStart(2, "0")}
               </span>
               <div className="flex items-center gap-2.5">
+                {!reduce && (
+                  <button
+                    type="button"
+                    onClick={handleTogglePause}
+                    aria-label={
+                      isManuallyPaused
+                        ? "Resume testimonials"
+                        : "Pause testimonials"
+                    }
+                    aria-pressed={isManuallyPaused}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 bg-white/75 text-foreground backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 hover:border-foreground/50 hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafafa] dark:border-white/30 dark:bg-black/25 dark:text-white dark:hover:border-white/70 dark:hover:bg-white/15 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0a0a0a] cursor-pointer"
+                  >
+                    {isManuallyPaused ? (
+                      <Play className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <Pause className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handlePrev}

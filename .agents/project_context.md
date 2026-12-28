@@ -41,7 +41,7 @@ Next.js App Router pages select data on the server. Pass small, serializable rec
 
 ## Verification
 
-Use the [project commands](AGENTS.md#key-commands) and [regression tests](../tests/portfolio.test.ts). The [audit report](../AUDIT.md) records the baseline and how the bundle comparison was measured.
+Use the [project commands](AGENTS.md#key-commands) and [regression tests](../tests/portfolio.test.ts).
 
 - For publishing changes, run the production-mode tests and build. Inspect the generated search index, sitemap and page output for draft slugs.
 - For navigation changes, check search, the shortcuts dialog, Escape, focus return and back links from articles and projects.

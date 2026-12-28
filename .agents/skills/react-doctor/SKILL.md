@@ -10,32 +10,35 @@ Scans React codebases for security, performance, correctness, and architecture i
 
 ## After making React code changes
 
-Run `bunx react-doctor@latest --verbose --scope changed` and check the score did not regress.
+Run `bun --bun run doctor -- --verbose --scope changed` and inspect new errors and warnings. Compare scores when available.
 
 If the score dropped, fix the regressions before committing.
 
 ## For general cleanup or code improvement
 
-Run `bunx react-doctor@latest --verbose` (the default `--scope full`) to scan the full codebase. Fix issues by severity — errors first, then warnings.
+Run `bun --bun run doctor -- --verbose` (the default `--scope full`) to scan the full codebase. Fix issues by severity — errors first, then warnings.
 
 ## For a focused UI design audit
 
-Run `bunx react-doctor@latest design --verbose`. This selects only design-tagged UI composition, typography, interaction, accessibility, and motion rules, including focused rules that remain opt-in during a general health scan.
+Run `bun --bun run doctor -- design --verbose`. This selects only design-tagged UI composition, typography, interaction, accessibility, and motion rules, including focused rules that remain opt-in during a general health scan.
 
 ## For runtime performance problems
 
-Run `bunx react-doctor@latest scan <url> --format json` in an interactive terminal (or `--format text` / `--format jsonl`, plus `--trace-out <path>` to pick where the compressed trace is written). React Doctor opens an isolated system Chrome profile, records a DevTools trace while the user reproduces the slow interaction, and flashes purple outlines with component names as React renders. It stops when they press Enter. Read the structured summary first, then inspect the returned local `.json.gz` trace for CPU, browser, and React component evidence.
+Run `bun --bun run doctor -- scan <url> --format json` in an interactive terminal (or `--format text` / `--format jsonl`, plus `--trace-out <path>` to pick where the compressed trace is written). React Doctor opens an isolated system Chrome profile, records a DevTools trace while the user reproduces the slow interaction, and flashes purple outlines with component names as React renders. It stops when they press Enter. Read the structured summary first, then inspect the returned local `.json.gz` trace for CPU, browser, and React component evidence.
 
 If the user needs their authenticated browser state, use `--cdp <remote-debugging-url>`. This requires Chrome to already be running with remote debugging. Never ask for cookies or copy the user's browser profile. Treat the trace as sensitive local application data and never upload it without explicit permission.
 
 ## Local Portfolio Workflow (Bun)
 
-This repository declares `"doctor": "react-doctor"` in `package.json` (`react-doctor` `^0.9.22`) and enforces staged checks via `.git/hooks/pre-commit` (`--staged --blocking warning`). In Bun-only environments where `node` is not installed globally, invoke the local CLI via:
+Use the installed CLI from `package.json` with Bun so checks use the version in `bun.lock`. The extra `--bun` runs the parser under Bun even when the CLI shebang names Node.
 
-```bash
-bun run doctor -- --yes --verbose
-bun --bun node_modules/.bin/react-doctor --scope changed --verbose
+```sh
+bun --bun run doctor -- --yes --verbose --scope full
+bun --bun run doctor -- --staged --blocking warning
+bun --bun run doctor -- --scope changed --base origin/main --verbose
 ```
+
+Choose the comparison ref before pushing. When `origin/main` already equals HEAD, use the previous commit hash for a retrospective check. If the Git hook reports a native parser failure, rerun the relevant check under Bun. A successful commit alone does not verify the scan. Check completion, skipped checks and diagnostic counts when the score is unavailable.
 
 ## /doctor — full local triage workflow
 
@@ -62,17 +65,17 @@ Rules without wider ownership keep changed-line filtering.
 To understand why a rule fired or why an inline suppression did not apply at a specific `file:line`:
 
 ```bash
-bunx react-doctor@latest why <file:line>
+bun --bun run doctor -- why <file:line>
 ```
 
 ## Configuring or explaining rules
 
-When the user wants to understand a rule, disagrees with one, or wants to disable / tune which rules run (not fix code), read [references/explain.md](references/explain.md) and follow it. Start with `bunx react-doctor@latest rules explain <rule>`, then apply the narrowest control via `bunx react-doctor@latest rules disable|enable|set|category|ignore-tag …`, which edits your `doctor.config.*` (or `package.json#reactDoctor`).
+When the user wants to understand a rule, disagrees with one, or wants to disable / tune which rules run (not fix code), read [references/explain.md](references/explain.md) and follow it. Start with `bun --bun run doctor -- rules explain <rule>`, then apply the narrowest control via `bun --bun run doctor -- rules disable|enable|set|category|ignore-tag …`, which edits your `doctor.config.*` (or `package.json#reactDoctor`).
 
 ## Command
 
 ```bash
-bunx react-doctor@latest [paths...] --verbose --scope changed
+bun --bun run doctor -- [paths...] --verbose --scope changed
 ```
 
 | Flag                            | Purpose                                                                                          |

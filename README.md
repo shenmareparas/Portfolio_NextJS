@@ -89,20 +89,20 @@ Production pages, previews and search use `visiblePosts`, which excludes drafts 
 
 [SiteShell](components/layout/site-shell.tsx) manages the page frame. [Providers](components/providers/) coordinate navigation, keyboard shortcuts, theme and scrolling. Shared interaction hooks live in [hooks](hooks/), utilities in [lib](lib/) and shared data types in [types](types/).
 
-See the [architecture map](.agents/project_context.md), [contributor guidelines](.agents/AGENTS.md) and [codebase audit](AUDIT.md) for implementation details.
+See the [architecture map](.agents/project_context.md) and [contributor guidelines](.agents/AGENTS.md) for implementation details.
 
 ## Checks and production builds
 
-| Command                                               | Purpose                                                             |
-| ----------------------------------------------------- | ------------------------------------------------------------------- |
-| `bun fmt --check`                                     | Check formatting. Run `bun fmt` to apply fixes.                     |
-| `bun check`                                           | Type check, including unused locals and parameters                  |
-| `bun lint`                                            | Run lint checks                                                     |
-| `bun test`                                            | Run the [regression tests](tests/portfolio.test.ts)                 |
-| `TZ=America/Los_Angeles NODE_ENV=production bun test` | Check draft filtering and calendar dates in a time zone west of UTC |
-| `bun run doctor -- --yes --verbose --scope full`      | Scan the full React codebase                                        |
-| `bun run build`                                       | Build the production site with webpack                              |
-| `bun start`                                           | Serve the production build locally                                  |
+| Command                                                | Purpose                                                             |
+| ------------------------------------------------------ | ------------------------------------------------------------------- |
+| `bun fmt --check`                                      | Check formatting. Run `bun fmt` to apply fixes.                     |
+| `bun check`                                            | Type check, including unused locals and parameters                  |
+| `bun lint`                                             | Run lint checks                                                     |
+| `bun test`                                             | Run the [regression tests](tests/portfolio.test.ts)                 |
+| `TZ=America/Los_Angeles NODE_ENV=production bun test`  | Check draft filtering and calendar dates in a time zone west of UTC |
+| `bun --bun run doctor -- --yes --verbose --scope full` | Scan the full React codebase                                        |
+| `bun run build`                                        | Build the production site with webpack                              |
+| `bun start`                                            | Serve the production build locally                                  |
 
 [Vercel configuration](vercel.json) skips rebuilds when a commit only changes Markdown or files under `.agents/`.
 
