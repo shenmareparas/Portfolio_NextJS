@@ -26,6 +26,7 @@ interface DragTracking {
   startTime: number;
   lastX: number;
   axis: "x" | "y" | null;
+  captured: boolean;
 }
 
 export function useCarouselDrag({
@@ -67,6 +68,7 @@ export function useCarouselDrag({
       startTime: 0,
       lastX: 0,
       axis: null,
+      captured: false,
     };
 
     const handlePointerEnter = (e: PointerEvent) => {
@@ -78,6 +80,12 @@ export function useCarouselDrag({
     const handlePointerLeave = (e: PointerEvent) => {
       if (e.pointerType !== "touch") {
         callbacksRef.current.onHoverChange(false);
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      if (drag.active && drag.axis === "x" && e.cancelable) {
+        e.preventDefault();
       }
     };
 
@@ -95,6 +103,7 @@ export function useCarouselDrag({
       drag.lastX = e.clientX;
       drag.startTime = performance.now();
       drag.axis = null;
+      drag.captured = false;
     };
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -115,9 +124,12 @@ export function useCarouselDrag({
         }
         drag.axis = "x";
         callbacksRef.current.onDragStart();
-        try {
-          container.setPointerCapture(e.pointerId);
-        } catch {}
+        if (e.pointerType !== "touch") {
+          try {
+            container.setPointerCapture(e.pointerId);
+            drag.captured = true;
+          } catch {}
+        }
       }
 
       const rawOffset = -dx / DRAG_PIXELS_PER_SLIDE;
@@ -131,13 +143,17 @@ export function useCarouselDrag({
     const finishDrag = (e: PointerEvent, cancelled: boolean) => {
       if (!drag.active || e.pointerId !== drag.pointerId) return;
       const wasHorizontal = drag.axis === "x";
+      const wasCaptured = drag.captured;
       drag.active = false;
       drag.axis = null;
+      drag.captured = false;
 
       if (wasHorizontal) {
-        try {
-          container.releasePointerCapture(e.pointerId);
-        } catch {}
+        if (wasCaptured) {
+          try {
+            container.releasePointerCapture(e.pointerId);
+          } catch {}
+        }
         suppressClickUntilRef.current = performance.now() + CLICK_SUPPRESS_MS;
       } else {
         return;
@@ -163,23 +179,35 @@ export function useCarouselDrag({
 
     const handlePointerUp = (e: PointerEvent) => finishDrag(e, false);
     const handlePointerCancel = (e: PointerEvent) => finishDrag(e, true);
+    const handleLostPointerCapture = (e: PointerEvent) => {
+      if (drag.captured) {
+        finishDrag(e, true);
+      }
+    };
 
     container.addEventListener("pointerenter", handlePointerEnter);
     container.addEventListener("pointerleave", handlePointerLeave);
     container.addEventListener("pointerdown", handlePointerDown);
-    container.addEventListener("pointermove", handlePointerMove);
-    container.addEventListener("pointerup", handlePointerUp);
-    container.addEventListener("pointercancel", handlePointerCancel);
-    container.addEventListener("lostpointercapture", handlePointerCancel);
+    container.addEventListener("touchmove", handleTouchMove, {
+      passive: false,
+    });
+    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerCancel);
+    container.addEventListener("lostpointercapture", handleLostPointerCapture);
 
     return () => {
       container.removeEventListener("pointerenter", handlePointerEnter);
       container.removeEventListener("pointerleave", handlePointerLeave);
       container.removeEventListener("pointerdown", handlePointerDown);
-      container.removeEventListener("pointermove", handlePointerMove);
-      container.removeEventListener("pointerup", handlePointerUp);
-      container.removeEventListener("pointercancel", handlePointerCancel);
-      container.removeEventListener("lostpointercapture", handlePointerCancel);
+      container.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("pointermove", handlePointerMove);
+      window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerCancel);
+      container.removeEventListener(
+        "lostpointercapture",
+        handleLostPointerCapture,
+      );
     };
   }, [containerRef]);
 

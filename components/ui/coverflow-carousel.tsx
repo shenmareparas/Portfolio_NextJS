@@ -313,7 +313,7 @@ export function CoverflowCarousel({
         }
       }}
       className={cn(
-        "relative mx-auto flex w-full max-w-6xl flex-col justify-center gap-3 py-4 xl:h-full xl:gap-4 xl:py-4 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
+        "relative mx-auto flex w-full max-w-6xl flex-col justify-center gap-3 py-4 touch-pan-y xl:h-full xl:gap-4 xl:py-4 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40",
         state.isDragging ? "cursor-grabbing" : total > 1 ? "cursor-grab" : "",
         className,
       )}
@@ -323,7 +323,7 @@ export function CoverflowCarousel({
       </div>
 
       {/* 3D Phone Stage */}
-      <div className="relative flex h-[560px] w-full items-center justify-center overflow-x-clip [perspective:900px] [transform-style:preserve-3d] sm:h-[630px] md:h-[685px] xl:h-[min(74dvh,740px)]">
+      <div className="relative flex h-[560px] w-full items-center justify-center overflow-x-clip touch-pan-y [perspective:900px] [transform-style:preserve-3d] sm:h-[630px] md:h-[685px] xl:h-[min(74dvh,740px)]">
         {images.map((item, i) => {
           const itemKey = typeof item === "string" ? item : item.light;
           const meta = itemMeta?.[i];

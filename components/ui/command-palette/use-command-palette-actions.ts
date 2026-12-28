@@ -5,21 +5,15 @@ import { useTheme } from "next-themes";
 import { profile } from "@/data/profile";
 import { useToast } from "@/hooks/use-toast";
 import { copyText } from "@/lib/clipboard";
+import { toggleThemeWithTransition } from "@/lib/theme-transition";
 
 export function useCommandPaletteActions() {
   const { resolvedTheme, setTheme } = useTheme();
   const { toast } = useToast();
 
   const toggleTheme = useCallback(() => {
-    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-    if (document.startViewTransition) {
-      document.startViewTransition(() => {
-        setTheme(nextTheme);
-      });
-    } else {
-      setTheme(nextTheme);
-    }
-  }, [resolvedTheme, setTheme]);
+    void toggleThemeWithTransition(setTheme);
+  }, [setTheme]);
 
   const copyEmail = useCallback(async () => {
     const ok = await copyText(profile.email);

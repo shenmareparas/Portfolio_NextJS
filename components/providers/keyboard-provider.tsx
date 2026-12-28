@@ -14,6 +14,7 @@ import { useNavigation } from "@/components/providers/navigation-provider";
 import { AnimatePresence, m } from "framer-motion";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { useGlobalKeyboardShortcuts } from "./use-global-keyboard-shortcuts";
+import { toggleThemeWithTransition } from "@/lib/theme-transition";
 
 const CommandPalette = dynamic(
   () =>
@@ -72,7 +73,7 @@ export function KeyboardProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const { previousPath } = useNavigation();
-  const { resolvedTheme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
 
   const openCommandPalette = useCallback(() => {
     if (
@@ -102,15 +103,8 @@ export function KeyboardProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    const nextTheme = resolvedTheme === "dark" ? "light" : "dark";
-    if (document.startViewTransition) {
-      document.startViewTransition(() => {
-        setTheme(nextTheme);
-      });
-    } else {
-      setTheme(nextTheme);
-    }
-  }, [resolvedTheme, setTheme]);
+    void toggleThemeWithTransition(setTheme);
+  }, [setTheme]);
 
   const shortcutsConfig = useMemo(
     () => ({
