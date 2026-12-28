@@ -48,10 +48,10 @@ function BlogHeroBackground({
           lightMode={isLight}
           cellSize={18}
           density={0.8}
-          glyphOpacity={isLight ? 0.75 : 0.85}
-          gradientOpacity={isLight ? 0.75 : 0.9}
-          glow={0.2}
-          grain={0.08}
+          glyphOpacity={isLight ? 0.58 : 0.85}
+          gradientOpacity={isLight ? 0.55 : 0.9}
+          glow={isLight ? 0.08 : 0.2}
+          grain={isLight ? 0.03 : 0.08}
           flicker={0.2}
           scale={1.8}
           speed={1.5}
@@ -63,7 +63,7 @@ function BlogHeroBackground({
       {/* Smooth bottom fade into page background + contrast scrim for WCAG AA */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/35 via-background/20 to-background dark:from-background/50 dark:via-background/30 dark:to-background"
       />
     </>
   );
@@ -95,7 +95,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
         >
           <BackButton
             href="/blog"
-            className="group inline-flex w-fit items-center gap-2 rounded-md py-1 text-sm font-medium text-foreground/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.18)] dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="group inline-flex w-fit items-center gap-2 rounded-md py-1 text-sm font-medium text-foreground/90 dark:drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)] transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <ArrowLeft
               className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1"

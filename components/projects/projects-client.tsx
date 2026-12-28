@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   PROJECT_LIST_COLUMNS,
@@ -15,6 +16,7 @@ import {
   getCategoryCounts,
 } from "@/lib/project-filters";
 import { triggerMobileHaptic } from "@/lib/haptics";
+import { COPY_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type {
   ProjectCategory,
@@ -26,6 +28,7 @@ import type {
 export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
   const { previousPath } = useNavigation();
   const hasMountedRef = useRef(false);
+  const reduce = Boolean(useReducedMotion());
   const [isRestoring, setIsRestoring] = useState(
     () =>
       previousPath?.startsWith("/projects/") && previousPath !== "/projects",
@@ -168,40 +171,56 @@ export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
             Reset filters
           </Button>
         </div>
-      ) : viewMode === "list" ? (
-        <section aria-label="Projects list">
-          <div
-            aria-hidden="true"
-            className={cn(
-              "hidden items-center gap-5 border-b border-border/60 px-3 pb-3 text-xs font-medium text-muted-foreground md:grid",
-              PROJECT_LIST_COLUMNS,
-            )}
-          >
-            <span />
-            <span>Project</span>
-            <span>Stack</span>
-            <span className="w-4" />
-          </div>
-          <div className="divide-y divide-border/40 border-b border-border/40">
-            {filteredProjects.map((project) => (
-              <ProjectListRow key={project.slug} project={project} />
-            ))}
-          </div>
-        </section>
       ) : (
-        <section
-          aria-label="Projects grid"
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {filteredProjects.map((project, index) => (
-            <ProjectShowcaseCard
-              key={project.slug}
-              project={project}
-              index={index}
-              preload={index < 2}
-            />
-          ))}
-        </section>
+        <AnimatePresence mode="wait" initial={false}>
+          {viewMode === "list" ? (
+            <m.section
+              key="list"
+              aria-label="Projects list"
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
+            >
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "hidden items-center gap-5 border-b border-border/60 px-3 pb-3 text-xs font-medium text-muted-foreground md:grid",
+                  PROJECT_LIST_COLUMNS,
+                )}
+              >
+                <span />
+                <span>Project</span>
+                <span>Stack</span>
+                <span className="w-4" />
+              </div>
+              <div className="divide-y divide-border/40 border-b border-border/40">
+                {filteredProjects.map((project) => (
+                  <ProjectListRow key={project.slug} project={project} />
+                ))}
+              </div>
+            </m.section>
+          ) : (
+            <m.section
+              key="grid"
+              aria-label="Projects grid"
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
+              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {filteredProjects.map((project, index) => (
+                <ProjectShowcaseCard
+                  key={project.slug}
+                  project={project}
+                  index={index}
+                  preload={index < 2}
+                />
+              ))}
+            </m.section>
+          )}
+        </AnimatePresence>
       )}
     </div>
   );

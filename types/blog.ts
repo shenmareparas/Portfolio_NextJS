@@ -53,6 +53,16 @@ interface BlogPostBrief {
   visuals: string;
 }
 
+export interface BlogFeaturedLink {
+  title: string;
+  description: string;
+  icon?: string;
+  href: string;
+  ctaLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -62,6 +72,7 @@ export interface BlogPost {
   tags: string[];
   draft?: boolean;
   featuredProjectSlug?: string;
+  featuredLink?: BlogFeaturedLink;
   header?: BlogHeaderConfig;
   brief?: BlogPostBrief;
   sections: BlogSection[];
@@ -69,5 +80,5 @@ export interface BlogPost {
 
 export type BlogPostSummary = Omit<
   BlogPost,
-  "sections" | "brief" | "featuredProjectSlug"
+  "sections" | "brief" | "featuredProjectSlug" | "featuredLink"
 >;

@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowDownWideNarrow, LayoutGrid, List, Search, X } from "lucide-react";
+import { ArrowDownWideNarrow, Search, X } from "lucide-react";
+import { ViewModeToggle } from "@/components/ui/view-mode-toggle";
 import { PROJECT_CATEGORIES } from "@/lib/project-filters";
 import { triggerMobileHaptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
@@ -88,48 +89,12 @@ export function ProjectsToolbar({
             </select>
           </div>
 
-          <div
-            role="group"
-            aria-label="Project layout view"
-            className="inline-flex h-10 items-center rounded-xl border border-border/70 bg-muted/40 p-1"
-          >
-            <button
-              type="button"
-              aria-pressed={viewMode === "grid"}
-              aria-label="Grid view"
-              onClick={() => {
-                triggerMobileHaptic("selection");
-                onViewModeChange("grid");
-              }}
-              className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                viewMode === "grid"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Grid</span>
-            </button>
-            <button
-              type="button"
-              aria-pressed={viewMode === "list"}
-              aria-label="List view"
-              onClick={() => {
-                triggerMobileHaptic("selection");
-                onViewModeChange("list");
-              }}
-              className={cn(
-                "inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                viewMode === "list"
-                  ? "bg-background text-foreground shadow-sm"
-                  : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              <List className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">List</span>
-            </button>
-          </div>
+          <ViewModeToggle
+            layoutId="projects-view-pill"
+            label="Project layout view"
+            value={viewMode}
+            onChange={onViewModeChange}
+          />
         </div>
       </div>
 

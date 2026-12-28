@@ -1,14 +1,17 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownWideNarrow, LayoutGrid, List, Search, X } from "lucide-react";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { ArrowDownWideNarrow, Search, X } from "lucide-react";
 import { BlogCard } from "@/components/blog/blog-card";
 import {
   BLOG_LIST_COLUMNS,
   BlogListRow,
 } from "@/components/blog/blog-list-row";
 import { Button } from "@/components/ui/button";
+import { ViewModeToggle } from "@/components/ui/view-mode-toggle";
 import { triggerMobileHaptic } from "@/lib/haptics";
+import { COPY_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { BlogPostSummary } from "@/types/blog";
 
@@ -61,6 +64,7 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [viewMode, setViewMode] = useState<BlogViewMode>("grid");
+  const reduce = Boolean(useReducedMotion());
 
   const tagEntries = useMemo(() => {
     const counts = new Map<string, number>();
@@ -205,48 +209,12 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
               </select>
             </div>
 
-            <div
-              role="group"
-              aria-label="Blog layout view"
-              className="inline-flex h-10 items-center rounded-xl border border-border/70 bg-muted/40 p-1"
-            >
-              <button
-                type="button"
-                aria-pressed={viewMode === "grid"}
-                aria-label="Grid view"
-                onClick={() => {
-                  triggerMobileHaptic("selection");
-                  setViewMode("grid");
-                }}
-                className={cn(
-                  "inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                  viewMode === "grid"
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">Grid</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === "list"}
-                aria-label="List view"
-                onClick={() => {
-                  triggerMobileHaptic("selection");
-                  setViewMode("list");
-                }}
-                className={cn(
-                  "inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                  viewMode === "list"
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                <List className="h-3.5 w-3.5" aria-hidden="true" />
-                <span className="hidden sm:inline">List</span>
-              </button>
-            </div>
+            <ViewModeToggle
+              layoutId="blog-view-pill"
+              label="Blog layout view"
+              value={viewMode}
+              onChange={setViewMode}
+            />
           </div>
         </div>
 
@@ -301,29 +269,48 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
             Reset filters
           </Button>
         </div>
-      ) : viewMode === "list" ? (
-        <section aria-label="Blog articles list">
-          <div
-            aria-hidden="true"
-            className={cn(
-              "hidden items-center gap-5 border-b border-border/60 px-3 pb-3 text-xs font-medium text-muted-foreground md:grid",
-              BLOG_LIST_COLUMNS,
-            )}
-          >
-            <span />
-            <span>Article</span>
-            <span>Topics</span>
-            <span className="text-right">Published</span>
-            <span className="w-4" />
-          </div>
-          <div className="divide-y divide-border/40 border-b border-border/40">
-            {filteredPosts.map((post) => (
-              <BlogListRow key={post.slug} post={post} />
-            ))}
-          </div>
-        </section>
       ) : (
-        <BlogGrid posts={filteredPosts} showFeatured={!hasActiveFilter} />
+        <AnimatePresence mode="wait" initial={false}>
+          {viewMode === "list" ? (
+            <m.section
+              key="list"
+              aria-label="Blog articles list"
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
+            >
+              <div
+                aria-hidden="true"
+                className={cn(
+                  "hidden items-center gap-5 border-b border-border/60 px-3 pb-3 text-xs font-medium text-muted-foreground md:grid",
+                  BLOG_LIST_COLUMNS,
+                )}
+              >
+                <span />
+                <span>Article</span>
+                <span>Topics</span>
+                <span className="text-right">Published</span>
+                <span className="w-4" />
+              </div>
+              <div className="divide-y divide-border/40 border-b border-border/40">
+                {filteredPosts.map((post) => (
+                  <BlogListRow key={post.slug} post={post} />
+                ))}
+              </div>
+            </m.section>
+          ) : (
+            <m.div
+              key="grid"
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? undefined : { opacity: 0, y: -6 }}
+              transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
+            >
+              <BlogGrid posts={filteredPosts} showFeatured={!hasActiveFilter} />
+            </m.div>
+          )}
+        </AnimatePresence>
       )}
     </div>
   );

@@ -190,6 +190,14 @@ const rawPosts: BlogPost[] = [
     publishedAt: "2026-12-20",
     readingTime: "4 min read",
     tags: ["Next.js", "Performance", "Accessibility"],
+    featuredLink: {
+      title: "Portfolio (Next.js)",
+      description:
+        "Open source portfolio built with Next.js 16, React 19, and Tailwind CSS.",
+      icon: "/logo.png",
+      href: "https://github.com/shenmareparas/Portfolio_NextJS",
+      ctaLabel: "GitHub",
+    },
     header: {
       shape: "horizon",
       colors: ["#4338ca", "#eef2ff", "#a5b4fc", "#6366f1"],
@@ -291,8 +299,8 @@ return (
               dark: "/blog/fast-accessible-nextjs-portfolio/lighthouse-mobile-dark.webp",
             },
             alt: "Mobile Lighthouse report showing 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO, 2/2 Agentic Browsing, 1.1s FCP, 1.1s LCP, 30ms TBT, 0 CLS, and 1.3s Speed Index.",
-            width: 2000,
-            height: 1577,
+            width: 1808,
+            height: 1386,
             caption:
               "Mobile Lighthouse: 100 across all four categories, 1.1 s LCP, 0 CLS.",
           },
@@ -303,8 +311,8 @@ return (
               dark: "/blog/fast-accessible-nextjs-portfolio/lighthouse-desktop-dark.webp",
             },
             alt: "Desktop Lighthouse report showing 100 Performance, 100 Accessibility, 100 Best Practices, 100 SEO, 2/2 Agentic Browsing, 0.3s FCP, 0.3s LCP, 20ms TBT, 0 CLS, and 0.6s Speed Index.",
-            width: 2000,
-            height: 1571,
+            width: 1808,
+            height: 1380,
             caption:
               "Desktop Lighthouse: 100 across all four categories, 0.3 s LCP, 0 CLS.",
           },

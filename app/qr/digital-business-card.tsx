@@ -31,7 +31,6 @@ export function DigitalBusinessCard() {
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
     return () => {
       if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
     };

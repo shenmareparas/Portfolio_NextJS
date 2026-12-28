@@ -221,7 +221,7 @@ export function mountBeams(
     const c = compositeProgram.uniforms;
     const tint = toLinear(s.color);
     const tone = 0.2126 * tint[0] + 0.7152 * tint[1] + 0.0722 * tint[2];
-    const shadeDepth = Math.min(1, 0.18 / Math.max(tone, 0.001));
+    const shadeDepth = Math.min(1, 0.06 / Math.max(tone, 0.001));
     const ink = tint.map((v) => Math.pow(Math.min(1, v * shadeDepth), 1 / 2.2));
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, canvas.width, canvas.height);

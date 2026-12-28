@@ -39,6 +39,7 @@ export function SmoothScrollProvider({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const prevPathnameRef = useRef(pathname);
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -53,6 +54,9 @@ export function SmoothScrollProvider({
       lerp: 0.1,
       smoothWheel: true,
       anchors: true,
+      // Let predominantly horizontal swipes fall through to browser back/forward navigation
+      virtualScroll: ({ deltaX, deltaY }) =>
+        Math.abs(deltaX) <= Math.abs(deltaY),
       prevent: (node) =>
         Boolean(
           node.closest(
@@ -69,6 +73,10 @@ export function SmoothScrollProvider({
   }, []);
 
   useEffect(() => {
+    // Only reset scroll on client-side route changes so browser refreshes restore position
+    if (prevPathnameRef.current === pathname) return;
+    prevPathnameRef.current = pathname;
+
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
     } else {

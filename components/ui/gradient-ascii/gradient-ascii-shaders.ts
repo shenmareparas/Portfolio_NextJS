@@ -294,7 +294,7 @@ vec4 glyphAt(vec2 px) {
   vec4 aux = texture(uAux, uv);
   vec3 visible = uLight > 0.5 ? field.rgb + (1.0 - field.a) : field.rgb;
   float luma = dot(visible, vec3(0.2126, 0.7152, 0.0722));
-  float value = uLight > 0.5 ? clamp((1.0 - luma) * 1.5, 0.0, 1.0) : luma;
+  float value = uLight > 0.5 ? clamp((1.0 - luma) * 1.25, 0.0, 1.0) : luma;
   float pick = hash12(cell + uSeedValue * 7.31);
   float level = hash12(cell * 1.73 + 4.1 + uSeedValue);
   float tick = floor(uGlyphTime * 9.0 + level * 9.0);
@@ -315,8 +315,9 @@ vec4 glyphAt(vec2 px) {
     vec3 light = field.rgb * 0.55 + vec3(0.03) * field.a;
     return vec4(light * alpha, 0.6 * field.a * alpha);
   }
-  vec3 ink = visible * 0.8;
-  return vec4(ink * alpha, alpha);
+  vec3 ink = mix(visible, vec3(1.0), 0.12) * 0.9;
+  float lightAlpha = alpha * 0.42;
+  return vec4(ink * lightAlpha, lightAlpha);
 }
 `;
 
@@ -363,8 +364,10 @@ void main() {
   if (uLight < 0.5) {
     color = base + glyph + halo;
   } else {
-    color = glyph + base * (1.0 - glyph.a);
-    color += halo * 0.6 * (1.0 - color.a);
+    vec3 softBase = mix(base.rgb, vec3(base.a), 0.28);
+    vec4 airyBase = vec4(softBase, base.a);
+    color = glyph + airyBase * (1.0 - glyph.a);
+    color += halo * 0.25 * (1.0 - color.a);
   }
   float grain = (hash12(gl_FragCoord.xy + uFrame * vec2(17.0, 59.0)) + hash12(gl_FragCoord.xy * 1.31 + uFrame * 7.0) - 1.0) * uGrain;
   float body = clamp(color.a, 0.0, 1.0);

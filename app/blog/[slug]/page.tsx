@@ -97,7 +97,12 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="xl:grid xl:grid-cols-[1fr_minmax(0,48rem)_1fr] xl:gap-10">
           <div className="hidden xl:block" aria-hidden="true" />
           <div className="mx-auto w-full max-w-3xl space-y-10">
-            {featuredProject && <BlogProjectCard project={featuredProject} />}
+            {(featuredProject || post.featuredLink) && (
+              <BlogProjectCard
+                project={featuredProject}
+                featuredLink={post.featuredLink}
+              />
+            )}
             {post.draft && post.brief && (
               <aside
                 aria-label="Draft brief"

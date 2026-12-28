@@ -22,20 +22,20 @@ function TestimonialBackground() {
       <div className="absolute inset-0">
         <Beams
           color="#ffffff"
-          backgroundColor={isLight ? "#f4f4f5" : "#0a0a0a"}
+          backgroundColor={isLight ? "#fafafa" : "#0a0a0a"}
           lightMode={isLight}
           beamWidth={140}
           rotation={30}
           speed={1}
-          glow={0.6}
-          brightness={1.6}
-          grain={isLight ? 0.25 : 0.35}
+          glow={isLight ? 0.45 : 0.6}
+          brightness={isLight ? 1.45 : 1.6}
+          grain={isLight ? 0.08 : 0.35}
         />
       </div>
       {/* Adaptive scrim keeps typography high-contrast in both light and dark themes */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#f4f4f5]/85 via-[#f4f4f5]/45 to-transparent dark:from-black/85 dark:via-black/45 dark:to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#fafafa]/90 via-[#fafafa]/50 to-transparent dark:from-black/85 dark:via-black/45 dark:to-transparent"
       />
     </>
   );
@@ -134,7 +134,7 @@ export function TestimonialCarousel({
           setIsPaused(false);
         }
       }}
-      className="relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-xl border border-border/60 bg-[#f4f4f5] touch-pan-y select-none dark:border-transparent dark:bg-[#0a0a0a] lg:min-h-[600px]"
+      className="relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-xl border border-border/80 bg-[#fafafa] touch-pan-y select-none dark:border-transparent dark:bg-[#0a0a0a] lg:min-h-[600px]"
     >
       <TestimonialBackground />
 
@@ -221,7 +221,7 @@ export function TestimonialCarousel({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 bg-white/70 text-foreground backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 hover:border-foreground/50 hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f4f5] dark:border-white/30 dark:bg-black/25 dark:text-white dark:hover:border-white/70 dark:hover:bg-white/15 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0a0a0a] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 bg-white/75 text-foreground backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 hover:border-foreground/50 hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafafa] dark:border-white/30 dark:bg-black/25 dark:text-white dark:hover:border-white/70 dark:hover:bg-white/15 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0a0a0a] cursor-pointer"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -229,7 +229,7 @@ export function TestimonialCarousel({
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 bg-white/70 text-foreground backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 hover:border-foreground/50 hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[#f4f4f5] dark:border-white/30 dark:bg-black/25 dark:text-white dark:hover:border-white/70 dark:hover:bg-white/15 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0a0a0a] cursor-pointer"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 bg-white/75 text-foreground backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 hover:border-foreground/50 hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-[#fafafa] dark:border-white/30 dark:bg-black/25 dark:text-white dark:hover:border-white/70 dark:hover:bg-white/15 dark:focus-visible:ring-white dark:focus-visible:ring-offset-[#0a0a0a] cursor-pointer"
                 >
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>

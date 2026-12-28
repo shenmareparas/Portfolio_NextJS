@@ -287,18 +287,20 @@ void main() {
   vec3 light = uColor * (radiance + bloom * uGlow) * uGain;
   light += mix(uColor, vec3(1.0), 0.7) * hot * hot * 0.12 * uGain;
   light *= uPresence;
-  vec3 color = toSrgb(acesFilmic(light));
-  color -= grainNoise(gl_FragCoord.xy) / 15.0 * uGrain;
-  color = max(color, 0.0);
+  vec3 raw = toSrgb(acesFilmic(light));
+  vec3 color = max(raw - grainNoise(gl_FragCoord.xy) / 15.0 * uGrain, 0.0);
 
   float edge = uFade * 0.5;
   float mask = feather(uv.x, edge) * feather(1.0 - uv.x, edge) * feather(uv.y, edge) * feather(1.0 - uv.y, edge);
   mask *= uOpacity;
   float dither = (random(gl_FragCoord.yx + 31.7) - 0.5) / 255.0;
 
-  float peak = max(color.r, max(color.g, color.b));
   if (uLightMode > 0.5) {
-    float alpha = clamp(peak * 0.9 + dither, 0.0, 1.0) * mask;
+    float lum = max(raw.r, max(raw.g, raw.b));
+    float softLum = smoothstep(0.03, 0.95, lum);
+    float sculpt = mix(softLum, lum, 0.35);
+    float microGrain = (grainNoise(gl_FragCoord.xy) - 0.5) * uGrain * 0.06;
+    float alpha = clamp(sculpt * 0.28 + microGrain + dither, 0.0, 1.0) * mask;
     outColor = vec4(uInk * alpha, alpha);
   } else {
     color = clamp(color + dither, 0.0, 1.0) * mask;
