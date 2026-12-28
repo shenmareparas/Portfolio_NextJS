@@ -5,7 +5,7 @@ export type MasonryAnimateFrom =
 
 export type MasonryHoverEffect = "zoom" | "lift" | "tilt" | "none";
 
-export type MasonryCaptionMode = "hover" | "always" | "none";
+export type MasonryCaptionMode = "hover" | "always" | "below" | "none";
 
 export interface MasonryItem {
   id: string | number;
@@ -139,6 +139,7 @@ export interface EngineState {
 
 export interface MasonryStyleProperties extends CSSProperties {
   "--masonry-radius"?: string;
+  "--masonry-gap"?: string;
 }
 
 export interface LightboxFrame {

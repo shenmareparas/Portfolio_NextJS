@@ -138,6 +138,9 @@ export function Masonry({
     orderedRef.current = ordered;
   }, [ordered]);
 
+  const captionMode = CAPTION_MODES.includes(captions) ? captions : "hover";
+  const isStacked = captionMode === "below" && columns === 1;
+
   const engine = useMasonryEngine({
     rootRef,
     nodesRef,
@@ -154,6 +157,7 @@ export function Masonry({
     gap: settings.gap,
     revealOnScroll,
     parallax,
+    stacked: isStacked,
   });
 
   const params = useMemo<MasonryParams>(
@@ -270,11 +274,15 @@ export function Masonry({
     [engine.ghostsRef],
   );
 
-  const captionMode = CAPTION_MODES.includes(captions) ? captions : "hover";
   const rootStyle: MasonryStyleProperties = {
     "--masonry-radius": `${Math.max(0, radius)}px`,
+    "--masonry-gap": `${Math.max(0, gap)}px`,
     ...style,
   };
+
+  const renderTiles = isStacked
+    ? ordered.map((item) => ({ item, id: keyOf(item), x: 0, y: 0, w: 0, h: 0 }))
+    : (engine.layout?.tiles ?? []);
 
   return (
     <ul
@@ -282,8 +290,9 @@ export function Masonry({
       className={["masonry", className].filter(Boolean).join(" ")}
       style={rootStyle}
       data-hover={settings.hoverEffect}
+      data-layout={isStacked ? "stack" : undefined}
     >
-      {(engine.layout?.tiles ?? []).map((tile, index) => (
+      {renderTiles.map((tile, index) => (
         <MasonryTileItem
           key={tile.id}
           tile={tile}
@@ -291,6 +300,7 @@ export function Masonry({
           lightbox={lightbox}
           hasClickHandler={Boolean(onItemClick)}
           captionMode={captionMode}
+          stacked={isStacked}
           onCardClick={handleCardClick}
           onPointerDown={startDrag}
           onEnter={handleEnter}

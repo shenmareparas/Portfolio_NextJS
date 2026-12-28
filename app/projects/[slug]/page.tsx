@@ -61,6 +61,7 @@ function ProjectMedia({ project }: { project: Project }) {
         images={images}
         title={project.title}
         itemMeta={project.galleryMeta}
+        captions="below"
       />
     );
   }

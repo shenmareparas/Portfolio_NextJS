@@ -184,6 +184,62 @@
   color: rgba(255, 255, 255, 0.88);
 }
 
+.masonry__caption[data-mode="below"] {
+  position: static;
+  padding: 10px 4px 0;
+  color: var(--foreground);
+  background: none;
+  text-align: center;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.masonry__caption[data-mode="below"] .masonry__title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+  color: var(--foreground);
+}
+
+.masonry__caption[data-mode="below"] .masonry__text {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.masonry[data-layout="stack"] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--masonry-gap, 24px);
+  height: auto;
+}
+
+.masonry[data-layout="stack"] .masonry__item {
+  position: relative;
+  width: 100%;
+  height: auto;
+  transform: none;
+}
+
+.masonry[data-layout="stack"] .masonry__card {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+.masonry[data-layout="stack"] .masonry__media {
+  height: auto;
+}
+
+.masonry[data-layout="stack"] .masonry__parallax {
+  position: static;
+}
+
+.masonry[data-layout="stack"] .masonry__image {
+  height: auto;
+}
+
 .masonry__ghost {
   position: absolute;
   top: 0;

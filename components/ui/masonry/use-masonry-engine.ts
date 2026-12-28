@@ -43,6 +43,7 @@ interface UseMasonryEngineArgs {
   gap: number;
   revealOnScroll: boolean;
   parallax: number;
+  stacked?: boolean;
 }
 
 export function useMasonryEngine({
@@ -61,6 +62,7 @@ export function useMasonryEngine({
   gap,
   revealOnScroll,
   parallax,
+  stacked = false,
 }: UseMasonryEngineArgs) {
   const engineRef = useRef<EngineState>({ raf: 0, last: 0, flush: 0 });
   const ghostsRef = useRef<Map<string, HTMLElement>>(new Map());
@@ -358,6 +360,7 @@ export function useMasonryEngine({
   }, [itemsKey, springsRef]);
 
   useIsoLayoutEffect(() => {
+    if (stacked) return;
     if (!layout) return;
     const root = rootRef.current;
     const instant = prefersReducedMotion();
@@ -421,7 +424,7 @@ export function useMasonryEngine({
   });
 
   useEffect(() => {
-    if (!layout) return undefined;
+    if (stacked || !layout) return undefined;
     const ids = layout.tiles.map((tile) => tile.id);
     const reveal = (id: string) => revealRef.current(id);
     if (!revealOnScroll || typeof IntersectionObserver === "undefined") {
@@ -444,7 +447,7 @@ export function useMasonryEngine({
       if (node && !springsRef.current.get(id)?.shown) observer.observe(node);
     });
     return () => observer.disconnect();
-  }, [layout, nodesRef, revealOnScroll, springsRef]);
+  }, [layout, nodesRef, revealOnScroll, springsRef, stacked]);
 
   useEffect(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];

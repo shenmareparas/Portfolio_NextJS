@@ -27,6 +27,7 @@ export const HOVER_EFFECTS: readonly MasonryHoverEffect[] = [
 export const CAPTION_MODES: readonly MasonryCaptionMode[] = [
   "hover",
   "always",
+  "below",
   "none",
 ];
 export const LIGHTBOX_EASE = "cubic-bezier(0.2, 0.9, 0.2, 1)";

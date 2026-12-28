@@ -14,6 +14,7 @@ interface MasonryTileItemProps {
   lightbox: boolean;
   hasClickHandler: boolean;
   captionMode: MasonryCaptionMode;
+  stacked?: boolean;
   onCardClick: (
     event: MouseEvent<HTMLElement>,
     item: MasonryItem,
@@ -34,6 +35,7 @@ export function MasonryTileItem({
   lightbox,
   hasClickHandler,
   captionMode,
+  stacked = false,
   onCardClick,
   onPointerDown,
   onEnter,
@@ -45,35 +47,49 @@ export function MasonryTileItem({
 }: MasonryTileItemProps) {
   const { item, id } = tile;
   const label = item.title || item.alt || undefined;
+  const hasCaption = Boolean(item.title || item.description);
+  const showOverlayCaption =
+    captionMode !== "none" && captionMode !== "below" && hasCaption;
+  const showBelowCaption = captionMode === "below" && hasCaption;
 
   const content = (
-    <span className="masonry__media" data-media="">
-      <span className="masonry__parallax" data-parallax="">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="masonry__image"
-          src={item.img}
-          alt={item.alt ?? item.title ?? ""}
-          draggable={false}
-          decoding="async"
-          ref={(image) => {
-            if (image?.complete && image.naturalWidth) {
-              onMarkLoaded(id);
-            }
-          }}
-          onLoad={() => onMarkLoaded(id)}
-          onError={() => onMarkLoaded(id)}
-        />
+    <>
+      <span className="masonry__media" data-media="">
+        <span className="masonry__parallax" data-parallax="">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="masonry__image"
+            src={item.img}
+            alt={item.alt ?? item.title ?? ""}
+            draggable={false}
+            decoding="async"
+            ref={(image) => {
+              if (image?.complete && image.naturalWidth) {
+                onMarkLoaded(id);
+              }
+            }}
+            onLoad={() => onMarkLoaded(id)}
+            onError={() => onMarkLoaded(id)}
+          />
+        </span>
+        {showOverlayCaption && (
+          <span className="masonry__caption" data-mode={captionMode}>
+            {item.title && <span className="masonry__title">{item.title}</span>}
+            {item.description && (
+              <span className="masonry__text">{item.description}</span>
+            )}
+          </span>
+        )}
       </span>
-      {captionMode !== "none" && (item.title || item.description) && (
-        <span className="masonry__caption" data-mode={captionMode}>
+      {showBelowCaption && (
+        <span className="masonry__caption" data-mode="below">
           {item.title && <span className="masonry__title">{item.title}</span>}
           {item.description && (
             <span className="masonry__text">{item.description}</span>
           )}
         </span>
       )}
-    </span>
+    </>
   );
 
   const pointerHandlers = {
@@ -92,7 +108,7 @@ export function MasonryTileItem({
     <li
       ref={(node) => registerNode(id, node)}
       className="masonry__item"
-      style={{ width: tile.w, height: tile.h }}
+      style={stacked ? undefined : { width: tile.w, height: tile.h }}
       data-id={id}
     >
       {!lightbox && item.url ? (

@@ -66,7 +66,7 @@ export function MasonryGallery({
         items={items}
         columns={1}
         columnWidth={240}
-        gap={12}
+        gap={captions === "below" ? 28 : 12}
         radius={12}
         animateFrom="bottom"
         revealOnScroll={false}
