@@ -30,14 +30,6 @@ import type {
   WarmTooltipStyle,
 } from "./warm-tooltip/types";
 
-export type {
-  WarmTooltipGroupHandle,
-  WarmTooltipGroupProps,
-  WarmTooltipProps,
-  WarmTooltipSide,
-  WarmTooltipSize,
-} from "./warm-tooltip/types";
-
 const HOLD_SLOP = 10;
 const SIZES: Record<WarmTooltipSize, { font: number; px: number; py: number }> =
   {
@@ -429,5 +421,3 @@ export function WarmTooltip({
     </WarmTooltipGroup>
   );
 }
-
-export default WarmTooltip;

@@ -11,9 +11,7 @@ export const HALF_SQRT_PI = Math.sqrt(Math.PI) / 2;
 export const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
-export const toCssLength = (
-  value: number | string | undefined,
-): string | undefined =>
+const toCssLength = (value: number | string | undefined): string | undefined =>
   typeof value === "number" ? `${value}px` : (value ?? undefined);
 
 export const erf = (x: number): number => {
@@ -34,13 +32,9 @@ export const easeInOut = (t: number): number =>
 
 export const easeOut = (t: number): number => 1 - Math.pow(1 - t, 3);
 
-export const smootherstep = (t: number): number =>
-  t * t * t * (t * (t * 6 - 15) + 10);
+const smootherstep = (t: number): number => t * t * t * (t * (t * 6 - 15) + 10);
 
-export const fadeMask = (
-  size: number,
-  vertical: boolean,
-): string | undefined => {
+const fadeMask = (size: number, vertical: boolean): string | undefined => {
   const span = clamp(size, 0, 0.5) * 100;
   if (span <= 0) return undefined;
   const stops: string[] = [];

@@ -3,13 +3,12 @@
 import { useCallback } from "react";
 import { useTheme } from "next-themes";
 import { profile } from "@/data/profile";
-import { useToast } from "@/hooks/use-toast";
+import { showToast } from "@/lib/toast-store";
 import { copyText } from "@/lib/clipboard";
 import { toggleThemeWithTransition } from "@/lib/theme-transition";
 
 export function useCommandPaletteActions() {
   const { resolvedTheme, setTheme } = useTheme();
-  const { toast } = useToast();
 
   const toggleTheme = useCallback(() => {
     void toggleThemeWithTransition(setTheme);
@@ -18,54 +17,54 @@ export function useCommandPaletteActions() {
   const copyEmail = useCallback(async () => {
     const ok = await copyText(profile.email);
     if (!ok) {
-      toast({
+      showToast({
         title: "Copy failed",
         description: `Reach me directly at ${profile.email}`,
         variant: "destructive",
       });
       return;
     }
-    toast({
+    showToast({
       title: "Email copied",
       description: `${profile.email} copied to clipboard.`,
       variant: "success",
     });
-  }, [toast]);
+  }, []);
 
   const copyPhone = useCallback(async () => {
     const ok = await copyText(profile.phone);
     if (!ok) {
-      toast({
+      showToast({
         title: "Copy failed",
         description: `Reach me directly at ${profile.phone}`,
         variant: "destructive",
       });
       return;
     }
-    toast({
+    showToast({
       title: "Phone number copied",
       description: `${profile.phone} copied to clipboard.`,
       variant: "success",
     });
-  }, [toast]);
+  }, []);
 
   const copyCurrentUrl = useCallback(async () => {
     const url = typeof window !== "undefined" ? window.location.href : "";
     const ok = url ? await copyText(url) : false;
     if (!ok) {
-      toast({
+      showToast({
         title: "Copy failed",
         description: "Unable to copy the current page link.",
         variant: "destructive",
       });
       return;
     }
-    toast({
+    showToast({
       title: "Link copied",
       description: "Current page URL copied to clipboard.",
       variant: "success",
     });
-  }, [toast]);
+  }, []);
 
   return {
     resolvedTheme,

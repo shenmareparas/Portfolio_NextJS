@@ -5,9 +5,6 @@ type SetTheme = (theme: ThemeMode) => void;
 
 interface ThemeTransitionRun {
   requested: ThemeMode;
-  cancelled: boolean;
-  transition?: ViewTransition;
-  animation?: Animation;
   done: Promise<void>;
 }
 
@@ -87,7 +84,6 @@ function clearTransitionState(): void {
 }
 
 async function runSingleTransition(
-  run: ThemeTransitionRun,
   nextTheme: ThemeMode,
   setTheme: SetTheme,
   originEl: HTMLElement | null,
@@ -124,55 +120,49 @@ async function runSingleTransition(
 
   let committed = false;
   const apply = () => {
-    if (run.cancelled) return;
     commit();
     committed = true;
   };
 
+  let animation: Animation | undefined;
   try {
-    run.transition = document.startViewTransition(apply);
-    const updateDone = run.transition.updateCallbackDone.catch(() => {});
-    const finished = run.transition.finished.catch(() => {});
+    const transition = document.startViewTransition(apply);
+    const updateDone = transition.updateCallbackDone.catch(() => {});
+    const finished = transition.finished.catch(() => {});
 
     try {
-      await run.transition.ready;
-      if (!run.cancelled) {
-        run.animation = root.animate(
-          {
-            clipPath: [
-              `circle(0% at ${origin})`,
-              `circle(${endRadiusPct}% at ${origin})`,
-            ],
-          },
-          {
-            duration: TRANSITION_DURATION_MS,
-            easing: TRANSITION_EASING,
-            fill: "forwards",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      }
+      await transition.ready;
+      animation = root.animate(
+        {
+          clipPath: [
+            `circle(0% at ${origin})`,
+            `circle(${endRadiusPct}% at ${origin})`,
+          ],
+        },
+        {
+          duration: TRANSITION_DURATION_MS,
+          easing: TRANSITION_EASING,
+          fill: "forwards",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
     } catch {
-      run.transition.skipTransition();
+      transition.skipTransition();
     }
 
     await updateDone;
     await finished;
 
-    if (!committed && !run.cancelled) {
+    if (!committed) {
       apply();
     }
   } catch {
-    if (!committed && !run.cancelled) {
+    if (!committed) {
       apply();
     }
   } finally {
-    run.animation?.cancel();
-    run.animation = undefined;
-    run.transition = undefined;
-    if (activeRun === run) {
-      clearTransitionState();
-    }
+    animation?.cancel();
+    clearTransitionState();
   }
 }
 
@@ -182,9 +172,9 @@ async function processQueue(
   originEl: HTMLElement | null,
 ): Promise<void> {
   try {
-    while (!run.cancelled && run.requested !== getCurrentTheme()) {
+    while (run.requested !== getCurrentTheme()) {
       const target = run.requested;
-      await runSingleTransition(run, target, setTheme, originEl);
+      await runSingleTransition(target, setTheme, originEl);
       if (run.requested === target) break;
     }
   } finally {
@@ -211,22 +201,10 @@ export function toggleThemeWithTransition(
   const resolvedOrigin = findOriginElement(originEl);
   const run: ThemeTransitionRun = {
     requested: nextTheme,
-    cancelled: false,
     done: Promise.resolve(),
   };
 
   activeRun = run;
   run.done = processQueue(run, setTheme, resolvedOrigin);
   return run.done;
-}
-
-export function cancelThemeTransition(): void {
-  if (!activeRun) return;
-  activeRun.cancelled = true;
-  activeRun.transition?.skipTransition();
-  activeRun.animation?.cancel();
-  activeRun = undefined;
-  if (typeof document !== "undefined") {
-    clearTransitionState();
-  }
 }

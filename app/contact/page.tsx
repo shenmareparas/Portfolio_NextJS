@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/contact-form";
 import { ContactQuickLinks } from "@/components/contact/contact-quick-links";
-import { ContactMosaicPanel } from "@/components/contact/contact-mosaic-panel";
+import { TestimonialCarousel } from "@/components/contact/testimonial-carousel";
 import { FadeIn } from "@/components/motion/fade-in";
 import { contactConfig } from "@/data/contact";
 import { testimonials } from "@/data/testimonials";
@@ -40,7 +40,7 @@ export default function ContactPage() {
           </section>
 
           <aside aria-label="Testimonials" className="flex lg:col-span-7">
-            <ContactMosaicPanel testimonials={testimonials} />
+            <TestimonialCarousel testimonials={testimonials} />
           </aside>
         </div>
       </FadeIn>

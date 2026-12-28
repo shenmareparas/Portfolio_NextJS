@@ -1,7 +1,7 @@
 export const DRAG_THRESHOLD = 5;
 export const SMOOTH_TAU = 0.25;
 export const GLIDE_TAU = 0.8;
-export const MAX_FLING = 3000;
+const MAX_FLING = 3000;
 
 export function parseMarqueeDuration(className?: string): number {
   const durationMatch =

@@ -147,11 +147,6 @@ export function CommandPaletteItemRow({
             <p className="truncate text-sm font-medium leading-snug text-foreground">
               {highlightMatch(item.title, query)}
             </p>
-            {item.meta && (
-              <span className="hidden shrink-0 text-[11px] text-muted-foreground sm:inline">
-                {item.meta}
-              </span>
-            )}
           </div>
           {item.subtitle && (
             <p className="truncate text-xs leading-snug text-muted-foreground">

@@ -1,50 +1,24 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Copy, Mail, Phone } from "lucide-react";
 import { WarmTooltip, WarmTooltipGroup } from "@/components/ui/warm-tooltip";
 import { HapticSlot } from "@/components/ui/haptic-slot";
 import { RenderedIcon } from "@/components/ui/rendered-icon";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-import { useToast } from "@/hooks/use-toast";
-import { copyText } from "@/lib/clipboard";
-import { COPY_EASE, CopyCheckmark } from "@/components/ui/copy-checkmark";
+import { useCopyFeedback } from "@/hooks/use-copy-feedback";
+import { COPY_EASE } from "@/lib/motion";
+import { CopyCheckmark } from "@/components/ui/copy-checkmark";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import { cn } from "@/lib/utils";
 
 export function ContactQuickLinks() {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { copied, copy } = useCopyFeedback();
   const reduceMotion = Boolean(useReducedMotion());
   const haptic = useMobileHaptics();
-  const { toast } = useToast();
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
-
-  const handleCopyEmail = useCallback(async () => {
-    const ok = await copyText(profile.email);
-    if (!ok) {
-      haptic.trigger("error");
-      toast({
-        title: "Copy failed",
-        description: `Reach me directly at ${profile.email}`,
-        variant: "destructive",
-      });
-      return;
-    }
-
-    haptic.trigger("success");
-    setCopied(true);
-
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setCopied(false), 2000);
-  }, [haptic, toast]);
+  const handleCopyEmail = () =>
+    copy(profile.email, `Reach me directly at ${profile.email}`);
 
   return (
     <div className="mt-8 flex flex-col gap-3.5 border-t border-border/60 pt-6">

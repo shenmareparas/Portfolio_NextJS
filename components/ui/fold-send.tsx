@@ -7,7 +7,7 @@ import "./fold-send.css";
 
 type FoldStage = "ready" | "fold" | "wait" | "fly" | "done" | "error";
 
-export interface FoldSendProps {
+interface FoldSendProps {
   onSend?: () => void | Promise<void>;
   onSuccess?: () => void;
   onError?: (reason: unknown) => void;
@@ -662,5 +662,3 @@ export function FoldSend({
     </m.button>
   );
 }
-
-export default FoldSend;

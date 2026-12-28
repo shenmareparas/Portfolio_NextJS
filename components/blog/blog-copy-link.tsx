@@ -1,49 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Link2 } from "lucide-react";
-import { COPY_EASE, CopyCheckmark } from "@/components/ui/copy-checkmark";
-import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-import { copyText } from "@/lib/clipboard";
+import { COPY_EASE } from "@/lib/motion";
+import { CopyCheckmark } from "@/components/ui/copy-checkmark";
+import { useCopyFeedback } from "@/hooks/use-copy-feedback";
 import { cn } from "@/lib/utils";
-
-const COPY_RESET_MS = 2000;
 
 interface BlogCopyLinkProps {
   path: string;
 }
 
 export function BlogCopyLink({ path }: BlogCopyLinkProps) {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { copied, copy } = useCopyFeedback({ feedback: "selection" });
   const reduceMotion = Boolean(useReducedMotion());
-  const { trigger } = useMobileHaptics();
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopy = async () => {
-    const url =
-      typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
-    const ok = await copyText(url);
-    if (!ok) return;
-
-    trigger("selection");
-    setCopied(true);
-    if (timerRef.current !== null) {
-      clearTimeout(timerRef.current);
-    }
-    timerRef.current = setTimeout(() => {
-      setCopied(false);
-      timerRef.current = null;
-    }, COPY_RESET_MS);
-  };
+  const handleCopy = () => copy(`${window.location.origin}${path}`);
 
   return (
     <button

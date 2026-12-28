@@ -7,7 +7,7 @@ import {
   ProjectLinks,
   ProjectNavigation,
 } from "@/components/projects/project-detail-parts";
-import { getProjectAccentColors, isSvgAsset } from "@/lib/project-filters";
+import { getProjectStyles } from "./project-styles";
 import type { Project } from "@/types/project";
 
 interface ProjectDetailSidebarProps {
@@ -21,19 +21,7 @@ export function ProjectDetailSidebar({
   prevProject,
   nextProject,
 }: ProjectDetailSidebarProps) {
-  const { light: accentLight, dark: accentDark } = getProjectAccentColors(
-    project.accentColor,
-  );
-  const logoIsSvg = isSvgAsset(project.logo);
-
-  const badgeStyle = project.accentColor
-    ? ({
-        "--accent-light": accentLight,
-        "--accent-dark": accentDark,
-        "--accent-light-bg": `${accentLight}14`,
-        "--accent-dark-bg": `${accentDark}1f`,
-      } as React.CSSProperties)
-    : undefined;
+  const { logoIsSvg, badgeStyle } = getProjectStyles(project);
 
   return (
     <div className="flex flex-col gap-6 xl:sticky xl:top-24 xl:h-[calc(100dvh-7.5rem)] xl:justify-between xl:gap-4 xl:self-start xl:pr-10">

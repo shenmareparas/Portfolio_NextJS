@@ -1,7 +1,8 @@
 "use client";
 
+import { useHydrated } from "@/hooks/use-hydrated";
+import { formatCalendarDate } from "@/lib/calendar-date";
 import dynamic from "next/dynamic";
-import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { m } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
@@ -19,38 +20,17 @@ const GradientASCII = dynamic(
   { ssr: false },
 );
 
-const emptySubscribe = () => () => {};
-
-function useMounted() {
-  return useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false,
-  );
-}
-
-function formatDate(isoDate: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  }).format(new Date(`${isoDate}T00:00:00Z`));
-}
-
-interface BlogPostHeaderProps {
-  post: BlogPostSummary;
-}
-
-export function BlogPostHeader({ post }: BlogPostHeaderProps) {
-  const mounted = useMounted();
+function BlogHeroBackground({
+  header,
+  shouldAnimate,
+}: {
+  header: BlogPostSummary["header"];
+  shouldAnimate: boolean;
+}) {
   const { resolvedTheme } = useTheme();
-  const { previousPath } = useNavigation();
-  const isLight = mounted && resolvedTheme === "light";
-  // Keep initial SSR load visible immediately for LCP; animate smoothly on client navigation
-  const shouldAnimate = previousPath !== null;
-
+  const isLight = useHydrated() && resolvedTheme === "light";
   return (
-    <header className="relative w-full min-h-svh flex flex-col justify-between overflow-hidden bg-background">
+    <>
       <m.div
         initial={shouldAnimate ? { opacity: 0, scale: 1.03 } : false}
         animate={{ opacity: 1, scale: 1 }}
@@ -61,10 +41,10 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
         aria-hidden="true"
       >
         <GradientASCII
-          shape={post.header?.shape ?? "horizon"}
-          colors={post.header?.colors}
-          characters={post.header?.characters}
-          variation={post.header?.variation ?? 0}
+          shape={header?.shape ?? "horizon"}
+          colors={header?.colors}
+          characters={header?.characters}
+          variation={header?.variation ?? 0}
           lightMode={isLight}
           cellSize={18}
           density={0.8}
@@ -80,13 +60,27 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
           clickEffect="wave"
         />
       </m.div>
-
       {/* Smooth bottom fade into page background + contrast scrim for WCAG AA */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/50 via-background/30 to-background"
       />
+    </>
+  );
+}
 
+interface BlogPostHeaderProps {
+  post: BlogPostSummary;
+}
+
+export function BlogPostHeader({ post }: BlogPostHeaderProps) {
+  const { previousPath } = useNavigation();
+  // Keep initial SSR load visible immediately for LCP; animate smoothly on client navigation
+  const shouldAnimate = previousPath !== null;
+
+  return (
+    <header className="relative w-full min-h-svh flex flex-col justify-between overflow-hidden bg-background">
+      <BlogHeroBackground header={post.header} shouldAnimate={shouldAnimate} />
       <div aria-hidden="true" className="pt-24" />
 
       <div className="relative z-10 container mx-auto max-w-3xl px-4 py-12 flex flex-col gap-5">
@@ -124,7 +118,7 @@ export function BlogPostHeader({ post }: BlogPostHeaderProps) {
           className="flex flex-wrap items-center gap-2 text-sm text-foreground/85"
         >
           <time dateTime={post.publishedAt}>
-            {formatDate(post.publishedAt)}
+            {formatCalendarDate(post.publishedAt, "long")}
           </time>
           <span aria-hidden="true">•</span>
           <span>{post.readingTime}</span>

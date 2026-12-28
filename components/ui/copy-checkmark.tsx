@@ -3,7 +3,7 @@
 import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-export const COPY_EASE = [0.22, 1, 0.36, 1] as const;
+import { COPY_EASE } from "@/lib/motion";
 
 interface CopyCheckmarkProps {
   className?: string;

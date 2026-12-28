@@ -76,13 +76,3 @@ export function useIsMac(): boolean {
 export function useIsMobile(): boolean {
   return useSyncExternalStore(subscribe, getMobileSnapshot, getServerSnapshot);
 }
-
-/**
- * Returns true if the environment is Windows / PC desktop (default for the mass audience).
- * Defaults to true on SSR so that Ctrl+K is rendered immediately in the server HTML.
- */
-export function useIsWindows(): boolean {
-  const isMac = useIsMac();
-  const isMobile = useIsMobile();
-  return !isMac && !isMobile;
-}

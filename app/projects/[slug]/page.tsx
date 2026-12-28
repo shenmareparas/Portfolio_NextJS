@@ -1,18 +1,14 @@
-import dynamic from "next/dynamic";
+import {
+  CoverflowCarousel,
+  MasonryGallery,
+} from "@/components/ui/lazy-galleries";
 import { notFound } from "next/navigation";
 import { FadeIn } from "@/components/motion/fade-in";
 import { ProjectNavigation } from "@/components/projects/project-detail-parts";
 import { ProjectDetailSidebar } from "@/components/projects/project-detail-sidebar";
-import { projects as projectsData } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
 import { Project } from "@/types/project";
-
-const CoverflowCarousel = dynamic(() =>
-  import("@/components/ui/coverflow-carousel").then((m) => m.CoverflowCarousel),
-);
-const MasonryGallery = dynamic(() =>
-  import("@/components/ui/masonry-gallery").then((m) => m.MasonryGallery),
-);
 
 interface ProjectPageProps {
   params: Promise<{
@@ -21,14 +17,14 @@ interface ProjectPageProps {
 }
 
 export async function generateStaticParams() {
-  return projectsData.map((project) => ({
+  return projects.map((project) => ({
     slug: project.slug,
   }));
 }
 
 export async function generateMetadata({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = projectsData.find((p) => p.slug === slug);
+  const project = projects.find((p) => p.slug === slug);
 
   if (!project) {
     return {
@@ -77,15 +73,11 @@ function ProjectMedia({ project }: { project: Project }) {
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
   const { slug } = await params;
-  const project = projectsData.find((p) => p.slug === slug);
-
-  if (!project) {
-    notFound();
-  }
-
-  const currentIndex = projectsData.findIndex((p) => p.slug === slug);
-  const prevProject = projectsData[currentIndex - 1];
-  const nextProject = projectsData[currentIndex + 1];
+  const currentIndex = projects.findIndex((project) => project.slug === slug);
+  const project = projects[currentIndex];
+  if (!project) notFound();
+  const prevProject = projects[currentIndex - 1];
+  const nextProject = projects[currentIndex + 1];
 
   return (
     <div className="container mx-auto px-4 pt-8 pb-36 md:pb-12 xl:pt-0 xl:pb-0 xl:min-h-[calc(100dvh-6rem)] xl:flex xl:flex-col">

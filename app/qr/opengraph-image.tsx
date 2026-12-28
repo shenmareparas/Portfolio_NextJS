@@ -1,8 +1,4 @@
-import {
-  createOgResponse,
-  OG_CONTENT_TYPE,
-  OG_SIZE,
-} from "@/components/og/og-card";
+import { createOgResponse, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-response";
 import { SectionOgCard } from "@/components/og/og-layouts";
 import { profile } from "@/data/profile";
 
@@ -17,8 +13,6 @@ export default async function Image() {
       title: profile.fullName,
       description: profile.title,
       accentPrimary: "#10b981",
-      accentSecondary: "#3b82f6",
-      badges: ["@parasshenmare", "QR Connect"],
       showPortrait: true,
       footerRight: profile.email,
     }),

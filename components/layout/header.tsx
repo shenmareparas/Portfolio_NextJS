@@ -13,8 +13,8 @@ import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Search } from "lucide-react";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
 import { WarmTooltip } from "@/components/ui/warm-tooltip";
-import { useKeyboard } from "@/components/providers/keyboard-provider";
-import { useIsMac, useIsMobile } from "@/hooks/use-is-windows";
+import { useOpenCommandPalette } from "@/components/providers/keyboard-provider";
+import { useIsMac, useIsMobile } from "@/hooks/use-device-platform";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { cn } from "@/lib/utils";
@@ -60,7 +60,7 @@ export function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const haptic = useMobileHaptics();
-  const { openCommandPalette } = useKeyboard();
+  const openCommandPalette = useOpenCommandPalette();
   const isMac = useIsMac();
   const isMobile = useIsMobile();
   const isMobileViewport = useSyncExternalStore(
@@ -172,16 +172,16 @@ export function Header() {
             >
               <m.li
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 rounded-full bg-secondary"
+                className="pointer-events-none absolute inset-y-0 left-0 w-[80px] origin-left rounded-full bg-secondary"
                 initial={false}
                 animate={{
                   x: pill.x,
-                  width: pill.width,
+                  scaleX: pill.width / 80,
                   opacity: pill.visible ? 1 : 0,
                 }}
                 transition={{
                   x: pillTransition,
-                  width: pillTransition,
+                  scaleX: pillTransition,
                   opacity: { duration: prefersReducedMotion ? 0 : 0.18 },
                 }}
               />

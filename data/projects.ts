@@ -1,4 +1,4 @@
-import { Project } from "@/types/project";
+import type { Project, ProjectIndexItem } from "@/types/project";
 
 export const projects: Project[] = [
   {
@@ -723,3 +723,21 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+function toProjectIndexItem({
+  slug,
+  title,
+  description,
+  tags,
+  image,
+  logo,
+  accentColor,
+}: Project): ProjectIndexItem {
+  return { slug, title, description, tags, image, logo, accentColor };
+}
+
+export const projectIndex = projects.map(toProjectIndexItem);
+const featured = projects.filter((project) => project.featured);
+export const featuredProjects = (featured.length ? featured : projects)
+  .slice(0, 3)
+  .map(toProjectIndexItem);

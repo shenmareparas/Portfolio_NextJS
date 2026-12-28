@@ -1,6 +1,8 @@
 export type CarouselState = {
   active: number;
-  isPaused: boolean;
+  isHovered: boolean;
+  hasFocus: boolean;
+  isHidden: boolean;
   isUserPaused: boolean;
   isDragging: boolean;
   dragOffset: number;
@@ -8,9 +10,13 @@ export type CarouselState = {
   interactionPause: boolean;
 };
 
-export type CarouselAction =
+type CarouselAction =
   | { type: "SET_ACTIVE"; payload: number; total: number }
-  | { type: "SET_PAUSED"; payload: boolean }
+  | {
+      type: "SET_PAUSED";
+      reason: "isHovered" | "hasFocus" | "isHidden";
+      payload: boolean;
+    }
   | { type: "TOGGLE_USER_PAUSED" }
   | { type: "SET_DRAGGING"; payload: boolean }
   | { type: "SET_DRAG_OFFSET"; payload: number }
@@ -19,6 +25,23 @@ export type CarouselAction =
   | { type: "NEXT_SLIDE"; total: number }
   | { type: "PREV_SLIDE"; total: number }
   | { type: "SNAP_SLIDE"; delta: number; total: number };
+
+export function shouldAutoAdvance(
+  state: CarouselState,
+  total: number,
+  reducedMotion: boolean,
+) {
+  return (
+    total > 1 &&
+    !reducedMotion &&
+    !state.isUserPaused &&
+    !state.isHovered &&
+    !state.hasFocus &&
+    !state.isHidden &&
+    !state.isDragging &&
+    !state.interactionPause
+  );
+}
 
 export function wrapIndex(index: number, total: number): number {
   if (total <= 0) return 0;
@@ -37,7 +60,7 @@ export function carouselReducer(
         dragOffset: 0,
       };
     case "SET_PAUSED":
-      return { ...state, isPaused: action.payload };
+      return { ...state, [action.reason]: action.payload };
     case "TOGGLE_USER_PAUSED":
       return { ...state, isUserPaused: !state.isUserPaused };
     case "SET_DRAGGING":

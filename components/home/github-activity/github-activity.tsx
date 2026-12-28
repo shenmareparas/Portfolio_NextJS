@@ -2,7 +2,7 @@
 
 import { useEffect, useReducer, useRef } from "react";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
-import { socials } from "@/data/socials";
+import { githubProfile } from "@/data/github-profile";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import type { GithubContributionData } from "@/types/github";
 import { ContributionCanvas } from "./contribution-canvas";
@@ -47,22 +47,11 @@ function reducer(state: ActivityState, action: ActivityAction): ActivityState {
   }
 }
 
-function getGithubFallback(): { username: string; profileUrl: string } {
-  const entry = socials.find((s) => s.name === "GitHub");
-  const profileUrl = entry?.href ?? "https://github.com/shenmareparas";
-  const username =
-    entry?.handle?.replace(/^@/, "").trim() ||
-    profileUrl.split("/").filter(Boolean).pop() ||
-    "shenmareparas";
-  return { username, profileUrl };
-}
-
 export function GitHubActivity() {
   const [state, dispatch] = useReducer(reducer, INITIAL_STATE);
   const sectionRef = useRef<HTMLElement>(null);
-  const hasTriggeredRef = useRef(false);
+
   const haptics = useMobileHaptics();
-  const fallback = getGithubFallback();
 
   useEffect(() => {
     const node = sectionRef.current;
@@ -71,8 +60,7 @@ export function GitHubActivity() {
     let controller: AbortController | null = null;
 
     const load = () => {
-      if (hasTriggeredRef.current) return;
-      hasTriggeredRef.current = true;
+      if (controller) return;
       dispatch({ type: "START_LOADING" });
 
       controller = new AbortController();
@@ -163,13 +151,13 @@ export function GitHubActivity() {
               Live contribution data is temporarily unavailable.
             </p>
             <a
-              href={fallback.profileUrl}
+              href={githubProfile.profileUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => haptics.trigger("light")}
               className="group inline-flex items-center gap-1.5 rounded-full bg-muted px-4 py-2 text-sm font-medium text-foreground hover:bg-muted/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary no-underline"
             >
-              <span>View @{fallback.username} on GitHub</span>
+              <span>View @{githubProfile.username} on GitHub</span>
               <ArrowUpRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 aria-hidden="true"

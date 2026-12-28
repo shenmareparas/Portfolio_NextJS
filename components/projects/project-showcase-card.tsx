@@ -7,9 +7,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { useNavigation } from "@/components/providers/navigation-provider";
-import { getProjectAccentColors, isSvgAsset } from "@/lib/project-filters";
+import { getProjectStyles } from "./project-styles";
 import { triggerMobileHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
 import type { ProjectIndexItem } from "@/types/project";
 
 const MAX_VISIBLE_TAGS = 4;
@@ -17,45 +16,20 @@ const MAX_VISIBLE_TAGS = 4;
 interface ProjectShowcaseCardProps {
   project: ProjectIndexItem;
   index: number;
-  disabled?: boolean;
-  priority?: boolean;
-}
-
-function getShouldAnimateCard(previousPath: string | null): boolean {
-  if (previousPath === null) return false;
-  return !(
-    previousPath.startsWith("/projects/") && previousPath !== "/projects"
-  );
+  preload?: boolean;
 }
 
 export function ProjectShowcaseCard({
   project,
   index,
-  disabled = false,
-  priority = false,
+  preload = false,
 }: ProjectShowcaseCardProps) {
   const { previousPath } = useNavigation();
-  const shouldAnimate = getShouldAnimateCard(previousPath);
-  const { light: accentLight, dark: accentDark } = getProjectAccentColors(
-    project.accentColor,
-  );
+  const shouldAnimate =
+    previousPath !== null && !previousPath.startsWith("/projects/");
+  const { logoIsSvg, badgeStyle, accentStyle } = getProjectStyles(project);
   const visibleTags = project.tags.slice(0, MAX_VISIBLE_TAGS);
   const overflowCount = Math.max(0, project.tags.length - MAX_VISIBLE_TAGS);
-  const logoIsSvg = isSvgAsset(project.logo);
-
-  const cardStyle = {
-    "--project-accent": accentLight,
-    "--project-accent-dark": accentDark,
-  } as React.CSSProperties;
-
-  const badgeStyle = project.accentColor
-    ? ({
-        "--accent-light": accentLight,
-        "--accent-dark": accentDark,
-        "--accent-light-bg": `${accentLight}14`,
-        "--accent-dark-bg": `${accentDark}1f`,
-      } as React.CSSProperties)
-    : undefined;
 
   return (
     <m.article
@@ -67,23 +41,12 @@ export function ProjectShowcaseCard({
         delay: shouldAnimate ? Math.min(index * 0.05, 0.25) : 0,
         y: { duration: 0.2 },
       }}
-      whileHover={
-        !disabled
-          ? {
-              y: -4,
-              transition: { duration: 0.2 },
-            }
-          : undefined
-      }
-      className={cn("h-full", !disabled && "group")}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      className="h-full group"
     >
       <Card
-        style={cardStyle}
-        className={cn(
-          "relative flex h-full flex-col overflow-hidden rounded-xl border-border/50 bg-card shadow-sm transition-shadow duration-300",
-          !disabled &&
-            "hover:shadow-lg dark:hover:shadow-2xl group-focus-within:shadow-lg dark:group-focus-within:shadow-2xl",
-        )}
+        style={accentStyle}
+        className="relative flex h-full flex-col overflow-hidden rounded-xl border-border/50 bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg dark:hover:shadow-2xl group-focus-within:shadow-lg dark:group-focus-within:shadow-2xl"
       >
         {/* Dynamic accent border glow */}
         <div
@@ -107,13 +70,10 @@ export function ProjectShowcaseCard({
             src={project.image}
             alt={`${project.title} — ${project.description}`}
             fill
-            priority={priority}
-            loading={priority ? undefined : "lazy"}
+            preload={preload}
+            loading={preload ? undefined : "lazy"}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={cn(
-              "object-cover transition-transform duration-500",
-              !disabled && "group-hover:scale-105 group-focus-within:scale-105",
-            )}
+            className="object-cover transition-transform duration-500 group-hover:scale-105 group-focus-within:scale-105"
           />
 
           {/* Subtle gradient scrim for logo badge contrast */}

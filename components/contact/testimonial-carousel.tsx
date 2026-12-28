@@ -1,12 +1,7 @@
 "use client";
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTheme } from "next-themes";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
@@ -19,33 +14,51 @@ const Beams = dynamic(
   { ssr: false },
 );
 
-const subscribe = () => () => {};
-const getSnapshot = () => true;
-const getServerSnapshot = () => false;
+function TestimonialBackground() {
+  const { resolvedTheme } = useTheme();
+  const isLight = useHydrated() && resolvedTheme === "light";
+  return (
+    <>
+      <div className="absolute inset-0">
+        <Beams
+          color="#ffffff"
+          backgroundColor={isLight ? "#f4f4f5" : "#0a0a0a"}
+          lightMode={isLight}
+          beamWidth={140}
+          rotation={30}
+          speed={1}
+          glow={0.6}
+          brightness={1.6}
+          grain={isLight ? 0.25 : 0.35}
+        />
+      </div>
+      {/* Adaptive scrim keeps typography high-contrast in both light and dark themes */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#f4f4f5]/85 via-[#f4f4f5]/45 to-transparent dark:from-black/85 dark:via-black/45 dark:to-transparent"
+      />
+    </>
+  );
+}
 
-interface ContactMosaicPanelProps {
+interface TestimonialCarouselProps {
   testimonials: Testimonial[];
 }
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const SWIPE_THRESHOLD = 48;
 
-export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
+export function TestimonialCarousel({
+  testimonials,
+}: TestimonialCarouselProps) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [isPaused, setIsPaused] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
-  const { resolvedTheme } = useTheme();
-  const mounted = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot,
-  );
   const reduce = Boolean(useReducedMotion());
   const haptic = useMobileHaptics();
 
-  const isLight = mounted && resolvedTheme === "light";
   const total = testimonials.length;
   const active = total > 0 ? testimonials[index % total] : null;
   const stars = active?.stars ?? 5;
@@ -123,25 +136,7 @@ export function ContactMosaicPanel({ testimonials }: ContactMosaicPanelProps) {
       }}
       className="relative flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-xl border border-border/60 bg-[#f4f4f5] touch-pan-y select-none dark:border-transparent dark:bg-[#0a0a0a] lg:min-h-[600px]"
     >
-      <div className="absolute inset-0">
-        <Beams
-          color="#ffffff"
-          backgroundColor={isLight ? "#f4f4f5" : "#0a0a0a"}
-          lightMode={isLight}
-          beamWidth={140}
-          rotation={30}
-          speed={1}
-          glow={0.6}
-          brightness={1.6}
-          grain={isLight ? 0.25 : 0.35}
-        />
-      </div>
-
-      {/* Adaptive scrim keeps typography high-contrast in both light and dark themes */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-[#f4f4f5]/85 via-[#f4f4f5]/45 to-transparent dark:from-black/85 dark:via-black/45 dark:to-transparent"
-      />
+      <TestimonialBackground />
 
       <div className="relative z-10 flex flex-col gap-5 p-6 sm:p-8 lg:p-10">
         <div

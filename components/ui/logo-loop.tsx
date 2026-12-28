@@ -1,6 +1,6 @@
 "use client";
 
-import React, {
+import {
   memo,
   useEffect,
   useLayoutEffect,
@@ -19,7 +19,7 @@ import { createEngine } from "./logo-loop/engine";
 import { LogoLoopItem } from "./logo-loop/logo-loop-item";
 import type { LogoItem, LogoLoopProps, EngineConfig } from "./logo-loop/types";
 
-export type { LogoItem, LogoLoopProps };
+export type { LogoItem };
 
 const useIsomorphicLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -223,5 +223,3 @@ export const LogoLoop = memo(
 );
 
 LogoLoop.displayName = "LogoLoop";
-
-export default LogoLoop;

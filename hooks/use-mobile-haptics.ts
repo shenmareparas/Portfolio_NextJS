@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useSyncExternalStore,
+} from "react";
 import type {
   HapticInput,
   TriggerOptions,
@@ -63,9 +69,9 @@ export function useMobileHaptics(webHapticsOptions?: WebHapticsOptions) {
     );
   }, [hasCustomOptions]);
 
-  return {
-    trigger,
-    cancel,
-    isSupported: isMobileHapticSupported(),
-  };
+  const isSupported = isMobileHapticSupported();
+  return useMemo(
+    () => ({ trigger, cancel, isSupported }),
+    [trigger, cancel, isSupported],
+  );
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { getProjectAccentColors, isSvgAsset } from "@/lib/project-filters";
+import { getProjectStyles } from "./project-styles";
 import { triggerMobileHaptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 import type { ProjectIndexItem } from "@/types/project";
@@ -17,29 +17,12 @@ interface ProjectListRowProps {
 }
 
 export function ProjectListRow({ project }: ProjectListRowProps) {
-  const { light: accentLight, dark: accentDark } = getProjectAccentColors(
-    project.accentColor,
-  );
-  const logoIsSvg = isSvgAsset(project.logo);
+  const { logoIsSvg, badgeStyle, accentStyle } = getProjectStyles(project);
   const visibleTags = project.tags.slice(0, 3);
   const overflowCount = Math.max(0, project.tags.length - 3);
 
-  const rowStyle = {
-    "--project-accent": accentLight,
-    "--project-accent-dark": accentDark,
-  } as React.CSSProperties;
-
-  const badgeStyle = project.accentColor
-    ? ({
-        "--accent-light": accentLight,
-        "--accent-dark": accentDark,
-        "--accent-light-bg": `${accentLight}14`,
-        "--accent-dark-bg": `${accentDark}1f`,
-      } as React.CSSProperties)
-    : undefined;
-
   return (
-    <article id={project.slug} style={rowStyle} className="group relative">
+    <article id={project.slug} style={accentStyle} className="group relative">
       {/* Flush left accent bar on hover/focus */}
       <div
         aria-hidden="true"

@@ -1,7 +1,7 @@
 import { LucideIcon } from "lucide-react";
 import type { SimpleIcon } from "simple-icons";
 
-export interface Skill {
+interface Skill {
   name: string;
   icon?: LucideIcon | React.ComponentType<{ className?: string }> | SimpleIcon;
 }

@@ -22,11 +22,9 @@ import {
 } from "lucide-react";
 import { siGoogleplay, siX } from "simple-icons/icons";
 import { SimpleIconComponent } from "@/components/ui/simple-icon";
-import { projects } from "@/data/projects";
-import { posts } from "@/data/posts";
+import type { CommandPaletteProps, PaletteItem } from "./types";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
-import { PaletteItem } from "./types";
 
 function GooglePlayIcon({ className }: { className?: string }) {
   return <SimpleIconComponent icon={siGoogleplay} className={className} />;
@@ -37,6 +35,7 @@ function XIcon({ className }: { className?: string }) {
 }
 
 interface PaletteItemsConfig {
+  index: CommandPaletteProps["index"];
   router: ReturnType<typeof useRouter>;
   resolvedTheme: string | undefined;
   toggleTheme: () => void;
@@ -47,6 +46,7 @@ interface PaletteItemsConfig {
 }
 
 export function useCommandPaletteItems({
+  index,
   router,
   resolvedTheme,
   toggleTheme,
@@ -56,6 +56,7 @@ export function useCommandPaletteItems({
   onOpenShortcuts,
 }: PaletteItemsConfig): PaletteItem[] {
   return useMemo(() => {
+    const { projects = [], posts = [] } = index ?? {};
     const isDark = resolvedTheme === "dark";
     const playStore = socials.find((s) => s.name === "Play Store");
     const xSocial = socials.find((s) => s.name.startsWith("X"));
@@ -155,7 +156,7 @@ export function useCommandPaletteItems({
       title: post.title,
       subtitle: post.description,
       icon: FileText,
-      gradientColors: post.header?.colors,
+      gradientColors: post.colors,
       badge: post.draft ? "Draft" : post.readingTime,
       actionLabel: "Open",
       keywords: ["blog", "post", "article", "read", ...post.tags],
@@ -320,6 +321,7 @@ export function useCommandPaletteItems({
 
     return [...navItems, ...projectItems, ...blogItems, ...actionItems];
   }, [
+    index,
     resolvedTheme,
     router,
     toggleTheme,

@@ -1,49 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowRight, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/data/config";
-import { useToast } from "@/hooks/use-toast";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-import { COPY_EASE, CopyCheckmark } from "@/components/ui/copy-checkmark";
-import { copyText } from "@/lib/clipboard";
+import { COPY_EASE } from "@/lib/motion";
+import { CopyCheckmark } from "@/components/ui/copy-checkmark";
+import { useCopyFeedback } from "@/hooks/use-copy-feedback";
 import { cn } from "@/lib/utils";
 
 export function FooterCta() {
-  const [copied, setCopied] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { copied, copy } = useCopyFeedback({ resetMs: 2200 });
   const reduceMotion = Boolean(useReducedMotion());
-  const { toast } = useToast();
   const haptic = useMobileHaptics();
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-    };
-  }, []);
-
-  const handleCopyEmail = useCallback(async () => {
-    const ok = await copyText(profile.email);
-    if (!ok) {
-      haptic.trigger("error");
-      toast({
-        title: "Copy failed",
-        description: `Reach me directly at ${profile.email}`,
-        variant: "destructive",
-      });
-      return;
-    }
-
-    haptic.trigger("success");
-    setCopied(true);
-
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setCopied(false), 2200);
-  }, [haptic, toast]);
+  const handleCopyEmail = () =>
+    copy(profile.email, `Reach me directly at ${profile.email}`);
 
   return (
     <div className="flex flex-col gap-8 border-b border-border/50 pb-12 lg:flex-row lg:items-end lg:justify-between lg:pb-14">
@@ -96,61 +70,46 @@ export function FooterCta() {
             </span>
 
             <AnimatePresence mode="wait" initial={false}>
-              {copied ? (
-                <m.span
-                  key="copied"
-                  aria-hidden="true"
-                  className="col-start-1 row-start-1 inline-flex items-center gap-2 whitespace-nowrap"
-                  initial={
-                    reduceMotion ? false : { opacity: 0, y: 10, scale: 0.94 }
-                  }
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={
-                    reduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: -10, scale: 0.94 }
-                  }
-                  transition={{
-                    duration: reduceMotion ? 0 : 0.22,
-                    ease: COPY_EASE,
-                  }}
-                >
-                  <CopyCheckmark
-                    reduceMotion={reduceMotion}
-                    delay={0.05}
-                    duration={0.28}
-                    className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
-                  />
-                  <span className="text-emerald-700 dark:text-emerald-300 font-medium">
-                    Copied!
-                  </span>
-                </m.span>
-              ) : (
-                <m.span
-                  key="idle"
-                  aria-hidden="true"
-                  className="col-start-1 row-start-1 inline-flex items-center gap-2 whitespace-nowrap"
-                  initial={
-                    reduceMotion ? false : { opacity: 0, y: 10, scale: 0.94 }
-                  }
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={
-                    reduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: -10, scale: 0.94 }
-                  }
-                  transition={{
-                    duration: reduceMotion ? 0 : 0.2,
-                    ease: COPY_EASE,
-                  }}
-                >
-                  <Copy
-                    className="h-4 w-4 shrink-0 text-muted-foreground"
-                    aria-hidden="true"
-                  />
-                  <span className="truncate">{profile.email}</span>
-                </m.span>
-              )}
+              <m.span
+                key={copied ? "copied" : "idle"}
+                aria-hidden="true"
+                className="col-start-1 row-start-1 inline-flex items-center gap-2 whitespace-nowrap"
+                initial={
+                  reduceMotion ? false : { opacity: 0, y: 10, scale: 0.94 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, y: -10, scale: 0.94 }
+                }
+                transition={{
+                  duration: reduceMotion ? 0 : copied ? 0.22 : 0.2,
+                  ease: COPY_EASE,
+                }}
+              >
+                {copied ? (
+                  <>
+                    <CopyCheckmark
+                      reduceMotion={reduceMotion}
+                      delay={0.05}
+                      duration={0.28}
+                      className="h-4 w-4 text-emerald-600 dark:text-emerald-400"
+                    />
+                    <span className="text-emerald-700 dark:text-emerald-300 font-medium">
+                      Copied!
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Copy
+                      className="h-4 w-4 shrink-0 text-muted-foreground"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{profile.email}</span>
+                  </>
+                )}
+              </m.span>
             </AnimatePresence>
           </span>
         </Button>

@@ -22,83 +22,93 @@
 </div>
 <!-- markdownlint-enable MD033 MD041 -->
 
-Personal portfolio built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and Bun.
+My portfolio brings together mobile and web projects, engineering articles, and a [digital business card](https://shenmareparas.tech/qr). It uses the Next.js App Router, React, TypeScript and Tailwind CSS.
 
-## Stack
+## Explore the site
 
-- **Framework:** Next.js 16 (App Router), React 19
-- **Language & Styling:** TypeScript, Tailwind CSS v4, Radix UI
-- **Motion & 3D:** Framer Motion, Three.js, WebGL2 shaders
-- **Forms:** React Hook Form, Zod
-- **Tooling:** Bun (`fmt`, `lint`, `check`), React Doctor
+- **Projects** — Search by name or technology, filter by category, or switch between grid and list views. Project pages show either a swipeable 3D carousel or a vertical gallery with a keyboard-accessible lightbox.
+- **Blog** — Browse by topic, search articles and follow the sticky table of contents. Articles support highlighted code, interactive charts and WebGL headers.
+- **About and contact** — Drag or flip the Three.js developer badge, save a vCard, browse testimonials or send a message through the contact form.
+- **GitHub activity** — Explore a year of contributions and streaks on the home page.
 
-## Features
+| Shortcut                      | Action                                 |
+| ----------------------------- | -------------------------------------- |
+| `⌘ K`, `Ctrl K` or `/`        | Open search and commands               |
+| `?`                           | Show keyboard shortcuts                |
+| `g` then `h`, `p`, `a` or `c` | Go to Home, Projects, About or Contact |
+| `t`                           | Switch theme                           |
+| `←` or `→`                    | Step through gallery images            |
+| `Esc`                         | Close the active dialog or lightbox    |
 
-- **Navigation & Scroll** — Frosted-glass floating pill navbar on desktop and mobile with a spring-animated sliding hover pill, bordered active tab highlight, instant CSS sun/moon theme toggle, scroll-elevated shadow, expandable mobile drawer with staggered mono-indexed links, zero-flash OS-aware command palette shortcut (`Cmd/Ctrl+K`), Lenis smooth scrolling (resetting to top on route changes) with a shared `ScrollHint` component across Home, Blog, and QR (consistent bottom alignment, eased scroll, and navbar clearance), `svh`-based full-screen heights to prevent mobile browser-chrome jumps, `scrollbar-gutter: stable`, and `overscroll-behavior: none`.
-- **Projects** — Searchable, filterable `/projects` index with category pills (`All`, `Mobile`, `Web & AI`, `Desktop & Tools`), sort controls, and a `Grid` / `List` toggle (open hairline list layout and showcase cards shared with the homepage), paired with uniform `2752×1536` WebP cover banners, an overhauled 3D phone coverflow carousel for mobile apps (live drag/swipe with axis lock and velocity flick, compositor-only 3D transforms, zero-flash screenshot theme crossfade, window-scoped Left/Right arrow navigation, and a symmetric 3-row caption/navigation/utility dock with enlarged mobile touch targets), descriptive `galleryMeta` alt/caption metadata across all 11 projects, fixed-order stacked masonry gallery (`captions="below"`) with unified lightbox for desktop and web builds, and a sticky desktop detail column so only the gallery scrolls.
-- **Blog** — Statically generated articles with live search, topic filters, a `Grid` / `List` view toggle (featured card grid or open hairline list with cover swatches), top-edge reading progress bar, reading-time estimates, syntax-highlighted code blocks, per-post accent inline highlights and callouts/pull quotes, interactive charts, WebGL ASCII headers, and a sticky table of contents.
-- **GitHub Activity** — Full-year contribution graph rendered on a HiDPI canvas with live data, streak stats, and interactive tooltips.
-- **3D ID Badge** — Interactive Three.js lanyard on `/about` and `/qr` with drag-to-swing and tap-to-flip physics, plus mobile vCard support.
-- **Contact & Testimonials** — Validated Formspree contact form (`Cmd/Ctrl+Enter` to send), quick-copy actions, and a draggable testimonial marquee.
-- **Link Previews & SEO** — Statically prerendered `1200×630` PNG Open Graph and Twitter/X cards for every route, project, and blog post (`next/og`, local Inter WOFF fonts in `assets/fonts/`, PNG project logos in `assets/og/logos/`, `lib/metadata.ts`, and `app/manifest.ts`).
-- **Keyboard Navigation** — Frosted-glass command palette (`Cmd/Ctrl+K` or `/`) with category filter pills and live counts, project logos and blog gradient swatches, match highlighting, contextual action hints, route chords (`g h/p/a/c`), theme toggle (`t`), and a shortcuts modal (`?`).
+## Run locally
 
-## Development
+Install [Bun](https://bun.sh/). The project uses Bun 1.5 for formatting, type checking, linting and tests.
 
-Requires [Bun](https://bun.sh/).
-
-```bash
+```sh
 git clone https://github.com/shenmareparas/Portfolio_NextJS.git
 cd Portfolio_NextJS
 bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [localhost:3000](http://localhost:3000). No environment variables are required for local development.
 
-### Scripts
+- **GitHub activity** uses public contribution data by default. To enable GraphQL, set the optional server-side `GITHUB_TOKEN` in `.env.local`. The [route](app/api/github-contributions/route.ts) revalidates hourly.
+- **Contact form** submissions go to the Formspree URL in [data/config.ts](data/config.ts), including from local builds. If you fork the site, configure your own endpoint before submitting a test message.
 
-| Command          | Description                               |
-| :--------------- | :---------------------------------------- |
-| `bun dev`        | Start dev server                          |
-| `bun run build`  | Production build (`next build --webpack`) |
-| `bun start`      | Start production server                   |
-| `bun fmt`        | Format source files                       |
-| `bun check`      | Type check (`tsconfig.json`)              |
-| `bun lint`       | Lint (`eslint.config.mjs`)                |
-| `bun run doctor` | Run React Doctor audit                    |
+## Update content
 
-## Project Structure
+### Add a project
 
-```text
-app/            App Router pages, API routes, metadata routes, and global styles
-components/     UI primitives, layout, feature sections, and 3D/WebGL views
-data/           All portfolio content and site configuration
-hooks/          Custom hooks (keyboard nav, marquee, haptics, OS detection)
-lib/            Shared helpers (`cn`, `copyText`, `haptics`, `project-filters`, `github-contributions`, `blog-reading-time`, `metadata`, `og-assets`)
-types/          Shared TypeScript types
-assets/         Local Inter WOFF fonts and PNG project logos for static OG image generation
-public/         Static assets, project media, portraits, and resume
-vercel.json     Skips Vercel rebuilds on docs-only (*.md, .agents/**) commits
-```
+1. Add a record to [data/projects.ts](data/projects.ts). Choose a unique slug and set `featured: true` to include it among the first three featured entries. The home page and footer share that selection.
+2. Put the banner, logo and screenshots under [public/project](public/project/). Reference them as `/project/<directory>/<file>`. Add a separate PNG for link previews at `assets/og/logos/<slug>.png`.
+3. Choose `galleryLayout: "carousel"` or `"vertical"`. Match each gallery image to a `galleryMeta` entry with descriptive alt text and an optional title. Use `{ light, dark }` for theme-specific screenshots.
+4. Run `bun test` to check media paths and metadata. If a new technology should affect category filtering, update [the tag groups](lib/project-filters.ts).
 
-## Updating Content
+### Publish an article
 
-Content is separated from UI components under `data/`:
+Add the article to [data/posts.ts](data/posts.ts) with `draft: true` to preview it locally. Remove the flag or set it to `false` and rebuild to publish. Drafts stay in the source repository, so keep private material elsewhere.
 
-- `data/profile.ts` — bio, contact info, resume link
-- `data/projects.ts` — project list, tags, accent colors, gallery media, and per-screenshot `galleryMeta` captions/alt text
-- `data/posts.ts` — blog posts, draft flags, header presets, `featuredProjectSlug`, chart IDs (avoid em dashes and hyphens in prose)
-- `data/chess-analytics.ts` — Play Console metrics backing the interactive blog charts
-- `data/experience.ts`, `data/education.ts` — work history and credentials
-- `data/skills.tsx`, `data/tech-logos.tsx` — skills and tech stack icons
-- `data/config.ts`, `data/contact.ts` — site metadata, Formspree URL, contact copy
+Production pages, previews and search use `visiblePosts`, which excludes drafts in production. The [sitemap](app/sitemap.ts) always uses `publishedPosts`. Published articles calculate reading time automatically.
+
+### Edit profile and site settings
+
+| Content                                                | Source                                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Bio, contact details, résumé and QR sharing URL        | [Profile](data/profile.ts)                                                                 |
+| Canonical URL, metadata, footer and Formspree endpoint | [Site configuration](data/config.ts)                                                       |
+| Contact page copy and message length                   | [Contact settings](data/contact.ts)                                                        |
+| Social links and GitHub account                        | [Social profiles](data/socials.tsx)                                                        |
+| Work, education and credentials                        | [Experience](data/experience.ts) and [education](data/education.ts)                        |
+| Skills, technologies and focus areas                   | [Skills](data/skills.tsx), [logos](data/tech-logos.tsx) and [expertise](data/expertise.ts) |
+| Endorsements and article charts                        | [Testimonials](data/testimonials.ts) and [chess analytics](data/chess-analytics.ts)        |
+
+## Architecture
+
+[App Router pages](app/) select content on the server. Project and blog listings receive compact summaries. The command palette loads a [static search index](app/api/command-index/route.ts) on first use and caches the results in memory. [Gallery components](components/ui/lazy-galleries.tsx) load separately so a project only needs the gallery it displays.
+
+[SiteShell](components/layout/site-shell.tsx) manages the page frame. [Providers](components/providers/) coordinate navigation, keyboard shortcuts, theme and scrolling. Shared interaction hooks live in [hooks](hooks/), utilities in [lib](lib/) and shared data types in [types](types/).
+
+See the [architecture map](.agents/project_context.md), [contributor guidelines](.agents/AGENTS.md) and [codebase audit](AUDIT.md) for implementation details.
+
+## Checks and production builds
+
+| Command                                               | Purpose                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------- |
+| `bun fmt --check`                                     | Check formatting. Run `bun fmt` to apply fixes.                     |
+| `bun check`                                           | Type check, including unused locals and parameters                  |
+| `bun lint`                                            | Run lint checks                                                     |
+| `bun test`                                            | Run the [regression tests](tests/portfolio.test.ts)                 |
+| `TZ=America/Los_Angeles NODE_ENV=production bun test` | Check draft filtering and calendar dates in a time zone west of UTC |
+| `bun run doctor -- --yes --verbose --scope full`      | Scan the full React codebase                                        |
+| `bun run build`                                       | Build the production site with webpack                              |
+| `bun start`                                           | Serve the production build locally                                  |
+
+[Vercel configuration](vercel.json) skips rebuilds when a commit only changes Markdown or files under `.agents/`.
 
 ## Contact
 
-- Email: [shenmareparas@gmail.com](mailto:shenmareparas@gmail.com)
-- LinkedIn: [linkedin.com/in/shenmareparas](https://linkedin.com/in/shenmareparas)
-- GitHub: [@shenmareparas](https://github.com/shenmareparas)
+[Email](mailto:shenmareparas@gmail.com) · [LinkedIn](https://linkedin.com/in/shenmareparas) · [GitHub](https://github.com/shenmareparas)
 
 ## License
 

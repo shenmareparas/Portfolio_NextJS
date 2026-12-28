@@ -1,5 +1,7 @@
 import { Profile } from "@/types/profile";
 
+export const profileWebsite = "https://shenmareparas.tech";
+
 export const profile: Profile = {
   name: "Paras",
   fullName: "Paras Shenmare",

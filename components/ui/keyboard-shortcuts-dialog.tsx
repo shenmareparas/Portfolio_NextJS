@@ -2,10 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { AnimatePresence, m } from "framer-motion";
-import { X, Keyboard, ArrowRight } from "lucide-react";
+import { X, Keyboard } from "lucide-react";
 import { createPortal } from "react-dom";
-import { useScrollLock } from "@/hooks/use-scroll-lock";
-import { useIsWindows } from "@/hooks/use-is-windows";
+import { useIsMac } from "@/hooks/use-device-platform";
 
 interface ShortcutGroup {
   category: string;
@@ -15,89 +14,50 @@ interface ShortcutGroup {
   }[];
 }
 
-const MAC_SHORTCUT_GROUPS: ShortcutGroup[] = [
-  {
-    category: "Navigation",
-    items: [
-      { keys: ["g", "h"], description: "Go to Home page" },
-      { keys: ["g", "p"], description: "Go to Projects" },
-      { keys: ["g", "a"], description: "Go to About page" },
-      { keys: ["g", "c"], description: "Go to Contact page" },
-      { keys: ["1", "4"], description: "Quick jump to pages 1–4" },
-      { keys: ["⌫", "Esc"], description: "Back to Projects (on project page)" },
-      { keys: ["r"], description: "Scroll to top of page" },
-    ],
-  },
-  {
-    category: "Global Actions",
-    items: [
-      { keys: ["⌘", "K"], description: "Open Command Palette / Search" },
-      { keys: ["/"], description: "Quick search focus" },
-      { keys: ["t"], description: "Toggle Light / Dark theme" },
-      { keys: ["?"], description: "Show this shortcuts cheat sheet" },
-      { keys: ["Esc"], description: "Close modal / Clear focus" },
-    ],
-  },
-  {
-    category: "Galleries & Lightbox",
-    items: [
-      { keys: ["←", "→"], description: "Previous / Next screenshot" },
-      { keys: ["Enter"], description: "Open image in full lightbox" },
-      { keys: ["+", "-"], description: "Zoom in / Zoom out in viewer" },
-      { keys: ["0"], description: "Reset lightbox zoom" },
-    ],
-  },
-  {
-    category: "Forms & Controls",
-    items: [
-      { keys: ["Tab"], description: "Advance to next interactive element" },
-      { keys: ["⇧", "Tab"], description: "Move to previous element" },
-      { keys: ["⌘", "↵"], description: "Submit contact form" },
-    ],
-  },
-];
-
-const WINDOWS_SHORTCUT_GROUPS: ShortcutGroup[] = [
-  {
-    category: "Navigation",
-    items: [
-      { keys: ["g", "h"], description: "Go to Home page" },
-      { keys: ["g", "p"], description: "Go to Projects" },
-      { keys: ["g", "a"], description: "Go to About page" },
-      { keys: ["g", "c"], description: "Go to Contact page" },
-      { keys: ["1", "4"], description: "Quick jump to pages 1–4" },
-      { keys: ["⌫", "Esc"], description: "Back to Projects (on project page)" },
-      { keys: ["r"], description: "Scroll to top of page" },
-    ],
-  },
-  {
-    category: "Global Actions",
-    items: [
-      { keys: ["Ctrl", "K"], description: "Open Command Palette / Search" },
-      { keys: ["/"], description: "Quick search focus" },
-      { keys: ["t"], description: "Toggle Light / Dark theme" },
-      { keys: ["?"], description: "Show this shortcuts cheat sheet" },
-      { keys: ["Esc"], description: "Close modal / Clear focus" },
-    ],
-  },
-  {
-    category: "Galleries & Lightbox",
-    items: [
-      { keys: ["←", "→"], description: "Previous / Next screenshot" },
-      { keys: ["Enter"], description: "Open image in full lightbox" },
-      { keys: ["+", "-"], description: "Zoom in / Zoom out in viewer" },
-      { keys: ["0"], description: "Reset lightbox zoom" },
-    ],
-  },
-  {
-    category: "Forms & Controls",
-    items: [
-      { keys: ["Tab"], description: "Advance to next interactive element" },
-      { keys: ["⇧", "Tab"], description: "Move to previous element" },
-      { keys: ["Ctrl", "↵"], description: "Submit contact form" },
-    ],
-  },
-];
+function getShortcutGroups(modifier: string): ShortcutGroup[] {
+  return [
+    {
+      category: "Navigation",
+      items: [
+        { keys: ["g", "h"], description: "Go to Home page" },
+        { keys: ["g", "p"], description: "Go to Projects" },
+        { keys: ["g", "a"], description: "Go to About page" },
+        { keys: ["g", "c"], description: "Go to Contact page" },
+        { keys: ["1", "4"], description: "Quick jump to pages 1–4" },
+        {
+          keys: ["⌫", "Esc"],
+          description: "Back to Projects (on project page)",
+        },
+        { keys: ["r"], description: "Scroll to top of page" },
+      ],
+    },
+    {
+      category: "Global Actions",
+      items: [
+        { keys: [modifier, "K"], description: "Open Command Palette / Search" },
+        { keys: ["/"], description: "Quick search focus" },
+        { keys: ["t"], description: "Toggle Light / Dark theme" },
+        { keys: ["?"], description: "Show this shortcuts cheat sheet" },
+        { keys: ["Esc"], description: "Close modal / Clear focus" },
+      ],
+    },
+    {
+      category: "Galleries & Lightbox",
+      items: [
+        { keys: ["←", "→"], description: "Previous / Next screenshot" },
+        { keys: ["Enter"], description: "Open image in full lightbox" },
+      ],
+    },
+    {
+      category: "Forms & Controls",
+      items: [
+        { keys: ["Tab"], description: "Advance to next interactive element" },
+        { keys: ["⇧", "Tab"], description: "Move to previous element" },
+        { keys: [modifier, "↵"], description: "Submit contact form" },
+      ],
+    },
+  ];
+}
 
 interface KeyboardShortcutsDialogProps {
   isOpen: boolean;
@@ -108,35 +68,10 @@ export function KeyboardShortcutsDialog({
   isOpen,
   onClose,
 }: KeyboardShortcutsDialogProps) {
-  const isWindows = useIsWindows();
-  const shortcutGroups = isWindows
-    ? WINDOWS_SHORTCUT_GROUPS
-    : MAC_SHORTCUT_GROUPS;
-  const dialogRef = useRef<HTMLDivElement>(null);
-
-  const onCloseRef = useRef(onClose);
-
+  const shortcutGroups = getShortcutGroups(useIsMac() ? "⌘" : "Ctrl");
+  const closeButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    onCloseRef.current = onClose;
-  }, [onClose]);
-
-  useScrollLock(isOpen);
-
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        e.stopPropagation();
-        onCloseRef.current();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
+    if (isOpen) closeButton.current?.focus({ preventScroll: true });
   }, [isOpen]);
 
   if (typeof document === "undefined") return null;
@@ -158,7 +93,6 @@ export function KeyboardShortcutsDialog({
 
           {/* Dialog Container */}
           <m.div
-            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label="Keyboard Shortcuts"
@@ -187,6 +121,7 @@ export function KeyboardShortcutsDialog({
                 type="button"
                 onClick={onClose}
                 className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                ref={closeButton}
                 aria-label="Close shortcuts dialog"
               >
                 <X className="h-4 w-4" />
@@ -210,18 +145,13 @@ export function KeyboardShortcutsDialog({
                           {item.description}
                         </span>
                         <div className="flex items-center gap-1">
-                          {item.keys.map((key, i) => (
-                            <span
-                              key={`${item.description}-${key}-${i}`}
-                              className="flex items-center gap-1"
+                          {item.keys.map((key) => (
+                            <kbd
+                              key={key}
+                              className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-border bg-background px-1.5 font-mono text-[11px] font-medium text-foreground shadow-xs"
                             >
-                              {i > 0 && item.keys.length > 2 && (
-                                <ArrowRight className="h-2.5 w-2.5 text-muted-foreground/60" />
-                              )}
-                              <kbd className="inline-flex h-6 min-w-6 items-center justify-center rounded-md border border-border bg-background px-1.5 font-mono text-[11px] font-medium text-foreground shadow-xs">
-                                {key}
-                              </kbd>
-                            </span>
+                              {key}
+                            </kbd>
                           ))}
                         </div>
                       </div>

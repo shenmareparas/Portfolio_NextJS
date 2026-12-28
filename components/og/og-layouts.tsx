@@ -1,3 +1,4 @@
+import { formatCalendarDate } from "@/lib/calendar-date";
 import { OgEyebrow, OgShell } from "@/components/og/og-card";
 import { getPortraitDataUrl, getProjectLogoDataUrl } from "@/lib/og-assets";
 import type { BlogPost } from "@/types/blog";
@@ -12,19 +13,11 @@ function truncate(text: string, maxLength: number): string {
   return `${clean.trimEnd()}…`;
 }
 
-function formatDate(isoDate: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  }).format(new Date(`${isoDate}T00:00:00Z`));
-}
-
 export async function HomeOgCard() {
   const portrait = await getPortraitDataUrl();
 
   return (
-    <OgShell accentPrimary="#60a5fa" accentSecondary="#1d4ed8">
+    <OgShell accentPrimary="#60a5fa">
       <div
         style={{
           display: "flex",
@@ -97,8 +90,6 @@ interface SectionOgCardProps {
   title: string;
   description: string;
   accentPrimary: string;
-  accentSecondary: string;
-  badges?: string[];
   showPortrait?: boolean;
   footerRight?: string;
 }
@@ -108,18 +99,13 @@ export async function SectionOgCard({
   title,
   description,
   accentPrimary,
-  accentSecondary,
   showPortrait = false,
   footerRight = "Paras Shenmare",
 }: SectionOgCardProps) {
   const portrait = showPortrait ? await getPortraitDataUrl() : null;
 
   return (
-    <OgShell
-      accentPrimary={accentPrimary}
-      accentSecondary={accentSecondary}
-      footerRight={footerRight}
-    >
+    <OgShell accentPrimary={accentPrimary} footerRight={footerRight}>
       <div
         style={{
           display: "flex",
@@ -199,11 +185,7 @@ export async function ProjectOgCard({ project }: { project: Project }) {
   const description = project.share?.description ?? project.description;
 
   return (
-    <OgShell
-      accentPrimary={accentDark}
-      accentSecondary={accentDark}
-      footerRight="@shenmareparas"
-    >
+    <OgShell accentPrimary={accentDark} footerRight="@shenmareparas">
       <div
         style={{
           display: "flex",
@@ -278,14 +260,12 @@ export async function ProjectOgCard({ project }: { project: Project }) {
 export async function BlogPostOgCard({ post }: { post: BlogPost }) {
   const portrait = await getPortraitDataUrl();
   const colors = post.header?.colors;
-  const primary = colors?.[0] ?? "#2563eb";
   const vivid = colors?.[3] ?? "#60a5fa";
 
   return (
     <OgShell
       accentPrimary={vivid}
-      accentSecondary={primary}
-      footerRight={`${post.readingTime} · ${formatDate(post.publishedAt)}`}
+      footerRight={`${post.readingTime} · ${formatCalendarDate(post.publishedAt)}`}
     >
       <div
         style={{

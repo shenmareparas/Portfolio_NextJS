@@ -9,7 +9,7 @@ import {
 import { ProjectShowcaseCard } from "@/components/projects/project-showcase-card";
 import { ProjectsToolbar } from "@/components/projects/projects-toolbar";
 import { useNavigation } from "@/components/providers/navigation-provider";
-import { getGlobalKeyboardNav } from "@/hooks/use-card-grid-nav";
+import { getGlobalKeyboardNav } from "@/lib/keyboard-navigation";
 import {
   filterAndSortProjects,
   getCategoryCounts,
@@ -198,7 +198,7 @@ export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
               key={project.slug}
               project={project}
               index={index}
-              priority={index < 2}
+              preload={index < 2}
             />
           ))}
         </section>

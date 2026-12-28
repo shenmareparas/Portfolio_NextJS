@@ -1,7 +1,7 @@
 import type { GradientASCIIShape } from "@/components/ui/gradient-ascii/gradient-ascii-shaders";
 import type { GalleryItem } from "@/types/project";
 
-export interface BlogHeaderConfig {
+interface BlogHeaderConfig {
   shape?: GradientASCIIShape;
   colors?: string[];
   characters?: string;
@@ -17,7 +17,7 @@ export interface BlogCodeBlock {
   highlightLines?: number[];
 }
 
-export interface BlogImage {
+interface BlogImage {
   src: GalleryItem;
   alt: string;
   width: number;
@@ -31,7 +31,7 @@ export type BlogChartId =
   | "chess-retention"
   | "chess-ratings";
 
-export interface BlogCallout {
+interface BlogCallout {
   label?: string;
   text: string;
   tone?: "note" | "quote";
@@ -47,7 +47,7 @@ export interface BlogSection {
   charts?: BlogChartId[];
 }
 
-export interface BlogPostBrief {
+interface BlogPostBrief {
   angle: string;
   cover: string;
   visuals: string;
@@ -67,4 +67,7 @@ export interface BlogPost {
   sections: BlogSection[];
 }
 
-export type BlogPostSummary = Omit<BlogPost, "sections">;
+export type BlogPostSummary = Omit<
+  BlogPost,
+  "sections" | "brief" | "featuredProjectSlug"
+>;

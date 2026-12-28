@@ -1,5 +1,7 @@
 "use client";
 
+import { formatCalendarDate } from "@/lib/calendar-date";
+import { getCoverColors } from "./cover-colors";
 import Link from "next/link";
 import { m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -9,25 +11,6 @@ import { useNavigation } from "@/components/providers/navigation-provider";
 import { triggerMobileHaptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 import type { BlogPostSummary } from "@/types/blog";
-
-const DEFAULT_COLORS = ["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"] as const;
-
-function formatDate(isoDate: string): string {
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  }).format(new Date(`${isoDate}T00:00:00Z`));
-}
-
-function getCoverColors(post: BlogPostSummary) {
-  const colors = post.header?.colors;
-  const primary = colors?.[0] ?? DEFAULT_COLORS[0];
-  const lightTint = colors?.[1] ?? DEFAULT_COLORS[1];
-  const soft = colors?.[2] ?? DEFAULT_COLORS[2];
-  const vivid = colors?.[3] ?? DEFAULT_COLORS[3];
-  return { primary, lightTint, soft, vivid };
-}
 
 interface BlogCardProps {
   post: BlogPostSummary;
@@ -180,7 +163,7 @@ export function BlogCard({
                 dateTime={post.publishedAt}
                 className="text-xs font-medium text-muted-foreground"
               >
-                {formatDate(post.publishedAt)}
+                {formatCalendarDate(post.publishedAt)}
               </time>
               <ArrowUpRight
                 aria-hidden="true"

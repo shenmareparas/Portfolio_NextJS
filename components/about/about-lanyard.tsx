@@ -1,15 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { createBadgeTextures, type BadgeTextures } from "./lanyard-textures";
+import { useSyncExternalStore } from "react";
+import { profile } from "@/data/profile";
+import { DeveloperBadge } from "./developer-badge";
 
-const Lanyard = dynamic(
-  () => import("@/components/ui/lanyard").then((m) => m.Lanyard),
-  { ssr: false },
-);
-
-const EMPTY_SUBSCRIBE = () => () => {};
 const DESKTOP_QUERY = "(min-width: 1024px)";
 
 function subscribeDesktop(callback: () => void) {
@@ -27,67 +21,31 @@ function getDesktopServerSnapshot() {
 }
 
 export function AboutLanyard() {
-  const mounted = useSyncExternalStore(
-    EMPTY_SUBSCRIBE,
-    () => true,
-    () => false,
-  );
   const isDesktop = useSyncExternalStore(
     subscribeDesktop,
     getDesktopSnapshot,
     getDesktopServerSnapshot,
   );
-  const [textures, setTextures] = useState<BadgeTextures | null>(null);
-
-  useEffect(() => {
-    if (!mounted) return undefined;
-    let cancelled = false;
-    // Start loading the Three.js chunk in parallel with texture generation
-    void import("@/components/ui/lanyard");
-    createBadgeTextures().then((result) => {
-      if (!cancelled) setTextures(result);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [mounted]);
-
   return (
     <>
       <div
         className="absolute top-0 left-0 right-0 h-svh w-full z-20 select-none lg:fixed lg:z-20 lg:h-dvh"
         role="img"
-        aria-label="Interactive 3D developer badge for Paras Shenmare. Drag to swing or click to flip."
+        aria-label={`Interactive 3D developer badge for ${profile.fullName}. Drag to swing or click to flip.`}
       >
-        {textures && (
-          <Lanyard
-            frontImage={textures.front}
-            backImage={textures.back}
-            strapImage={textures.strap}
-            cardColor="#fafafa"
-            strapColor="#111113"
-            finish="glossy"
-            metal="silver"
-            orientation="portrait"
-            cornerRadius={0.28}
-            size={isDesktop ? 0.38 : 0.32}
-            strapLength={isDesktop ? 0.56 : 0.16}
-            strapWidth={0.65}
-            anchor={isDesktop ? 0.85 : "center"}
-            breeze={0.4}
-            interactive
-            intro
-          />
-        )}
-      </div>
-      {textures && (
-        <p
-          aria-hidden="true"
-          className="pointer-events-none absolute z-10 left-1/2 -translate-x-1/2 top-[calc(4rem+54svh)] lg:fixed lg:top-auto lg:bottom-[15dvh] lg:left-[85%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
+        <DeveloperBadge
+          size={isDesktop ? 0.38 : 0.32}
+          strapLength={isDesktop ? 0.56 : 0.16}
+          anchor={isDesktop ? 0.85 : "center"}
         >
-          {isDesktop ? "Drag · Click to flip" : "Drag · Tap to flip"}
-        </p>
-      )}
+          <p
+            aria-hidden="true"
+            className="pointer-events-none absolute z-10 left-1/2 -translate-x-1/2 top-[calc(4rem+54svh)] lg:fixed lg:top-auto lg:bottom-[15dvh] lg:left-[85%] text-[11px] font-mono tracking-wider text-muted-foreground/50 whitespace-nowrap"
+          >
+            {isDesktop ? "Drag · Click to flip" : "Drag · Tap to flip"}
+          </p>
+        </DeveloperBadge>
+      </div>
     </>
   );
 }

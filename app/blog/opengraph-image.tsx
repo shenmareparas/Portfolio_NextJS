@@ -1,8 +1,4 @@
-import {
-  createOgResponse,
-  OG_CONTENT_TYPE,
-  OG_SIZE,
-} from "@/components/og/og-card";
+import { createOgResponse, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-response";
 import { SectionOgCard } from "@/components/og/og-layouts";
 
 export const alt = "Blog by Paras Shenmare";
@@ -17,8 +13,6 @@ export default async function Image() {
       description:
         "Writing on mobile engineering, chess app analytics, performance, accessibility, and lessons from shipping.",
       accentPrimary: "#818cf8",
-      accentSecondary: "#2ea66e",
-      badges: ["Engineering", "Product", "Growth"],
     }),
   );
 }

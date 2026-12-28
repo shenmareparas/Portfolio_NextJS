@@ -48,7 +48,7 @@ export function ContributionCanvas({
   const startTimeRef = useRef<number>(0);
   const lastReplayKeyRef = useRef<number>(replayKey);
   const hasEnteredViewRef = useRef<boolean>(false);
-  const rafRef = useRef<number | null>(null);
+
   const activeDateRef = useRef<string>("");
 
   const {
@@ -118,13 +118,23 @@ export function ContributionCanvas({
       const w = Math.max(1, Math.floor(rect.width));
       const h = Math.max(1, Math.floor(rect.height));
 
+      if (
+        sizeRef.current.width === w &&
+        sizeRef.current.height === h &&
+        canvas.width === Math.floor(w * dpr) &&
+        canvas.height === Math.floor(h * dpr)
+      )
+        return false;
       sizeRef.current = { width: w, height: h };
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return true;
     };
 
+    let frameId: number | null = null;
     const drawFrame = (now: number) => {
+      frameId = null;
       const { width, height } = sizeRef.current;
       if (width <= 1 || height <= 1) return;
 
@@ -185,23 +195,20 @@ export function ContributionCanvas({
       }
 
       if (!reducedMotion && isInView && progress < 1) {
-        rafRef.current = requestAnimationFrame(drawFrame);
-      } else {
-        rafRef.current = null;
+        frameId = requestAnimationFrame(drawFrame);
       }
     };
 
     const scheduleFrame = () => {
-      if (rafRef.current !== null) return;
-      rafRef.current = requestAnimationFrame(drawFrame);
+      if (frameId !== null) return;
+      frameId = requestAnimationFrame(drawFrame);
     };
 
     resizeCanvas();
     drawFrame(performance.now());
 
     const observer = new ResizeObserver(() => {
-      resizeCanvas();
-      scheduleFrame();
+      if (resizeCanvas()) scheduleFrame();
     });
     observer.observe(stage);
 
@@ -227,9 +234,9 @@ export function ContributionCanvas({
       observer.disconnect();
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
-      if (rafRef.current !== null) {
-        cancelAnimationFrame(rafRef.current);
-        rafRef.current = null;
+      if (frameId !== null) {
+        cancelAnimationFrame(frameId);
+        frameId = null;
       }
     };
   }, [data, replayKey, isInView, isDark, reducedMotion]);

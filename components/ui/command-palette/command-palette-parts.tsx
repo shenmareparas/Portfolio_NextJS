@@ -3,7 +3,6 @@
 import { Fragment, useEffect } from "react";
 import type React from "react";
 import { Search, SearchX, X } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { CommandPaletteItemRow } from "./command-palette-item-row";
 import {
   PaletteActionLabel,
@@ -95,14 +94,6 @@ export function CommandPaletteResults({
   onPointerDown,
   onMouseLeave,
 }: CommandPaletteResultsProps) {
-  const categoryTotals = new Map<string, number>();
-  for (const item of filteredItems) {
-    categoryTotals.set(
-      item.category,
-      (categoryTotals.get(item.category) ?? 0) + 1,
-    );
-  }
-
   return (
     <div
       ref={listRef}
@@ -113,7 +104,7 @@ export function CommandPaletteResults({
       onScroll={onScroll}
       onPointerDown={onPointerDown}
       onMouseLeave={onMouseLeave}
-      className="flex-1 overflow-y-auto px-2 pb-3 pt-1 overscroll-contain [scrollbar-gutter:stable]"
+      className="flex-1 overflow-y-auto px-2 pb-3 pt-1 overscroll-contain [scrollbar-gutter:stable] [scrollbar-width:thin] [scrollbar-color:color-mix(in_srgb,var(--foreground)_20%,transparent)_transparent]"
     >
       {filteredItems.length === 0 ? (
         <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
@@ -147,25 +138,18 @@ export function CommandPaletteResults({
       ) : (
         <div className="space-y-0.5">
           {filteredItems.map((item, index) => {
-            const prevCategory =
-              index > 0 ? filteredItems[index - 1]?.category : undefined;
-            const showHeading = item.category !== prevCategory;
-            const groupCount = categoryTotals.get(item.category) ?? 0;
+            const showHeading =
+              activeCategory === "All" &&
+              item.category !== filteredItems[index - 1]?.category;
 
             return (
               <Fragment key={item.id}>
                 {showHeading && (
                   <div
                     role="presentation"
-                    className={cn(
-                      "sticky top-0 z-10 flex items-center justify-between bg-background/95 px-3 pb-1.5 text-[11px] font-medium uppercase tracking-wider text-muted-foreground",
-                      index === 0 ? "pt-1.5" : "pt-3",
-                    )}
+                    className="flex items-center gap-3 px-3 pt-3 pb-1 first:pt-1.5 text-xs font-medium text-muted-foreground after:h-px after:flex-1 after:bg-linear-to-r after:from-border/80 after:to-transparent"
                   >
-                    <span>{item.category}</span>
-                    <span className="font-mono text-[10px] tabular-nums">
-                      {groupCount}
-                    </span>
+                    {item.category}
                   </div>
                 )}
                 <CommandPaletteItemRow

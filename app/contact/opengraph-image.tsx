@@ -1,8 +1,4 @@
-import {
-  createOgResponse,
-  OG_CONTENT_TYPE,
-  OG_SIZE,
-} from "@/components/og/og-card";
+import { createOgResponse, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-response";
 import { SectionOgCard } from "@/components/og/og-layouts";
 import { contactConfig } from "@/data/contact";
 
@@ -17,8 +13,6 @@ export default async function Image() {
       title: contactConfig.headline,
       description: contactConfig.description,
       accentPrimary: "#f59e0b",
-      accentSecondary: "#3b82f6",
-      badges: ["Mobile Apps", "Web Projects", "Collaborations"],
     }),
   );
 }

@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useMemo, useSyncExternalStore } from "react";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { useCallback, useMemo } from "react";
 import { useTheme } from "next-themes";
 import { GalleryItem } from "@/types/project";
 import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import { Masonry, type MasonryItem, type MasonryCaptionMode } from "./masonry";
-import { EMPTY_SUBSCRIBE } from "./masonry/layout";
 
 interface MasonryGalleryItemMeta {
   alt?: string;
@@ -31,11 +31,7 @@ export function MasonryGallery({
   const { resolvedTheme } = useTheme();
   const { trigger } = useMobileHaptics();
 
-  const mounted = useSyncExternalStore(
-    EMPTY_SUBSCRIBE,
-    () => true,
-    () => false,
-  );
+  const mounted = useHydrated();
   const isDark = mounted && resolvedTheme === "dark";
 
   const items = useMemo<MasonryItem[]>(

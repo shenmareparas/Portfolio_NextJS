@@ -5,7 +5,7 @@ import { ArrowUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 
-export interface BlogTocItem {
+interface BlogTocItem {
   id: string;
   heading: string;
 }

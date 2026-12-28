@@ -4,9 +4,12 @@ import {
   createContext,
   useContext,
   useState,
+  useEffect,
   useCallback,
-  useMemo,
+  useReducer,
+  useRef,
 } from "react";
+import type { CommandIndex } from "@/types/command-index";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -30,16 +33,29 @@ const KeyboardShortcutsDialog = dynamic(
   { ssr: false },
 );
 
-interface KeyboardContextType {
-  isCommandPaletteOpen: boolean;
-  openCommandPalette: () => void;
-  closeCommandPalette: () => void;
-  isHelpOpen: boolean;
-  openHelp: () => void;
-  closeHelp: () => void;
-}
+const KeyboardContext = createContext<(() => void) | null>(null);
 
-const KeyboardContext = createContext<KeyboardContextType | null>(null);
+function useCommandIndex(isOpen: boolean) {
+  const [index, setIndex] = useState<CommandIndex | null>();
+  const loaded = Boolean(index);
+  useEffect(() => {
+    if (!isOpen || loaded) return;
+    const controller = new AbortController();
+    fetch("/api/command-index", { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error("Command index unavailable");
+        return response.json() as Promise<CommandIndex>;
+      })
+      .then((data) => {
+        if (!controller.signal.aborted) setIndex(data);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setIndex(null);
+      });
+    return () => controller.abort();
+  }, [isOpen, loaded]);
+  return index;
+}
 
 function ChordIndicator({ activeChord }: { activeChord: string | null }) {
   return (
@@ -63,13 +79,47 @@ function ChordIndicator({ activeChord }: { activeChord: string | null }) {
   );
 }
 
+type Dialog = "palette" | "help" | null;
+interface KeyboardDialogs {
+  active: Dialog;
+  hasOpenedPalette: boolean;
+  hasOpenedHelp: boolean;
+}
+
+function selectDialog(state: KeyboardDialogs, active: Dialog): KeyboardDialogs {
+  return {
+    active,
+    hasOpenedPalette: state.hasOpenedPalette || active === "palette",
+    hasOpenedHelp: state.hasOpenedHelp || active === "help",
+  };
+}
+
 export function KeyboardProvider({ children }: { children: React.ReactNode }) {
-  const [isCommandPaletteOpen, setCommandPaletteOpen] = useState(false);
-  const [hasOpenedPalette, setPaletteEverOpened] = useState(false);
-  const [isHelpOpen, setHelpOpen] = useState(false);
-  const [hasOpenedHelp, setHelpEverOpened] = useState(false);
+  const [{ active, hasOpenedPalette, hasOpenedHelp }, setDialog] = useReducer(
+    selectDialog,
+    {
+      active: null,
+      hasOpenedPalette: false,
+      hasOpenedHelp: false,
+    },
+  );
+  const isCommandPaletteOpen = active === "palette";
+  const isHelpOpen = active === "help";
+  const previousDialog = useRef<Dialog>(null);
+
+  useEffect(() => {
+    const justClosed = previousDialog.current !== null && active === null;
+    previousDialog.current = active;
+    if (!justClosed) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById("main-content")?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [active]);
+
   const [activeChord, setActiveChord] = useState<string | null>(null);
 
+  const index = useCommandIndex(isCommandPaletteOpen);
   const router = useRouter();
   const pathname = usePathname();
   const { previousPath } = useNavigation();
@@ -83,93 +133,46 @@ export function KeyboardProvider({ children }: { children: React.ReactNode }) {
     ) {
       document.activeElement.blur();
     }
-    setHelpOpen(false);
-    setPaletteEverOpened(true);
-    setCommandPaletteOpen(true);
+    setDialog("palette");
   }, []);
 
-  const closeCommandPalette = useCallback(() => {
-    setCommandPaletteOpen(false);
-  }, []);
-
-  const openHelp = useCallback(() => {
-    setCommandPaletteOpen(false);
-    setHelpEverOpened(true);
-    setHelpOpen(true);
-  }, []);
-
-  const closeHelp = useCallback(() => {
-    setHelpOpen(false);
-  }, []);
+  const openHelp = useCallback(() => setDialog("help"), []);
+  const closeDialog = useCallback(() => setDialog(null), []);
 
   const toggleTheme = useCallback(() => {
     void toggleThemeWithTransition(setTheme);
   }, [setTheme]);
 
-  const shortcutsConfig = useMemo(
-    () => ({
-      isCommandPaletteOpen,
-      isHelpOpen,
-      activeChord,
-      router,
-      pathname,
-      previousPath,
-      toggleTheme,
-      openCommandPalette,
-      setCommandPaletteOpen,
-      setPaletteEverOpened,
-      setHelpOpen,
-      setHelpEverOpened,
-      setActiveChord,
-    }),
-    [
-      isCommandPaletteOpen,
-      isHelpOpen,
-      activeChord,
-      router,
-      pathname,
-      previousPath,
-      toggleTheme,
-      openCommandPalette,
-    ],
-  );
-
-  useGlobalKeyboardShortcuts(shortcutsConfig);
+  useGlobalKeyboardShortcuts({
+    isCommandPaletteOpen,
+    isHelpOpen,
+    activeChord,
+    router,
+    pathname,
+    previousPath,
+    toggleTheme,
+    openCommandPalette,
+    openHelp,
+    closeDialog,
+    setActiveChord,
+  });
   useScrollLock(isCommandPaletteOpen || isHelpOpen);
 
-  const contextValue = useMemo(
-    () => ({
-      isCommandPaletteOpen,
-      openCommandPalette,
-      closeCommandPalette,
-      isHelpOpen,
-      openHelp,
-      closeHelp,
-    }),
-    [
-      isCommandPaletteOpen,
-      openCommandPalette,
-      closeCommandPalette,
-      isHelpOpen,
-      openHelp,
-      closeHelp,
-    ],
-  );
-
   return (
-    <KeyboardContext.Provider value={contextValue}>
+    <KeyboardContext.Provider value={openCommandPalette}>
       {children}
 
       {/* Global Modals (loaded lazily on first interaction) */}
       {hasOpenedPalette && (
         <CommandPalette
+          index={index}
           isOpen={isCommandPaletteOpen}
-          onClose={closeCommandPalette}
+          onClose={closeDialog}
           onOpenShortcuts={openHelp}
         />
       )}
       {hasOpenedHelp && (
-        <KeyboardShortcutsDialog isOpen={isHelpOpen} onClose={closeHelp} />
+        <KeyboardShortcutsDialog isOpen={isHelpOpen} onClose={closeDialog} />
       )}
 
       {/* Active Chord Micro Indicator */}
@@ -178,10 +181,12 @@ export function KeyboardProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useKeyboard() {
+export function useOpenCommandPalette() {
   const context = useContext(KeyboardContext);
   if (!context) {
-    throw new Error("useKeyboard must be used within a KeyboardProvider");
+    throw new Error(
+      "useOpenCommandPalette must be used within a KeyboardProvider",
+    );
   }
   return context;
 }

@@ -1,23 +1,13 @@
+import { formatCalendarDate } from "@/lib/calendar-date";
 import type { ContributionDay } from "@/types/github";
-
-export const SHORT_DATE_FMT = new Intl.DateTimeFormat("en-US", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 export const MONTH_FMT = new Intl.DateTimeFormat("en-US", {
   month: "short",
   timeZone: "UTC",
 });
 
-export function formatShortDate(isoDate: string): string {
-  return SHORT_DATE_FMT.format(new Date(`${isoDate}T00:00:00Z`));
-}
-
 export function formatDayTooltip(day: ContributionDay): string {
-  const dateLabel = formatShortDate(day.date);
+  const dateLabel = formatCalendarDate(day.date);
   if (day.count === 0) return `No contributions on ${dateLabel}`;
   if (day.count === 1) return `1 contribution on ${dateLabel}`;
   return `${day.count.toLocaleString("en-US")} contributions on ${dateLabel}`;

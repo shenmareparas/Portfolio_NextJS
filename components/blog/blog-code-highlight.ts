@@ -1,4 +1,4 @@
-export type TokenKind =
+type TokenKind =
   | "comment"
   | "string"
   | "keyword"
@@ -97,7 +97,7 @@ export function isShellLanguage(language: string): boolean {
   return SHELL_LANGUAGES.has(language.trim().toLowerCase());
 }
 
-export function tokenizeCode(code: string): CodeToken[] {
+function tokenizeCode(code: string): CodeToken[] {
   const tokens: CodeToken[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;

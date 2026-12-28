@@ -42,13 +42,13 @@ export const parseColor = (value: string, fallback: RgbTuple): RgbTuple => {
   }
 };
 
-export const luminance = (rgb: RgbTuple): number =>
+const luminance = (rgb: RgbTuple): number =>
   0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
 
-export const toCss = (rgb: RgbTuple, alpha = 1): string =>
+const toCss = (rgb: RgbTuple, alpha = 1): string =>
   `rgba(${Math.round(rgb[0] * 255)}, ${Math.round(rgb[1] * 255)}, ${Math.round(rgb[2] * 255)}, ${alpha})`;
 
-export const seeded = (start: number): (() => number) => {
+const seeded = (start: number): (() => number) => {
   let state = start >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;
@@ -59,7 +59,7 @@ export const seeded = (start: number): (() => number) => {
   };
 };
 
-export const traceRoundedRect = (
+const traceRoundedRect = (
   path: THREE.Shape | THREE.Path,
   x: number,
   y: number,

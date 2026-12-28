@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from "react";
 
 export type GradientASCIIShape = "horizon" | "pinch" | "rise" | "eclipse";
-export type GradientASCIIClickEffect = "none" | "wave" | "burst";
+type GradientASCIIClickEffect = "none" | "wave" | "burst";
 
 export interface GradientASCIIProps extends HTMLAttributes<HTMLDivElement> {
   colors?: string[];

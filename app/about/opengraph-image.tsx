@@ -1,8 +1,4 @@
-import {
-  createOgResponse,
-  OG_CONTENT_TYPE,
-  OG_SIZE,
-} from "@/components/og/og-card";
+import { createOgResponse, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-response";
 import { SectionOgCard } from "@/components/og/og-layouts";
 
 export const alt = "About Paras Shenmare";
@@ -17,8 +13,6 @@ export default async function Image() {
       description:
         "Software Developer focused on cross-platform Flutter, native Android/iOS, and fast accessible web apps.",
       accentPrimary: "#6366f1",
-      accentSecondary: "#38bdf8",
-      badges: ["Flutter", "Kotlin", "Swift", "Next.js"],
       showPortrait: true,
     }),
   );

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { GalleryItem } from "@/types/project";
 
-export const MAX_VISIBILITY = 2;
+const MAX_VISIBILITY = 2;
 
 interface CarouselCardProps {
   item: GalleryItem;
@@ -30,6 +30,111 @@ function getSignedDiff(index: number, active: number, total: number): number {
   return diff;
 }
 
+function getSlideLayout(
+  index: number,
+  active: number,
+  total: number,
+  reducedMotion: boolean,
+  isDragging: boolean,
+) {
+  const diff = getSignedDiff(index, active, total);
+  const absDiff = Math.abs(diff);
+  const isActive = absDiff < 0.5;
+  const isVisible = total === 2 ? absDiff <= 1.25 : absDiff < MAX_VISIBILITY;
+
+  const clampedDiff = Math.max(-MAX_VISIBILITY, Math.min(MAX_VISIBILITY, diff));
+  const offset = -clampedDiff / 3;
+  const absOffset = Math.abs(clampedDiff) / 3;
+
+  const transform = reducedMotion
+    ? isActive
+      ? "translate3d(0, 0, 0) scale(1)"
+      : "translate3d(0, 0, 0) scale(0.96)"
+    : total === 2
+      ? `translate3d(${(clampedDiff * 56).toFixed(1)}%, 0, ${(-absDiff * 140).toFixed(0)}px) rotateY(${(-clampedDiff * 18).toFixed(1)}deg) scale(${(1 - absDiff * 0.14).toFixed(3)})`
+      : `rotateY(${(offset * 46).toFixed(2)}deg) scale(${(1 - absOffset * 0.34).toFixed(3)}) translateZ(${(-absOffset * 320).toFixed(1)}px) translateX(${(clampedDiff * 64).toFixed(1)}px)`;
+
+  const opacity = reducedMotion
+    ? isActive
+      ? 1
+      : 0
+    : !isVisible
+      ? 0
+      : isActive
+        ? 1
+        : Math.max(0.38, 1 - absDiff * 0.38);
+
+  const style: React.CSSProperties = {
+    transform,
+    opacity,
+    zIndex: Math.round(100 - absDiff * 10),
+    pointerEvents: (reducedMotion ? isActive : isVisible) ? "auto" : "none",
+    willChange: isDragging ? "transform, opacity" : undefined,
+  };
+
+  return { isActive, style };
+}
+
+// Keep the image subtree stable while the drag offset changes every frame.
+const SlideImage = React.memo(function SlideImage({
+  item,
+  forcedTheme,
+  alt,
+  isActive,
+}: Pick<CarouselCardProps, "item" | "forcedTheme"> & {
+  alt: string;
+  isActive: boolean;
+}) {
+  const isThemed = typeof item !== "string";
+
+  const lightClass =
+    forcedTheme === null
+      ? "opacity-100 dark:opacity-0"
+      : forcedTheme === "dark"
+        ? "opacity-0 transition-opacity duration-300 ease-out"
+        : "opacity-100 transition-opacity duration-300 ease-out";
+  const darkClass =
+    forcedTheme === null
+      ? "opacity-0 dark:opacity-100"
+      : forcedTheme === "dark"
+        ? "opacity-100 transition-opacity duration-300 ease-out"
+        : "opacity-0 transition-opacity duration-300 ease-out";
+
+  return isThemed ? (
+    <>
+      <Image
+        src={item.light}
+        alt={alt}
+        fill
+        sizes="(max-width: 640px) 260px, (max-width: 1280px) 320px, 380px"
+        loading={isActive ? "eager" : "lazy"}
+        draggable={false}
+        className={cn("object-cover", lightClass)}
+      />
+      <Image
+        src={item.dark}
+        alt=""
+        aria-hidden="true"
+        fill
+        sizes="(max-width: 640px) 260px, (max-width: 1280px) 320px, 380px"
+        loading={isActive ? "eager" : "lazy"}
+        draggable={false}
+        className={cn("object-cover", darkClass)}
+      />
+    </>
+  ) : (
+    <Image
+      src={item}
+      alt={alt}
+      fill
+      sizes="(max-width: 640px) 260px, (max-width: 1280px) 320px, 380px"
+      loading={isActive ? "eager" : "lazy"}
+      draggable={false}
+      className="object-cover"
+    />
+  );
+});
+
 export const CarouselCard = React.memo(
   ({
     item,
@@ -44,59 +149,13 @@ export const CarouselCard = React.memo(
     reducedMotion,
     className,
   }: CarouselCardProps) => {
-    const diff = getSignedDiff(index, active, total);
-    const absDiff = Math.abs(diff);
-    const isActive = absDiff < 0.5;
-    const isVisible = total === 2 ? absDiff <= 1.25 : absDiff < MAX_VISIBILITY;
-
-    const clampedDiff = Math.max(
-      -MAX_VISIBILITY,
-      Math.min(MAX_VISIBILITY, diff),
+    const { isActive, style } = getSlideLayout(
+      index,
+      active,
+      total,
+      reducedMotion,
+      isDragging,
     );
-    const offset = -clampedDiff / 3;
-    const absOffset = Math.abs(clampedDiff) / 3;
-
-    const transform = reducedMotion
-      ? isActive
-        ? "translate3d(0, 0, 0) scale(1)"
-        : "translate3d(0, 0, 0) scale(0.96)"
-      : total === 2
-        ? `translate3d(${(clampedDiff * 56).toFixed(1)}%, 0, ${(-absDiff * 140).toFixed(0)}px) rotateY(${(-clampedDiff * 18).toFixed(1)}deg) scale(${(1 - absDiff * 0.14).toFixed(3)})`
-        : `rotateY(${(offset * 46).toFixed(2)}deg) scale(${(1 - absOffset * 0.34).toFixed(3)}) translateZ(${(-absOffset * 320).toFixed(1)}px) translateX(${(clampedDiff * 64).toFixed(1)}px)`;
-
-    const opacity = reducedMotion
-      ? isActive
-        ? 1
-        : 0
-      : !isVisible
-        ? 0
-        : isActive
-          ? 1
-          : Math.max(0.38, 1 - absDiff * 0.38);
-
-    const style: React.CSSProperties = {
-      transform,
-      opacity,
-      zIndex: Math.round(100 - absDiff * 10),
-      pointerEvents: isVisible ? "auto" : "none",
-      willChange: isDragging ? "transform, opacity" : undefined,
-    };
-
-    const isThemed = typeof item !== "string";
-    const resolvedAlt = alt ?? `Slide ${index + 1}`;
-    const lightClass =
-      forcedTheme === null
-        ? "opacity-100 dark:opacity-0"
-        : forcedTheme === "dark"
-          ? "opacity-0 transition-opacity duration-300 ease-out"
-          : "opacity-100 transition-opacity duration-300 ease-out";
-    const darkClass =
-      forcedTheme === null
-        ? "opacity-0 dark:opacity-100"
-        : forcedTheme === "dark"
-          ? "opacity-100 transition-opacity duration-300 ease-out"
-          : "opacity-0 transition-opacity duration-300 ease-out";
-
     return (
       <div
         role="button"
@@ -139,40 +198,12 @@ export const CarouselCard = React.memo(
           />
           {/* Screen viewport */}
           <div className="relative w-full h-full bg-black rounded-[12.2cqw] overflow-hidden border border-black/50 shadow-inner">
-            {isThemed ? (
-              <>
-                <Image
-                  src={item.light}
-                  alt={resolvedAlt}
-                  fill
-                  sizes="(max-width: 640px) 260px, (max-width: 1280px) 320px, 380px"
-                  loading={isActive ? "eager" : "lazy"}
-                  draggable={false}
-                  className={cn("object-cover", lightClass)}
-                />
-                <Image
-                  src={item.dark}
-                  alt=""
-                  aria-hidden="true"
-                  fill
-                  sizes="(max-width: 640px) 260px, (max-width: 1280px) 320px, 380px"
-                  loading={isActive ? "eager" : "lazy"}
-                  draggable={false}
-                  className={cn("object-cover", darkClass)}
-                />
-              </>
-            ) : (
-              <Image
-                src={item}
-                alt={resolvedAlt}
-                fill
-                sizes="(max-width: 640px) 260px, (max-width: 1280px) 320px, 380px"
-                loading={isActive ? "eager" : "lazy"}
-                draggable={false}
-                className="object-cover"
-              />
-            )}
-
+            <SlideImage
+              item={item}
+              forcedTheme={forcedTheme}
+              alt={alt ?? `Slide ${index + 1}`}
+              isActive={isActive}
+            />
             {/* Subtle dimming scrim on non-active cards */}
             <div
               aria-hidden="true"

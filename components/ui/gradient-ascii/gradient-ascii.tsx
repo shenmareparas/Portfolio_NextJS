@@ -17,7 +17,7 @@ import "./gradient-ascii.css";
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
-export function GradientASCII({
+export default function GradientASCII({
   colors = DEFAULT_COLORS,
   shape = "horizon",
   characters = DEFAULT_CHARACTERS,
@@ -109,5 +109,3 @@ export function GradientASCII({
     </div>
   );
 }
-
-export default GradientASCII;

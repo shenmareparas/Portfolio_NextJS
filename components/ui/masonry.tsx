@@ -31,13 +31,7 @@ import type {
   MasonryStyleProperties,
 } from "./masonry/types";
 
-export type {
-  MasonryAnimateFrom,
-  MasonryCaptionMode,
-  MasonryHoverEffect,
-  MasonryItem,
-  MasonryProps,
-} from "./masonry/types";
+export type { MasonryCaptionMode, MasonryItem } from "./masonry/types";
 
 const EMPTY_ITEMS: MasonryItem[] = [];
 
@@ -335,5 +329,3 @@ export function Masonry({
     </ul>
   );
 }
-
-export default Masonry;

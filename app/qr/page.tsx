@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { profile } from "@/data/profile";
 import { buildPageMetadata } from "@/lib/metadata";
-import { QrContent } from "./qr-content";
+import { DigitalBusinessCard } from "./digital-business-card";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Connect",
@@ -12,5 +12,5 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function QrPage() {
-  return <QrContent />;
+  return <DigitalBusinessCard />;
 }

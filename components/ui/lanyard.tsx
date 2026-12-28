@@ -5,15 +5,6 @@ import "./lanyard.css";
 import { createLanyardEngine, type LanyardEngine } from "./lanyard/engine";
 import type { LanyardProps, LanyardSettings } from "./lanyard/types";
 
-export type {
-  LanyardAnchor,
-  LanyardFinish,
-  LanyardImageFit,
-  LanyardMetal,
-  LanyardOrientation,
-  LanyardProps,
-} from "./lanyard/types";
-
 export function Lanyard({
   frontImage,
   backImage,
@@ -114,5 +105,3 @@ export function Lanyard({
     />
   );
 }
-
-export default Lanyard;

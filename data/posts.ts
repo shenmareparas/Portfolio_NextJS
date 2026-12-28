@@ -1,5 +1,5 @@
 import { estimateReadingTime } from "@/lib/blog-reading-time";
-import { BlogPost } from "@/types/blog";
+import type { BlogPost, BlogPostSummary } from "@/types/blog";
 
 const rawPosts: BlogPost[] = [
   {
@@ -355,8 +355,34 @@ return (
   },
 ];
 
-export const posts: BlogPost[] = rawPosts.map((post) =>
+const posts: BlogPost[] = rawPosts.map((post) =>
   post.draft
     ? post
     : { ...post, readingTime: estimateReadingTime(post.sections) },
 );
+
+export const publishedPosts = posts.filter((post) => !post.draft);
+export const visiblePosts =
+  process.env.NODE_ENV === "production" ? publishedPosts : posts;
+
+export function summarizePost({
+  slug,
+  title,
+  description,
+  publishedAt,
+  readingTime,
+  tags,
+  draft,
+  header,
+}: BlogPost): BlogPostSummary {
+  return {
+    slug,
+    title,
+    description,
+    publishedAt,
+    readingTime,
+    tags,
+    draft,
+    header,
+  };
+}

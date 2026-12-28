@@ -1,6 +1,7 @@
+import type { CommandIndex } from "@/types/command-index";
 import type React from "react";
 
-export type PaletteCategory = "Navigation" | "Projects" | "Blog" | "Actions";
+type PaletteCategory = "Navigation" | "Projects" | "Blog" | "Actions";
 
 export type PaletteCategoryFilter = "All" | PaletteCategory;
 
@@ -16,6 +17,7 @@ export const PALETTE_CATEGORY_FILTERS: readonly PaletteCategoryFilter[] = [
 
 export interface CommandPaletteProps {
   isOpen: boolean;
+  index: CommandIndex | null | undefined;
   onClose: () => void;
   onOpenShortcuts?: () => void;
 }
@@ -29,7 +31,6 @@ export interface PaletteItem {
   imageSrc?: string;
   gradientColors?: string[];
   badge?: string;
-  meta?: string;
   actionLabel?: PaletteActionLabel;
   keywords?: string[];
   onSelect: () => void;

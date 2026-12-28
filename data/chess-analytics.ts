@@ -1,17 +1,17 @@
-export interface MonthlyAcquisition {
+interface MonthlyAcquisition {
   month: string;
   value: number;
   note?: string;
 }
 
-export interface WeeklyActiveUsers {
+interface WeeklyActiveUsers {
   date: string;
   dau: number;
   mau: number;
   milestone?: string;
 }
 
-export interface RetentionComparison {
+interface RetentionComparison {
   label: string;
   apr: number;
   dec: number;
@@ -19,7 +19,7 @@ export interface RetentionComparison {
   peakDate: string;
 }
 
-export interface AnnualRating {
+interface AnnualRating {
   year: string;
   avg: number;
   count: number;

@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Copy, FileCode2, Terminal, WrapText } from "lucide-react";
-import { COPY_EASE, CopyCheckmark } from "@/components/ui/copy-checkmark";
+import { COPY_EASE } from "@/lib/motion";
+import { CopyCheckmark } from "@/components/ui/copy-checkmark";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-import { copyText } from "@/lib/clipboard";
+import { useCopyFeedback } from "@/hooks/use-copy-feedback";
 import { cn } from "@/lib/utils";
 import type { BlogCodeBlock as BlogCodeBlockProps } from "@/types/blog";
 import {
@@ -15,8 +16,6 @@ import {
   isShellLanguage,
   tokenizeCodeLines,
 } from "./blog-code-highlight";
-
-const COPY_RESET_MS = 2000;
 
 interface CodeBlockHeaderProps {
   language: string;
@@ -242,9 +241,9 @@ export function BlogCodeBlock({
   showLineNumbers,
   highlightLines,
 }: BlogCodeBlockProps) {
-  const [copied, setCopied] = useState(false);
+  const { copied, copy } = useCopyFeedback({ feedback: "selection" });
   const [wrapped, setWrapped] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const reduceMotion = Boolean(useReducedMotion());
   const { trigger } = useMobileHaptics();
 
@@ -257,29 +256,6 @@ export function BlogCodeBlock({
     [highlightLines],
   );
   const displayLineNumbers = showLineNumbers ?? lines.length > 1;
-
-  useEffect(() => {
-    return () => {
-      if (timerRef.current !== null) {
-        clearTimeout(timerRef.current);
-      }
-    };
-  }, []);
-
-  const handleCopy = async () => {
-    const ok = await copyText(code);
-    if (!ok) return;
-
-    trigger("selection");
-    setCopied(true);
-    if (timerRef.current !== null) {
-      clearTimeout(timerRef.current);
-    }
-    timerRef.current = setTimeout(() => {
-      setCopied(false);
-      timerRef.current = null;
-    }, COPY_RESET_MS);
-  };
 
   const handleToggleWrap = () => {
     trigger("selection");
@@ -296,7 +272,7 @@ export function BlogCodeBlock({
           copied={copied}
           reduceMotion={reduceMotion}
           onToggleWrap={handleToggleWrap}
-          onCopy={handleCopy}
+          onCopy={() => copy(code)}
         />
 
         <pre

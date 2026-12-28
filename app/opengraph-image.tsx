@@ -1,8 +1,4 @@
-import {
-  createOgResponse,
-  OG_CONTENT_TYPE,
-  OG_SIZE,
-} from "@/components/og/og-card";
+import { createOgResponse, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-response";
 import { HomeOgCard } from "@/components/og/og-layouts";
 
 export const alt = "Paras Shenmare | Software Developer";

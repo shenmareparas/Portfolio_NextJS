@@ -71,7 +71,7 @@ export interface MetalPreset {
   roughness: number;
 }
 
-export interface CardSlot {
+interface CardSlot {
   width: number;
   height: number;
   y: number;

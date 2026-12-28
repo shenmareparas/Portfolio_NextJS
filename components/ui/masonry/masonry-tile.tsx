@@ -29,6 +29,23 @@ interface MasonryTileItemProps {
   registerNode: (id: string, node: HTMLLIElement | null) => void;
 }
 
+function TileCaption({
+  item,
+  captionMode,
+}: {
+  item: MasonryItem;
+  captionMode: MasonryCaptionMode;
+}) {
+  return captionMode !== "none" && (item.title || item.description) ? (
+    <span className="masonry__caption" data-mode={captionMode}>
+      {item.title && <span className="masonry__title">{item.title}</span>}
+      {item.description && (
+        <span className="masonry__text">{item.description}</span>
+      )}
+    </span>
+  ) : null;
+}
+
 export function MasonryTileItem({
   tile,
   index,
@@ -47,11 +64,7 @@ export function MasonryTileItem({
 }: MasonryTileItemProps) {
   const { item, id } = tile;
   const label = item.title || item.alt || undefined;
-  const hasCaption = Boolean(item.title || item.description);
-  const showOverlayCaption =
-    captionMode !== "none" && captionMode !== "below" && hasCaption;
-  const showBelowCaption = captionMode === "below" && hasCaption;
-
+  const caption = <TileCaption item={item} captionMode={captionMode} />;
   const content = (
     <>
       <span className="masonry__media" data-media="">
@@ -72,23 +85,9 @@ export function MasonryTileItem({
             onError={() => onMarkLoaded(id)}
           />
         </span>
-        {showOverlayCaption && (
-          <span className="masonry__caption" data-mode={captionMode}>
-            {item.title && <span className="masonry__title">{item.title}</span>}
-            {item.description && (
-              <span className="masonry__text">{item.description}</span>
-            )}
-          </span>
-        )}
+        {captionMode !== "below" && caption}
       </span>
-      {showBelowCaption && (
-        <span className="masonry__caption" data-mode="below">
-          {item.title && <span className="masonry__title">{item.title}</span>}
-          {item.description && (
-            <span className="masonry__text">{item.description}</span>
-          )}
-        </span>
-      )}
+      {captionMode === "below" && caption}
     </>
   );
 

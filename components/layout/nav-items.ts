@@ -1,4 +1,4 @@
-export interface NavItem {
+interface NavItem {
   readonly name: string;
   readonly href: string;
 }

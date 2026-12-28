@@ -1,5 +1,7 @@
 "use client";
 
+import { formatCalendarDate } from "@/lib/calendar-date";
+import { getCoverColors } from "./cover-colors";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -7,39 +9,18 @@ import { triggerMobileHaptic } from "@/lib/haptics";
 import { cn } from "@/lib/utils";
 import type { BlogPostSummary } from "@/types/blog";
 
-const DEFAULT_COLORS = ["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"] as const;
-
-const DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-});
-
 export const BLOG_LIST_COLUMNS =
   "grid-cols-[40px_minmax(0,1fr)_auto] md:grid-cols-[44px_minmax(0,1.6fr)_minmax(0,0.9fr)_124px_auto]";
-
-function formatDate(isoDate: string): string {
-  return DATE_FORMATTER.format(new Date(`${isoDate}T00:00:00Z`));
-}
-
-function getSwatchColors(post: BlogPostSummary) {
-  const colors = post.header?.colors;
-  const primary = colors?.[0] ?? DEFAULT_COLORS[0];
-  const lightTint = colors?.[1] ?? DEFAULT_COLORS[1];
-  const soft = colors?.[2] ?? DEFAULT_COLORS[2];
-  const vivid = colors?.[3] ?? DEFAULT_COLORS[3];
-  return { primary, lightTint, soft, vivid };
-}
 
 interface BlogListRowProps {
   post: BlogPostSummary;
 }
 
 export function BlogListRow({ post }: BlogListRowProps) {
-  const { primary, lightTint, soft, vivid } = getSwatchColors(post);
+  const { primary, lightTint, soft, vivid } = getCoverColors(post);
   const visibleTags = post.tags.slice(0, 2);
   const overflowCount = Math.max(0, post.tags.length - 2);
-  const formattedDate = formatDate(post.publishedAt);
+  const formattedDate = formatCalendarDate(post.publishedAt);
 
   const rowStyle = {
     "--blog-accent": primary,

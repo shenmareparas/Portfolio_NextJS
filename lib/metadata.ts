@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/config";
 
-export interface BuildPageMetadataInput {
+interface BuildPageMetadataInput {
   title: string;
   description: string;
   path: string;

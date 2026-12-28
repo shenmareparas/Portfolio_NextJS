@@ -1,4 +1,4 @@
-import { socials } from "@/data/socials";
+import { githubProfile } from "@/data/github-profile";
 import type {
   ContributionDay,
   ContributionLevel,
@@ -61,18 +61,6 @@ const LEVEL_MAP: Record<GraphQLDay["contributionLevel"], ContributionLevel> = {
   THIRD_QUARTILE: 3,
   FOURTH_QUARTILE: 4,
 };
-
-export function getGithubProfileInfo(): {
-  username: string;
-  profileUrl: string;
-} {
-  const entry = socials.find((s) => s.name === "GitHub");
-  const profileUrl = entry?.href ?? "https://github.com/shenmareparas";
-  const fromHandle = entry?.handle?.replace(/^@/, "").trim();
-  const fromUrl = profileUrl.split("/").filter(Boolean).pop();
-  const username = fromHandle || fromUrl || "shenmareparas";
-  return { username, profileUrl };
-}
 
 function clampLevel(raw: number): ContributionLevel {
   if (raw <= 0) return 0;
@@ -294,7 +282,7 @@ async function fetchViaPublicHtml(
 }
 
 export async function fetchGithubContributions(): Promise<GithubContributionData> {
-  const { username, profileUrl } = getGithubProfileInfo();
+  const { username, profileUrl } = githubProfile;
   const token = process.env.GITHUB_TOKEN?.trim();
 
   if (token) {

@@ -28,6 +28,50 @@ interface CarouselControlsProps {
   onToggleTheme: () => void;
 }
 
+function ScreenshotThemeToggle({
+  forcedTheme,
+  isDark,
+  onToggleTheme,
+}: Pick<CarouselControlsProps, "forcedTheme" | "isDark" | "onToggleTheme">) {
+  return (
+    <button
+      type="button"
+      onClick={onToggleTheme}
+      aria-label={
+        forcedTheme === null
+          ? "Toggle screenshot theme"
+          : `Switch screenshot theme to ${isDark ? "light" : "dark"} mode`
+      }
+      className="flex h-10 items-center gap-1 rounded-full border border-border/50 bg-background/60 p-1 shadow-xs backdrop-blur-md transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-8 sm:gap-0.5 sm:p-0.5"
+    >
+      <span
+        className={cn(
+          "flex h-8 w-8 items-center justify-center rounded-full transition-[background-color,color] duration-250 sm:h-6.5 sm:w-6.5",
+          forcedTheme === null
+            ? "bg-primary text-primary-foreground shadow-xs dark:bg-transparent dark:text-muted-foreground dark:shadow-none"
+            : forcedTheme === "light"
+              ? "bg-primary text-primary-foreground shadow-xs"
+              : "text-muted-foreground",
+        )}
+      >
+        <Sun className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+      </span>
+      <span
+        className={cn(
+          "flex h-8 w-8 items-center justify-center rounded-full transition-[background-color,color] duration-250 sm:h-6.5 sm:w-6.5",
+          forcedTheme === null
+            ? "text-muted-foreground dark:bg-primary dark:text-primary-foreground dark:shadow-xs"
+            : forcedTheme === "dark"
+              ? "bg-primary text-primary-foreground shadow-xs"
+              : "text-muted-foreground",
+        )}
+      >
+        <Moon className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
+      </span>
+    </button>
+  );
+}
+
 export function CarouselControls({
   images,
   activeIndex,
@@ -108,7 +152,7 @@ export function CarouselControls({
                 >
                   <span
                     className={cn(
-                      "block h-2 rounded-full transition-[width,background-color] duration-300 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-background sm:h-1.5",
+                      "block h-2 rounded-full transition-colors duration-300 group-focus-visible:ring-2 group-focus-visible:ring-primary group-focus-visible:ring-offset-2 group-focus-visible:ring-offset-background sm:h-1.5",
                       isActive
                         ? "w-7 bg-foreground sm:w-6"
                         : "w-2 bg-foreground/25 group-hover:bg-foreground/50 sm:w-1.5",
@@ -167,44 +211,11 @@ export function CarouselControls({
           )}
 
           {hasThemePairs && (
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              aria-label={
-                forcedTheme === null
-                  ? "Toggle screenshot theme"
-                  : `Switch screenshot theme to ${isDark ? "light" : "dark"} mode`
-              }
-              className="flex h-10 items-center gap-1 rounded-full border border-border/50 bg-background/60 p-1 shadow-xs backdrop-blur-md transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:h-8 sm:gap-0.5 sm:p-0.5"
-            >
-              <span
-                className={cn(
-                  "flex h-8 w-8 items-center justify-center rounded-full transition-[background-color,color] duration-250 sm:h-6.5 sm:w-6.5",
-                  forcedTheme === null
-                    ? "bg-primary text-primary-foreground shadow-xs dark:bg-transparent dark:text-muted-foreground dark:shadow-none"
-                    : forcedTheme === "light"
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "text-muted-foreground",
-                )}
-              >
-                <Sun className="h-4 w-4 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
-              </span>
-              <span
-                className={cn(
-                  "flex h-8 w-8 items-center justify-center rounded-full transition-[background-color,color] duration-250 sm:h-6.5 sm:w-6.5",
-                  forcedTheme === null
-                    ? "text-muted-foreground dark:bg-primary dark:text-primary-foreground dark:shadow-xs"
-                    : forcedTheme === "dark"
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : "text-muted-foreground",
-                )}
-              >
-                <Moon
-                  className="h-4 w-4 sm:h-3.5 sm:w-3.5"
-                  aria-hidden="true"
-                />
-              </span>
-            </button>
+            <ScreenshotThemeToggle
+              forcedTheme={forcedTheme}
+              isDark={isDark}
+              onToggleTheme={onToggleTheme}
+            />
           )}
         </div>
       )}

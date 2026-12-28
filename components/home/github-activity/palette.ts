@@ -1,6 +1,6 @@
 import type { CanvasPalette } from "./canvas-types";
 
-export const LIGHT_PALETTE: CanvasPalette = {
+const LIGHT_PALETTE: CanvasPalette = {
   isDark: false,
   bg: "#ffffff",
   surface: "#fafafa",
@@ -18,7 +18,7 @@ export const LIGHT_PALETTE: CanvasPalette = {
   },
 };
 
-export const DARK_PALETTE: CanvasPalette = {
+const DARK_PALETTE: CanvasPalette = {
   isDark: true,
   bg: "#0a0a0a",
   surface: "#0f0f10",

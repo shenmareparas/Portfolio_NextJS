@@ -8,11 +8,11 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { NavigationProvider } from "@/components/providers/navigation-provider";
 import { KeyboardProvider } from "@/components/providers/keyboard-provider";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
-import { ClientLayout } from "@/components/layout/client-layout";
+import { SiteShell } from "@/components/layout/site-shell";
 import { Toaster } from "@/components/ui/toaster";
 import { Preloader } from "@/components/ui/preloader";
 import { siteConfig } from "@/data/config";
-import { projects } from "@/data/projects";
+import { projects, featuredProjects } from "@/data/projects";
 import { PortraitLock } from "@/components/ui/portrait-lock";
 
 const inter = Inter({
@@ -67,13 +67,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const featured = projects.filter((p) => p.featured);
-  const featuredProjects = (
-    featured.length > 0 ? featured : projects.slice(0, 3)
-  )
-    .slice(0, 3)
-    .map(({ slug, title }) => ({ slug, title }));
-
   return (
     <html
       lang="en"
@@ -104,12 +97,14 @@ export default function RootLayout({
                 <SmoothScrollProvider>
                   <KeyboardProvider>
                     <Preloader />
-                    <ClientLayout
-                      featuredProjects={featuredProjects}
+                    <SiteShell
+                      featuredProjects={featuredProjects.map(
+                        ({ slug, title }) => ({ slug, title }),
+                      )}
                       projectCount={projects.length}
                     >
                       {children}
-                    </ClientLayout>
+                    </SiteShell>
                     <Toaster />
                   </KeyboardProvider>
                 </SmoothScrollProvider>

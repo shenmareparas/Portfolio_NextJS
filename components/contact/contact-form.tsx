@@ -16,10 +16,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
+import { showToast } from "@/lib/toast-store";
 import { siteConfig } from "@/data/config";
 import { contactConfig } from "@/data/contact";
-import { useIsMobile, useIsWindows } from "@/hooks/use-is-windows";
+import { useIsMobile, useIsMac } from "@/hooks/use-device-platform";
 import { ContactFormStatus } from "./contact-form-status";
 
 const formSchema = z.object({
@@ -61,10 +61,9 @@ export function ContactForm() {
   const sendButtonRef = useRef<HTMLButtonElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const { toast } = useToast();
   const haptic = useMobileHaptics();
   const isMobile = useIsMobile();
-  const isWindows = useIsWindows();
+  const isMac = useIsMac();
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(formSchema),
@@ -110,7 +109,7 @@ export function ContactForm() {
   function handleSendSuccess() {
     setIsSubmitting(false);
     setIsSubmitted(true);
-    toast({
+    showToast({
       title: "Message sent!",
       description: "Thank you for reaching out. I'll get back to you soon.",
       variant: "success",
@@ -124,7 +123,7 @@ export function ContactForm() {
     if (reason instanceof Error && reason.message === "Validation failed") {
       return;
     }
-    toast({
+    showToast({
       title: "Error",
       description: "Something went wrong. Please try again later.",
       variant: "destructive",
@@ -278,7 +277,7 @@ export function ContactForm() {
                   suppressHydrationWarning
                   className="rounded border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] font-medium text-foreground"
                 >
-                  {isWindows ? "Ctrl+Enter" : "⌘+Enter"}
+                  {isMac ? "⌘+Enter" : "Ctrl+Enter"}
                 </kbd>{" "}
                 to send
               </p>

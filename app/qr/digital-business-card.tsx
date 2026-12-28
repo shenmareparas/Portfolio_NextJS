@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { DeveloperBadge } from "@/components/about/developer-badge";
+import { useCopyFeedback } from "@/hooks/use-copy-feedback";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -17,54 +18,24 @@ import { ScrollHint } from "@/components/ui/scroll-hint";
 import { siWhatsapp } from "simple-icons";
 import type { HapticInput } from "web-haptics";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-import { profile } from "@/data/profile";
+import { profile, profileWebsite } from "@/data/profile";
 import { socials } from "@/data/socials";
 import { RenderedIcon } from "@/components/ui/rendered-icon";
 import { SimpleIconComponent } from "@/components/ui/simple-icon";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
-import {
-  createBadgeTextures,
-  type BadgeTextures,
-} from "@/components/about/lanyard-textures";
 
-const Lanyard = dynamic(
-  () => import("@/components/ui/lanyard").then((m) => m.Lanyard),
-  { ssr: false },
-);
-
-const EMPTY_SUBSCRIBE = () => () => {};
-
-export function QrContent() {
+export function DigitalBusinessCard() {
   const haptic = useMobileHaptics();
-  const mounted = useSyncExternalStore(
-    EMPTY_SUBSCRIBE,
-    () => true,
-    () => false,
-  );
-  const [textures, setTextures] = useState<BadgeTextures | null>(null);
   const [savedContact, setSavedContact] = useState(false);
-  const [sharedLink, setSharedLink] = useState(false);
+  const { copied: sharedLink, copy } = useCopyFeedback();
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const sharedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
     return () => {
       if (savedTimerRef.current) clearTimeout(savedTimerRef.current);
-      if (sharedTimerRef.current) clearTimeout(sharedTimerRef.current);
     };
   }, []);
-
-  useEffect(() => {
-    if (!mounted) return undefined;
-    let cancelled = false;
-    createBadgeTextures().then((result) => {
-      if (!cancelled) setTextures(result);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [mounted]);
 
   const triggerHaptic = (type: HapticInput = "light") => {
     haptic.trigger(type);
@@ -79,7 +50,7 @@ export function QrContent() {
       `TITLE:${profile.title}`,
       `EMAIL:${profile.email}`,
       `TEL:${profile.phone}`,
-      "URL:https://shenmareparas.tech",
+      `URL:${profileWebsite}`,
       "END:VCARD",
     ].join("\n");
 
@@ -99,7 +70,7 @@ export function QrContent() {
   };
 
   const handleShare = async () => {
-    const shareUrl = "https://shenmareparas.tech";
+    const shareUrl = profileWebsite;
     if (navigator.share) {
       triggerHaptic("light");
       try {
@@ -116,32 +87,7 @@ export function QrContent() {
       }
     }
 
-    triggerHaptic("success");
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(shareUrl);
-      } else {
-        throw new Error("Clipboard unavailable");
-      }
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = shareUrl;
-      textarea.style.position = "fixed";
-      textarea.style.left = "-999999px";
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      try {
-        document.execCommand("copy");
-      } catch {
-        triggerHaptic("error");
-      }
-      textarea.remove();
-    }
-
-    setSharedLink(true);
-    if (sharedTimerRef.current) clearTimeout(sharedTimerRef.current);
-    sharedTimerRef.current = setTimeout(() => setSharedLink(false), 2000);
+    await copy(shareUrl, `Visit ${profileWebsite} directly.`);
   };
 
   return (
@@ -177,26 +123,7 @@ export function QrContent() {
         role="img"
         aria-label={`Interactive 3D developer badge for ${profile.fullName}. Drag to swing or tap to flip.`}
       >
-        {textures && (
-          <Lanyard
-            frontImage={textures.front}
-            backImage={textures.back}
-            strapImage={textures.strap}
-            cardColor="#fafafa"
-            strapColor="#111113"
-            finish="glossy"
-            metal="silver"
-            orientation="portrait"
-            cornerRadius={0.28}
-            size={0.46}
-            strapLength={0.18}
-            strapWidth={0.65}
-            anchor="center"
-            breeze={0.4}
-            interactive
-            intro
-          />
-        )}
+        <DeveloperBadge size={0.46} strapLength={0.18} anchor="center" />
       </div>
 
       {/* Foreground spacer + above-the-fold hero (ID card, name, title, 3 quick actions) */}
@@ -344,7 +271,7 @@ export function QrContent() {
         </div>
 
         <p className="text-center text-xs tracking-wide text-muted-foreground">
-          shenmareparas.tech
+          {new URL(profileWebsite).host}
         </p>
       </div>
     </div>

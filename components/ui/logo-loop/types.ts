@@ -94,7 +94,7 @@ export interface Geo {
   persp: number;
 }
 
-export interface DragState {
+interface DragState {
   id: number;
   x: number;
   y: number;
@@ -105,14 +105,14 @@ export interface DragState {
   offset: number;
 }
 
-export interface MoveState {
+interface MoveState {
   from: number;
   delta: number;
   t: number;
   dur: number;
 }
 
-export interface SeekState {
+interface SeekState {
   from: number;
   delta: number;
   t: number;

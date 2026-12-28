@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export interface OgFontEntry {
+interface OgFontEntry {
   name: string;
   data: ArrayBuffer;
   style: "normal";

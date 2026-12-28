@@ -1,6 +1,6 @@
 import { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
-import { posts } from "@/data/posts";
+import { publishedPosts } from "@/data/posts";
 
 import { siteConfig } from "@/data/config";
 
@@ -14,14 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 1,
   }));
 
-  const postUrls = posts
-    .filter((post) => !post.draft)
-    .map((post) => ({
-      url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(`${post.publishedAt}T00:00:00Z`),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    }));
+  const postUrls = publishedPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(`${post.publishedAt}T00:00:00Z`),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
 
   return [
     {

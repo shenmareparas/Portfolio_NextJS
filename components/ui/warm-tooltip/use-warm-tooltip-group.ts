@@ -1,3 +1,4 @@
+import { useHydrated } from "@/hooks/use-hydrated";
 import {
   useCallback,
   useEffect,
@@ -6,7 +7,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import {
   animate,
@@ -34,7 +34,6 @@ const MARGIN = 8;
 const SWAP = 0.14;
 const RISE = 4;
 const GRACE = 80;
-const EMPTY_SUBSCRIBE = () => () => {};
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
@@ -109,11 +108,7 @@ export function useWarmTooltipGroup({
 }) {
   const reduce = Boolean(useReducedMotion());
   const id = useId();
-  const mounted = useSyncExternalStore(
-    EMPTY_SUBSCRIBE,
-    () => true,
-    () => false,
-  );
+  const mounted = useHydrated();
   const [current, setCurrent] = useState<WarmTooltipPayload | null>(null);
   const [state, setState] = useState<"closed" | "open" | "closing">("closed");
   const [swap, setSwap] = useState({ dir: 0, across: false });

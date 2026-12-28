@@ -9,7 +9,7 @@ import { siteConfig } from "@/data/config";
 import { buildPageMetadata } from "@/lib/metadata";
 
 import { FeaturedProjects } from "@/components/home/featured-projects";
-import { projects } from "@/data/projects";
+import { featuredProjects } from "@/data/projects";
 import { TechStackLoop } from "@/components/home/tech-stack-loop";
 
 import { Testimonials } from "@/components/home/testimonials";
@@ -17,7 +17,6 @@ import { testimonials } from "@/data/testimonials";
 
 import { Expertise } from "@/components/home/expertise";
 import { GitHubActivity } from "@/components/home/github-activity/github-activity";
-import { ProjectIndexItem } from "@/types/project";
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
@@ -33,22 +32,6 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const featured = projects.filter((p) => p.featured);
-  const featuredProjects: ProjectIndexItem[] = (
-    featured.length > 0 ? featured : projects.slice(0, 3)
-  ).map(
-    ({ slug, title, description, tags, links, image, logo, accentColor }) => ({
-      slug,
-      title,
-      description,
-      tags,
-      links,
-      image,
-      logo,
-      accentColor,
-    }),
-  );
-
   return (
     <div className="flex flex-1 flex-col items-center w-full max-w-full overflow-x-clip">
       <section className="space-y-6 pb-20 pt-6 md:pb-12 md:pt-10 lg:py-24 [@media(max-height:750px)]:py-8 min-h-[calc(100svh-5rem)] sm:min-h-[calc(100svh-5.5rem)] lg:min-h-[calc(100svh-6rem)] flex flex-col justify-center relative w-full">

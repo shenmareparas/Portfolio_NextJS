@@ -5,10 +5,9 @@ export interface GalleryItemMeta {
   title?: string;
 }
 
-export interface ProjectShareInfo {
+interface ProjectShareInfo {
   title?: string;
   description?: string;
-  image?: string;
 }
 
 export interface Project {
@@ -34,11 +33,6 @@ export interface Project {
   share?: ProjectShareInfo;
 }
 
-export type ProjectSummary = Pick<
-  Project,
-  "slug" | "title" | "description" | "tags" | "image" | "accentColor"
->;
-
 export type ProjectCategory = "All" | "Mobile" | "Web & AI" | "Desktop & Tools";
 
 export type ProjectSortOption = "default" | "title";
@@ -47,12 +41,5 @@ export type ProjectViewMode = "grid" | "list";
 
 export type ProjectIndexItem = Pick<
   Project,
-  | "slug"
-  | "title"
-  | "description"
-  | "tags"
-  | "links"
-  | "image"
-  | "logo"
-  | "accentColor"
+  "slug" | "title" | "description" | "tags" | "image" | "logo" | "accentColor"
 >;

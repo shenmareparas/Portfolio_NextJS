@@ -1,4 +1,4 @@
-import dynamic from "next/dynamic";
+import { MasonryGallery } from "@/components/ui/lazy-galleries";
 import { notFound } from "next/navigation";
 import type { CSSProperties } from "react";
 import { BlogCodeBlock } from "@/components/blog/blog-code-block";
@@ -9,7 +9,7 @@ import { BlogReadingProgress } from "@/components/blog/blog-reading-progress";
 import { BlogToc } from "@/components/blog/blog-toc";
 import { ChessAnalyticsChart } from "@/components/blog/chess-charts";
 import { ProjectNavLink } from "@/components/projects/project-nav-link";
-import { posts } from "@/data/posts";
+import { visiblePosts, summarizePost } from "@/data/posts";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { buildPageMetadata } from "@/lib/metadata";
@@ -23,31 +23,21 @@ function slugifyHeading(heading: string): string {
     .replace(/-+/g, "-");
 }
 
-const MasonryGallery = dynamic(() =>
-  import("@/components/ui/masonry-gallery").then((m) => m.MasonryGallery),
-);
-
 interface BlogPostPageProps {
   params: Promise<{
     slug: string;
   }>;
 }
 
-function getVisiblePosts() {
-  return process.env.NODE_ENV === "production"
-    ? posts.filter((post) => !post.draft)
-    : posts;
-}
-
 export async function generateStaticParams() {
-  return getVisiblePosts().map((post) => ({
+  return visiblePosts.map((post) => ({
     slug: post.slug,
   }));
 }
 
 export async function generateMetadata({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const post = getVisiblePosts().find((p) => p.slug === slug);
+  const post = visiblePosts.find((p) => p.slug === slug);
 
   if (!post) {
     return {
@@ -68,7 +58,6 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const { slug } = await params;
-  const visiblePosts = getVisiblePosts();
   const currentIndex = visiblePosts.findIndex((p) => p.slug === slug);
   const post = visiblePosts[currentIndex];
 
@@ -99,18 +88,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   return (
     <article className="blog-article w-full pb-16" style={articleStyle}>
       <BlogReadingProgress />
-      <BlogPostHeader
-        post={{
-          slug: post.slug,
-          title: post.title,
-          description: post.description,
-          publishedAt: post.publishedAt,
-          readingTime: post.readingTime,
-          tags: post.tags,
-          draft: post.draft,
-          header: post.header,
-        }}
-      />
+      <BlogPostHeader post={summarizePost(post)} />
 
       <div
         id="blog-article-content"
@@ -161,9 +139,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                   <h2 className="text-2xl font-semibold tracking-tight">
                     {section.heading}
                   </h2>
-                  {section.paragraphs.map((paragraph, index) => (
+                  {section.paragraphs.map((paragraph) => (
                     <p
-                      key={index}
+                      key={paragraph}
                       className="text-base leading-7 text-muted-foreground"
                     >
                       {renderBlogInlineText(paragraph)}
@@ -228,18 +206,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     <div className="space-y-8 pt-3">
                       {section.images.map((image) => (
                         <figure key={image.alt} className="space-y-3">
-                          <MasonryGallery
-                            images={[image.src]}
-                            title={section.heading}
-                            itemMeta={[
-                              {
-                                alt: image.alt,
-                                title: image.caption,
-                              },
-                            ]}
-                            captions="none"
-                            className="h-auto xl:overflow-visible xl:px-0 xl:py-0"
-                          />
+                          <div
+                            style={{
+                              aspectRatio: `${image.width} / ${image.height}`,
+                            }}
+                          >
+                            <MasonryGallery
+                              images={[image.src]}
+                              title={section.heading}
+                              itemMeta={[
+                                {
+                                  alt: image.alt,
+                                  title: image.caption,
+                                },
+                              ]}
+                              captions="none"
+                              className="h-auto xl:overflow-visible xl:px-0 xl:py-0"
+                            />
+                          </div>
                           {image.caption && (
                             <figcaption className="text-center text-sm leading-relaxed text-muted-foreground">
                               {image.caption}

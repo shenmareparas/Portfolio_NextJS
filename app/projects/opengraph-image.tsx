@@ -1,8 +1,4 @@
-import {
-  createOgResponse,
-  OG_CONTENT_TYPE,
-  OG_SIZE,
-} from "@/components/og/og-card";
+import { createOgResponse, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og-response";
 import { SectionOgCard } from "@/components/og/og-layouts";
 import { projects } from "@/data/projects";
 
@@ -18,8 +14,6 @@ export default async function Image() {
       description:
         "Mobile games, developer consoles, macOS utilities, and web applications built with craft and care.",
       accentPrimary: "#2ea66e",
-      accentSecondary: "#0c81ff",
-      badges: ["Android", "iOS", "macOS", "Web"],
     }),
   );
 }

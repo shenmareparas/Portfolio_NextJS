@@ -6,7 +6,7 @@ import TextareaAutosize, {
 
 import { cn } from "@/lib/utils";
 
-export type TextareaProps = TextareaAutosizeProps;
+type TextareaProps = TextareaAutosizeProps;
 
 const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, ...props }, ref) => {

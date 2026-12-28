@@ -30,9 +30,7 @@ export const CAPTION_MODES: readonly MasonryCaptionMode[] = [
   "below",
   "none",
 ];
-export const LIGHTBOX_EASE = "cubic-bezier(0.2, 0.9, 0.2, 1)";
-
-export const EMPTY_SUBSCRIBE = () => () => {};
+const LIGHTBOX_EASE = "cubic-bezier(0.2, 0.9, 0.2, 1)";
 
 export const useIsoLayoutEffect =
   typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -42,7 +40,7 @@ export const clamp = (value: number, min: number, max: number): number =>
 
 export const keyOf = (item: MasonryItem): string => String(item.id);
 
-export const aspectOf = (
+const aspectOf = (
   item: MasonryItem,
   measured: Record<string, number>,
 ): number => {
@@ -67,7 +65,7 @@ interface GridMetrics {
   size: number;
 }
 
-export const gridOf = (
+const gridOf = (
   width: number,
   columns: "auto" | number,
   columnWidth: number,
@@ -84,7 +82,7 @@ export const gridOf = (
   return { count, size: Math.max(1, (width - gap * (count - 1)) / count) };
 };
 
-export const place = (
+const place = (
   heights: number[],
   item: MasonryItem,
   grid: GridMetrics,

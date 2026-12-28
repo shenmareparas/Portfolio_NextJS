@@ -1,17 +1,7 @@
-import { ImageResponse } from "next/og";
-import type { ReactElement, ReactNode } from "react";
-import { getOgFonts } from "@/lib/og-assets";
-
-export const OG_SIZE = {
-  width: 1200,
-  height: 630,
-} as const;
-
-export const OG_CONTENT_TYPE = "image/png";
-
+import { profileWebsite } from "@/data/profile";
+import type { ReactNode } from "react";
 interface OgShellProps {
   accentPrimary: string;
-  accentSecondary: string;
   footerRight?: string;
   children: ReactNode;
 }
@@ -84,7 +74,7 @@ export function OgShell({
               letterSpacing: "-0.01em",
             }}
           >
-            shenmareparas.tech
+            {new URL(profileWebsite).host}
           </span>
           <span
             style={{
@@ -120,12 +110,4 @@ export function OgEyebrow({ label, accent }: OgEyebrowProps) {
       {label}
     </span>
   );
-}
-
-export async function createOgResponse(element: ReactElement) {
-  const fonts = await getOgFonts();
-  return new ImageResponse(element, {
-    ...OG_SIZE,
-    fonts,
-  });
 }

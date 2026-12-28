@@ -20,12 +20,12 @@ import { X } from "lucide-react";
 import { triggerMobileHaptic } from "@/lib/haptics";
 import "./swipe-toast.css";
 
-export type SwipeToastCloseReason =
+type SwipeToastCloseReason =
   "timeout" | "swipe" | "action" | "close" | "escape" | "programmatic";
 
-export type SwipeToastFuse = "bottom" | "top" | "none";
+type SwipeToastFuse = "bottom" | "top" | "none";
 
-export interface SwipeToastProps {
+interface SwipeToastProps {
   title?: ReactNode;
   description?: ReactNode;
   icon?: ReactNode;
@@ -567,5 +567,3 @@ export function SwipeToast({
     </div>
   );
 }
-
-export default SwipeToast;

@@ -1,5 +1,4 @@
 import type {
-  Project,
   ProjectCategory,
   ProjectIndexItem,
   ProjectSortOption,
@@ -38,37 +37,6 @@ const DESKTOP_TOOLS_TAGS = new Set([
   "FFmpeg",
 ]);
 
-export function getProjectAccentColors(
-  accentColor: ProjectIndexItem["accentColor"],
-): {
-  light?: string;
-  dark?: string;
-} {
-  if (!accentColor) return {};
-  if (typeof accentColor === "object") {
-    return { light: accentColor.light, dark: accentColor.dark };
-  }
-  return { light: accentColor, dark: accentColor };
-}
-
-export function getProjectCategories(
-  project: ProjectIndexItem,
-): ProjectCategory[] {
-  const categories: ProjectCategory[] = ["All"];
-
-  if (project.tags.some((tag) => MOBILE_TAGS.has(tag))) {
-    categories.push("Mobile");
-  }
-  if (project.tags.some((tag) => WEB_AI_TAGS.has(tag))) {
-    categories.push("Web & AI");
-  }
-  if (project.tags.some((tag) => DESKTOP_TOOLS_TAGS.has(tag))) {
-    categories.push("Desktop & Tools");
-  }
-
-  return categories;
-}
-
 export function getCategoryCounts(
   projects: readonly ProjectIndexItem[],
 ): Record<ProjectCategory, number> {
@@ -80,9 +48,8 @@ export function getCategoryCounts(
   };
 
   for (const project of projects) {
-    const categories = getProjectCategories(project);
-    for (const category of categories) {
-      if (category !== "All") {
+    for (const category of PROJECT_CATEGORIES) {
+      if (category !== "All" && hasProjectCategory(project, category)) {
         counts[category] += 1;
       }
     }
@@ -91,7 +58,7 @@ export function getCategoryCounts(
   return counts;
 }
 
-export function hasProjectCategory(
+function hasProjectCategory(
   project: ProjectIndexItem,
   category: ProjectCategory,
 ): boolean {
@@ -129,20 +96,8 @@ export function filterAndSortProjects(
   });
 
   if (sortBy === "title") {
-    return filtered.toSorted((a, b) => a.title.localeCompare(b.title));
+    return filtered.sort((a, b) => a.title.localeCompare(b.title));
   }
 
   return filtered;
-}
-
-export function getPrimaryLinkLabel(links: Project["links"]): string | null {
-  if (links.playStore) return "Play Store";
-  if (links.appStore) return "App Store";
-  if (links.demo) return "Live Demo";
-  if (links.github || links.githubAdmin) return "Open Source";
-  return null;
-}
-
-export function isSvgAsset(src: string): boolean {
-  return src.toLowerCase().endsWith(".svg");
 }

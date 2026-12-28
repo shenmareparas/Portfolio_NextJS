@@ -1,5 +1,6 @@
 "use client";
 
+import { useHydrated } from "@/hooks/use-hydrated";
 import {
   useCallback,
   useEffect,
@@ -16,11 +17,12 @@ import { CarouselCard } from "./coverflow-carousel/carousel-card";
 import { CarouselControls } from "./coverflow-carousel/carousel-controls";
 import {
   carouselReducer,
+  shouldAutoAdvance,
   wrapIndex,
 } from "./coverflow-carousel/carousel-reducer";
+import { useCarouselKeyboard } from "./coverflow-carousel/use-carousel-keyboard";
 import { useCarouselDrag } from "./coverflow-carousel/use-carousel-drag";
 
-const EMPTY_SUBSCRIBE = () => () => {};
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
 function subscribeReducedMotion(callback: () => void) {
@@ -51,7 +53,9 @@ export function CoverflowCarousel({
   const total = images.length;
   const [state, dispatch] = useReducer(carouselReducer, {
     active: 0,
-    isPaused: false,
+    isHovered: false,
+    hasFocus: false,
+    isHidden: false,
     isUserPaused: false,
     isDragging: false,
     dragOffset: 0,
@@ -60,11 +64,7 @@ export function CoverflowCarousel({
   });
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
 
-  const mounted = useSyncExternalStore(
-    EMPTY_SUBSCRIBE,
-    () => true,
-    () => false,
-  );
+  const mounted = useHydrated();
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
@@ -123,20 +123,18 @@ export function CoverflowCarousel({
 
   useEffect(() => {
     const handleVisibilityChange = () => {
-      dispatch({ type: "SET_PAUSED", payload: document.hidden });
+      dispatch({
+        type: "SET_PAUSED",
+        reason: "isHidden",
+        payload: document.hidden,
+      });
     };
     document.addEventListener("visibilitychange", handleVisibilityChange);
     return () =>
       document.removeEventListener("visibilitychange", handleVisibilityChange);
   }, []);
 
-  const isAutoPlaying =
-    total > 1 &&
-    !reducedMotion &&
-    !state.isUserPaused &&
-    !state.isPaused &&
-    !state.isDragging &&
-    !state.interactionPause;
+  const isAutoPlaying = shouldAutoAdvance(state, total, reducedMotion);
 
   useEffect(() => {
     if (!isAutoPlaying) return;
@@ -169,7 +167,7 @@ export function CoverflowCarousel({
   );
 
   const handleHoverChange = useCallback((hovered: boolean) => {
-    dispatch({ type: "SET_PAUSED", payload: hovered });
+    dispatch({ type: "SET_PAUSED", reason: "isHovered", payload: hovered });
   }, []);
 
   const { shouldSuppressClick } = useCarouselDrag({
@@ -231,67 +229,13 @@ export function CoverflowCarousel({
     });
   }, [haptic, currentTheme]);
 
-  const keyCallbacksRef = useRef({
+  useCarouselKeyboard(containerRef, {
     handleStep,
     handleSelect,
     handleTogglePlay,
     total,
     reducedMotion,
   });
-
-  useEffect(() => {
-    keyCallbacksRef.current = {
-      handleStep,
-      handleSelect,
-      handleTogglePlay,
-      total,
-      reducedMotion,
-    };
-  }, [handleStep, handleSelect, handleTogglePlay, total, reducedMotion]);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      const target = e.target as HTMLElement | null;
-      if (
-        target?.closest("[role='dialog']") ||
-        target?.closest("input, textarea, select, [contenteditable='true']")
-      ) {
-        return;
-      }
-
-      const cb = keyCallbacksRef.current;
-      const isFocusedInside = !!target && container.contains(target);
-
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        cb.handleStep(-1);
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        cb.handleStep(1);
-      } else if (isFocusedInside && e.key === "Home") {
-        e.preventDefault();
-        cb.handleSelect(0);
-      } else if (isFocusedInside && e.key === "End") {
-        e.preventDefault();
-        cb.handleSelect(cb.total - 1);
-      } else if (
-        e.key === " " &&
-        target === container &&
-        !cb.reducedMotion &&
-        cb.total > 1
-      ) {
-        e.preventDefault();
-        cb.handleTogglePlay();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
 
   if (total === 0) return null;
 
@@ -306,10 +250,12 @@ export function CoverflowCarousel({
       role="region"
       aria-roledescription="carousel"
       aria-label="App screenshots"
-      onFocus={() => dispatch({ type: "SET_PAUSED", payload: true })}
+      onFocus={() =>
+        dispatch({ type: "SET_PAUSED", reason: "hasFocus", payload: true })
+      }
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-          dispatch({ type: "SET_PAUSED", payload: false });
+          dispatch({ type: "SET_PAUSED", reason: "hasFocus", payload: false });
         }
       }}
       className={cn(

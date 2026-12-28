@@ -24,6 +24,38 @@ function parseReadingMinutes(readingTime: string): number {
   return match ? Number.parseInt(match[0], 10) : Number.MAX_SAFE_INTEGER;
 }
 
+function BlogGrid({
+  posts,
+  showFeatured,
+}: BlogIndexClientProps & { showFeatured: boolean }) {
+  const featuredPost = showFeatured ? posts[0] : null;
+  const gridPosts = featuredPost ? posts.slice(1) : posts;
+  return (
+    <div className="space-y-8">
+      {featuredPost && (
+        <section aria-label="Featured post">
+          <BlogCard post={featuredPost} variant="featured" index={0} />
+        </section>
+      )}
+
+      {gridPosts.length > 0 && (
+        <section
+          aria-label={featuredPost ? "More posts" : "Filtered posts"}
+          className="grid gap-6 md:grid-cols-2"
+        >
+          {gridPosts.map((post, index) => (
+            <BlogCard
+              key={post.slug}
+              post={post}
+              index={featuredPost ? index + 1 : index}
+            />
+          ))}
+        </section>
+      )}
+    </div>
+  );
+}
+
 export function BlogIndexClient({ posts }: BlogIndexClientProps) {
   const [selectedTag, setSelectedTag] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -58,7 +90,7 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
       );
     });
 
-    return matches.toSorted((a, b) => {
+    return matches.sort((a, b) => {
       if (sortBy === "oldest") {
         return a.publishedAt.localeCompare(b.publishedAt);
       }
@@ -76,10 +108,6 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
     selectedTag !== "All" ||
     searchQuery.trim().length > 0 ||
     sortBy !== "newest";
-  const showFeatured = !hasActiveFilter && filteredPosts.length > 0;
-  const featuredPost = showFeatured ? filteredPosts[0] : null;
-  const gridPosts = showFeatured ? filteredPosts.slice(1) : filteredPosts;
-
   function handleSelectTag(tag: string) {
     triggerMobileHaptic("selection");
     setSelectedTag(tag);
@@ -295,28 +323,7 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
           </div>
         </section>
       ) : (
-        <div className="space-y-8">
-          {featuredPost && (
-            <section aria-label="Featured post">
-              <BlogCard post={featuredPost} variant="featured" index={0} />
-            </section>
-          )}
-
-          {gridPosts.length > 0 && (
-            <section
-              aria-label={featuredPost ? "More posts" : "Filtered posts"}
-              className="grid gap-6 md:grid-cols-2"
-            >
-              {gridPosts.map((post, index) => (
-                <BlogCard
-                  key={post.slug}
-                  post={post}
-                  index={featuredPost ? index + 1 : index}
-                />
-              ))}
-            </section>
-          )}
-        </div>
+        <BlogGrid posts={filteredPosts} showFeatured={!hasActiveFilter} />
       )}
     </div>
   );

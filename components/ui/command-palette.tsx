@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { createPortal } from "react-dom";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
-import { setGlobalKeyboardNav } from "@/hooks/use-card-grid-nav";
+import { setGlobalKeyboardNav } from "@/lib/keyboard-navigation";
 import {
   CommandPaletteProps,
   PaletteCategoryFilter,
@@ -21,22 +21,11 @@ import {
   CommandPaletteFooter,
 } from "./command-palette/command-palette-parts";
 
-function focusMainContent() {
-  requestAnimationFrame(() => {
-    const main = document.getElementById("main-content");
-    if (main) {
-      main.focus({ preventScroll: true });
-    }
-  });
-}
-
 function CommandPaletteModal({
+  index,
   onClose,
   onOpenShortcuts,
-}: {
-  onClose: () => void;
-  onOpenShortcuts?: () => void;
-}) {
+}: Omit<CommandPaletteProps, "isOpen">) {
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] =
     useState<PaletteCategoryFilter>("All");
@@ -64,6 +53,7 @@ function CommandPaletteModal({
     useCommandPaletteActions();
 
   const allItems = useCommandPaletteItems({
+    index,
     router,
     resolvedTheme,
     toggleTheme,
@@ -118,10 +108,9 @@ function CommandPaletteModal({
     }
   }, [isKeyboardNavRef, selectedIndex]);
 
-  const handleCloseWithFocusRestore = useCallback(() => {
+  const handleClose = useCallback(() => {
     inputRef.current?.blur();
     onClose();
-    focusMainContent();
   }, [onClose]);
 
   const handleSelectItem = useCallback(
@@ -130,7 +119,6 @@ function CommandPaletteModal({
       inputRef.current?.blur();
       onClose();
       item.onSelect();
-      focusMainContent();
     },
     [onClose],
   );
@@ -165,7 +153,7 @@ function CommandPaletteModal({
       }
     } else if (e.key === "Escape") {
       e.preventDefault();
-      handleCloseWithFocusRestore();
+      handleClose();
     }
   };
 
@@ -206,9 +194,9 @@ function CommandPaletteModal({
       <m.div
         initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0 }}
         animate={{ opacity: 1 }}
-        exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
+        exit={{ opacity: 0 }}
         transition={{ duration: prefersReducedMotion ? 0 : 0.16 }}
-        onClick={handleCloseWithFocusRestore}
+        onClick={handleClose}
         className="fixed inset-0 bg-background/60 backdrop-blur-sm dark:bg-black/60 overscroll-contain touch-none"
         aria-hidden="true"
       />
@@ -249,6 +237,13 @@ function CommandPaletteModal({
           onSelectCategory={handleSelectCategory}
         />
 
+        {!index && (
+          <p role="status" className="px-5 py-2 text-xs text-muted-foreground">
+            {index === null
+              ? "Projects and posts unavailable. Reopen search to retry."
+              : "Loading projects and posts…"}
+          </p>
+        )}
         <CommandPaletteResults
           listRef={listRef}
           filteredItems={filteredItems}
@@ -276,21 +271,12 @@ function CommandPaletteModal({
   );
 }
 
-export function CommandPalette({
-  isOpen,
-  onClose,
-  onOpenShortcuts,
-}: CommandPaletteProps) {
+export function CommandPalette({ isOpen, ...props }: CommandPaletteProps) {
   if (typeof document === "undefined") return null;
 
   return createPortal(
     <AnimatePresence>
-      {isOpen && (
-        <CommandPaletteModal
-          onClose={onClose}
-          onOpenShortcuts={onOpenShortcuts}
-        />
-      )}
+      {isOpen && <CommandPaletteModal {...props} />}
     </AnimatePresence>,
     document.body,
   );
