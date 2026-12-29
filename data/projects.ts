@@ -6,11 +6,17 @@ export const projects: Project[] = [
     license: "GPL-3.0",
     categories: ["Mobile"],
     title: "Pathwise",
-    description:
-      "An Android puzzle game where one continuous path must cover every tile and connect numbered checkpoints in order.",
+    description: "Draw one path through every tile and checkpoint in order.",
     fullDescription:
-      "Start at 1 and drag through adjacent tiles to reach the final checkpoint. Players can backtrack by tracing the path in reverse or use a hint to correct a wrong turn. Pathwise includes 10,000 campaign levels for offline play, a daily set of three puzzles, and timed rounds of one, three, or five minutes. Google Play Games syncs progress across devices.",
-    tags: ["Flutter", "Dart", "Android", "Google Play Games"],
+      "Pathwise is an Android puzzle game with one solution per board. Start at 1, visit the numbered checkpoints in order and cover every tile without crossing your path. If you hit a dead end, drag back along the route or use a hint to find the next move. The Journey starts with 10,000 offline levels and downloads new chapters as you progress. Daily Challenge offers three fresh boards each day, while Time Attack lets you race the clock for one, three or five minutes.",
+    tags: [
+      "Flutter",
+      "Android",
+      "Dart",
+      "Puzzles",
+      "Google Play Games",
+      "Offline",
+    ],
     links: {
       github: "https://github.com/Tabletop-Games/Pathwise",
     },
@@ -20,17 +26,58 @@ export const projects: Project[] = [
       light: "#265B49",
       dark: "#F5CC66",
     },
+    galleryLayout: "carousel",
+    gallery: [
+      "/project/pathwise/route.webp",
+      "/project/pathwise/journey.webp",
+      "/project/pathwise/home.webp",
+      "/project/pathwise/tutorial.webp",
+      "/project/pathwise/shop.webp",
+      "/project/pathwise/tips.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Drawing a Route",
+        alt: "A green path connects the first three checkpoints on a four-by-four board above a tropical bay.",
+      },
+      {
+        title: "Journey",
+        alt: "The Journey map follows a sandy shoreline from the current level to six locked levels.",
+      },
+      {
+        title: "Game Modes",
+        alt: "Pathwise home screen with the Journey campaign, Daily Challenge and Time Attack.",
+      },
+      {
+        title: "How to Play",
+        alt: "The tutorial highlights the tile below checkpoint 1 to guide the first move.",
+      },
+      {
+        title: "Board Themes",
+        alt: "Store previews compare the same route in Blackwater, Field, High Contrast and Terracotta.",
+      },
+      {
+        title: "Path Tips",
+        alt: "A compass marks the equipped path tip alongside crystal, star and animal designs.",
+      },
+    ],
   },
   {
     slug: "play-store-ai-review",
     license: "MIT",
     categories: ["Web", "AI Features"],
     title: "Review Desk for Google Play",
-    description:
-      "An inbox for Android teams to manage Google Play reviews, draft replies with Gemini, and track ratings across releases.",
+    description: "Track app ratings and draft review replies with Gemini.",
     fullDescription:
       "Review Desk brings live Google Play reviews, CSV uploads, and historical reports from Cloud Storage into one inbox. Teams can filter by rating, language, app version, or reply status, then select release notes to guide Gemini’s drafts. Developers can edit each reply within Google Play’s 350-character limit and confirm it before publishing. Analytics show how ratings and review volume change across releases.",
-    tags: ["Next.js", "Gemini AI", "Google Play API", "TypeScript"],
+    tags: [
+      "Next.js",
+      "Gemini AI",
+      "TypeScript",
+      "CSV",
+      "Google Play API",
+      "Cloud Storage",
+    ],
     links: {
       github: "https://github.com/shenmareparas/review-desk-for-google-play",
       demo: "https://play-store-ai-review.vercel.app/",
@@ -81,11 +128,18 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web", "AI Features"],
     title: "CodeLens AI",
-    description:
-      "Explore a GitHub repository with architecture diagrams, code complexity metrics, and an AI assistant.",
+    description: "Map GitHub repos and ask AI how the code fits together.",
     fullDescription:
       "CodeLens AI helps developers find their way around an unfamiliar codebase. It reads a GitHub archive in memory and combines code complexity with commit history to highlight files that change often and are hard to maintain. Developers can explore an interactive architecture diagram, ask Gemini questions about the code, and export a Markdown onboarding guide.",
-    tags: ["React", "TypeScript", "ASP.NET Core", "Gemini AI", "Azure"],
+    tags: [
+      "React",
+      "Gemini AI",
+      "Azure",
+      ".NET",
+      "ASP.NET Core",
+      "TypeScript",
+      "GitHub",
+    ],
     links: {
       github: "https://github.com/shenmareparas/CodeLens-AI",
     },
@@ -130,30 +184,51 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web", "AI Features"],
     title: "AI Legal Advisor",
-    description:
-      "A legal research prototype that matches housing and contract questions to official sources by jurisdiction.",
+    description: "Explore rental and contract questions with linked sources.",
     fullDescription:
-      "I built a React chat interface where people can choose a jurisdiction, ask follow-up questions, and open citations to read the original source. A Spring Boot API matches questions to a small sample catalog for California and Maharashtra and flags gaps in coverage. The prototype shows references by default. AI explanations require reviewed sources and a configured Vertex AI model.",
-    tags: ["React", "TypeScript", "Spring Boot", "Vertex AI", "Java", ".NET"],
+      "I built AI Legal Advisor to help people trace a legal question back to its source. The homepage walks through sample conversations, and the chat lets you choose a location, ask follow-up questions and open citations. A Spring Boot API matches questions to a small, unreviewed sample catalog covering rentals and contracts in California and contracts in Maharashtra. When a topic falls outside that catalog, the app flags the gap. AI explanations require reviewed sources and a configured Vertex AI model.",
+    tags: ["React", "Spring Boot", "Vertex AI", "Java", "TypeScript", "Bun"],
     links: {
       github: "https://github.com/shenmareparas/ai-legal-advisor",
     },
-    image: "/project/ai-legal-advisor/banner.webp",
-    logo: "/project/ai-legal-advisor/logo.webp",
-    accentColor: { light: "#244936", dark: "#B2DDA3" },
+    image: "/project/ai-legal-advisor/scales-banner.webp",
+    logo: "/project/ai-legal-advisor/scales-icon.webp",
+    accentColor: { light: "#104E3D", dark: "#ACE3BF" },
     galleryLayout: "vertical",
     gallery: [
-      "/project/ai-legal-advisor/workspace.webp",
-      "/project/ai-legal-advisor/citations.webp",
+      {
+        light: "/project/ai-legal-advisor/landing-light.webp",
+        dark: "/project/ai-legal-advisor/landing-dark.webp",
+      },
+      {
+        light: "/project/ai-legal-advisor/example-light.webp",
+        dark: "/project/ai-legal-advisor/example-dark.webp",
+      },
+      {
+        light: "/project/ai-legal-advisor/chat-light.webp",
+        dark: "/project/ai-legal-advisor/chat-dark.webp",
+      },
+      {
+        light: "/project/ai-legal-advisor/contract-light.webp",
+        dark: "/project/ai-legal-advisor/contract-dark.webp",
+      },
     ],
     galleryMeta: [
       {
-        title: "Legal Research Workspace",
-        alt: "Renter help in California with a jurisdiction selector and suggested questions about deposits and repairs",
+        title: "Research Homepage",
+        alt: "Brass scales above rolling hills beside the introduction and a link to open legal chat.",
       },
       {
-        title: "Citation Cards (Sample Data)",
-        alt: "A sample deposit question with an expanded California Civil Code citation, a pending review label, and a link to the official source",
+        title: "Rental Deposit Example (Sample Data)",
+        alt: "An example conversation about deposit deductions links to a California Courts guide.",
+      },
+      {
+        title: "Renter Help",
+        alt: "California rental workspace with suggested questions about security deposits and repairs.",
+      },
+      {
+        title: "Contract Review",
+        alt: "The Maharashtra workspace offers prompts about agreements and termination clauses.",
       },
     ],
   },
@@ -162,11 +237,18 @@ export const projects: Project[] = [
     license: "GPL-3.0",
     categories: ["Mobile", "AI Features"],
     title: "Chess Offline: Play 2 Player",
-    description:
-      "Feature-rich offline chess game with Stockfish AI and pass-and-play 2-player mode.",
+    description: "Play offline against Stockfish or pass the phone to a friend.",
     fullDescription:
       "Built a high-performance cross-platform chess game using Flutter and the Flame engine. Features the Stockfish 19 AI engine across 5 difficulty levels, offline pass-and-play multiplayer, timed matches, and customizable board themes. Gained 961k+ downloads and maintained a 4+ star rating on the Play Store.",
-    tags: ["Flutter", "Dart", "Flame Engine", "Chess AI", "Android", "iOS"],
+    tags: [
+      "Flutter",
+      "Stockfish",
+      "Flame",
+      "Dart",
+      "Android",
+      "iOS",
+      "Offline",
+    ],
     links: {
       github: "https://github.com/shenmareparas/Chess",
       playStore:
@@ -248,14 +330,13 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Desktop"],
     title: "Live Wallpaper Engine for macOS",
-    description:
-      "Native macOS dynamic desktop & lock screen wallpaper engine built with Swift and SwiftUI.",
+    description: "Set live wallpapers on your Mac desktop and lock screen.",
     fullDescription:
       "A native macOS menu bar app built in pure Swift, AppKit, and SwiftUI to render smooth, animated wallpapers on the desktop and lock screen. Features hardware-accelerated HEVC playback, an integrated YouTube video downloader, multi-monitor support, and zero-CPU occlusion pausing when windows are covered.",
     tags: [
       "Swift",
-      "SwiftUI",
       "AppKit",
+      "SwiftUI",
       "macOS",
       "AVFoundation",
       "VideoToolbox",
@@ -332,11 +413,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Desktop"],
     title: "QuickShare for macOS",
-    description:
-      "Share files, links, and clipboard text between a Mac and nearby Android devices over Wi-Fi.",
+    description: "Send files and links between Mac and Android over Wi-Fi.",
     fullDescription:
       "QuickShare builds on the NearDrop protocol core. I added a native macOS transfer panel with accept and decline controls, integrated notifications, and improved Wi-Fi transfers with pipelining and loopback tests.",
-    tags: ["macOS", "Swift", "Quick Share"],
+    tags: ["Swift", "macOS", "Android", "Wi-Fi", "NearDrop", "Quick Share"],
     links: {
       github: "https://github.com/shenmareparas/QuickShare-Mac",
     },
@@ -389,11 +469,18 @@ export const projects: Project[] = [
     license: "Apache-2.0",
     categories: ["Desktop"],
     title: "InSync",
-    description:
-      "Keep playback in sync across macOS and Windows when anyone in a watch room plays, pauses, or seeks.",
+    description: "Sync video playback with friends on macOS and Windows.",
     fullDescription:
       "InSync is an unofficial fork of Syncplay. I built native interfaces with SwiftUI for macOS and WinUI 3 for Windows. Both communicate with the Python playback engine through a JSON bridge. I also added automated tests that run without a graphical interface.",
-    tags: ["macOS", "Windows", "SwiftUI", "WinUI 3", "Python"],
+    tags: [
+      "SwiftUI",
+      "WinUI 3",
+      "Python",
+      "JSON",
+      "macOS",
+      "Windows",
+      "Syncplay",
+    ],
     links: {
       github: "https://github.com/shenmareparas/insync",
     },
@@ -446,11 +533,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Bots & Automation"],
     title: "OrbsHacker",
-    description:
-      "A Discord Quest automation script with an in-client dashboard for tracking progress and reward claims.",
+    description: "Track Discord Quest progress and claim rewards in one place.",
     fullDescription:
       "OrbsHacker runs inside the Discord desktop client on macOS and Windows. My work on its Orion dashboard focused on keeping the panel open while idle, refreshing quest availability, and showing a clear error with a retry option when a reward claim fails.",
-    tags: ["JavaScript", "macOS", "Windows", "Discord"],
+    tags: ["JavaScript", "Discord", "Windows", "macOS"],
     links: {
       github: "https://github.com/shenmareparas/orbshacker",
     },
@@ -481,15 +567,14 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile", "Web"],
     title: "VIT Bhopal Mess",
-    description:
-      "Cross-platform app & website for real-time mess menu search at VIT University.",
+    description: "Search live dining hall menus at VIT Bhopal from any device.",
     fullDescription:
       "Engineered a Flutter-based cross-platform mobile application (Android/iOS) and responsive website that allows VIT students to instantly check available mess food items. Reduced food waste by 20% and cut average food-search time by 15% for over 10,000 daily users. Achieved 4,000+ Play Store downloads with 4.8★ rating and 3,000+ daily website visits.",
     tags: [
       "Flutter",
-      "Dart",
-      "JavaScript",
       "Firebase",
+      "JavaScript",
+      "Dart",
       "Android",
       "iOS",
       "Web",
@@ -583,10 +668,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile"],
     title: "YoDoc",
-    description: "Symptom checker & first-aid recommendation mobile app.",
+    description: "Check symptoms and find first aid tips on your phone.",
     fullDescription:
       "Developed a health-tech mobile application that enables users to input symptoms and receive instant first-aid and over-the-counter medication suggestions. Focused on clean UI/UX and reliable medical data presentation. Reduced user-reported bugs by 25% through rigorous code audits.",
-    tags: ["Flutter", "Dart", "Android", "iOS"],
+    tags: ["Flutter", "Android", "iOS", "Dart", "First Aid"],
     links: {
       github: "https://github.com/shenmareparas/yodoc",
       playStore:
@@ -638,11 +723,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile"],
     title: "CropShop",
-    description:
-      "E-commerce platform connecting farmers directly to consumers.",
+    description: "Buy fresh produce directly from farmers through the app.",
     fullDescription:
       "Dual-app system (User + Admin) built with Flutter and Firebase for real-time inventory, orders, and payments. Improved operational efficiency by 45%, reduced manual data entry by 50%, and increased transaction volume by 30%. Features separate dashboards for farmers and buyers.",
-    tags: ["Flutter", "Dart", "Firebase", "Android", "iOS"],
+    tags: ["Flutter", "Firebase", "Dart", "E-commerce", "Android", "iOS"],
     links: {
       githubAdmin: "https://github.com/shenmareparas/CropShop-Admin",
       github: "https://github.com/shenmareparas/CropShop",
@@ -732,11 +816,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile", "UI Implementation"],
     title: "S.Rocks.Music",
-    description:
-      "A Flutter app for browsing music services, built from an existing mobile design.",
+    description: "A Flutter catalog of music services based on a mobile design.",
     fullDescription:
       "I turned a reference design into a working Flutter app. I built reusable widgets for the search bar, promotional banner, service cards, and bottom navigation. Tapping a card opens a screen that confirms the selected service. The app uses Firebase for data and Provider for state management.",
-    tags: ["Flutter", "Dart", "UI Implementation", "Firebase", "Provider"],
+    tags: ["Flutter", "Firebase", "Provider", "Dart", "UI Implementation"],
     links: {
       github: "https://github.com/shenmareparas/S.Rocks.Music",
       video:
@@ -762,11 +845,17 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile", "UI Implementation"],
     title: "Apple Vision Pro UI",
-    description:
-      "A Flutter implementation of an existing Apple Vision Pro shopping app design.",
+    description: "Browse an Apple Vision Pro storefront recreated in Flutter.",
     fullDescription:
       "I built a working Flutter app from a reference design for Apple Vision Pro. I implemented the product introduction and detail screens, including the headset imagery, pricing, and preorder button.",
-    tags: ["Flutter", "Dart", "UI Implementation", "Android", "iOS"],
+    tags: [
+      "Flutter",
+      "Dart",
+      "Android",
+      "iOS",
+      "UI Implementation",
+      "Storefront",
+    ],
     links: {
       github: "https://github.com/shenmareparas/Apple_Vision_Pro_UI",
     },
@@ -798,10 +887,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile"],
     title: "Music Player",
-    description: "Native Android music streaming app with adaptive UI.",
+    description: "Stream music on Android with a layout that adapts to your screen.",
     fullDescription:
       "Native Android music streaming application built with Kotlin and Jetpack Compose. Features adaptive gradient backgrounds, REST API integration, tab views, playback controls, swipe gestures, and haptic feedback.",
-    tags: ["Kotlin", "Jetpack Compose", "REST API", "Android"],
+    tags: ["Kotlin", "Jetpack Compose", "Android", "REST API"],
     links: {
       github: "https://github.com/shenmareparas/music_player",
     },
@@ -841,11 +930,17 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web"],
     title: "Next.js Portfolio",
-    description:
-      "My current portfolio brings searchable projects, engineering articles, and GitHub activity together in one site.",
+    description: "Explore my projects, engineering blog and GitHub activity.",
     fullDescription:
       "I built this site with the Next.js App Router and TypeScript. Visitors can search projects by technology, filter articles by topic, and switch between grid and list views. Project galleries pair light and dark screenshots, while articles include interactive charts and code examples. A command palette provides keyboard shortcuts for navigating the site.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Three.js",
+      "Tailwind CSS",
+      "Framer Motion",
+    ],
     links: {
       github: "https://github.com/shenmareparas/Portfolio_NextJS",
       demo: "https://shenmareparas.tech/",
@@ -880,11 +975,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web"],
     title: "Neumorphic Portfolio",
-    description:
-      "An earlier single-page portfolio with raised cards, soft shadows, and a custom cursor.",
+    description: "Explore an earlier portfolio with soft shadows and raised cards.",
     fullDescription:
       "I used paired highlights and shadows to give the buttons and project cards a raised appearance. Visitors can browse skills, open project details, and read my résumé and testimonials on one page. The site follows the device color scheme and includes a manual theme switch.",
-    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    tags: ["JavaScript", "Bootstrap", "CSS", "HTML", "Neumorphism"],
     links: {
       github: "https://github.com/shenmareparas/Portfolio_Website_Neumorphism",
       demo: "https://shenmareparasold.vercel.app/",
@@ -919,11 +1013,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web"],
     title: "Flutter Portfolio Website",
-    description:
-      "A responsive personal portfolio with a custom cursor and interactive typography.",
+    description: "A Flutter portfolio with interactive type and a custom cursor.",
     fullDescription:
       "I built an earlier version of my portfolio in Flutter for the web. Visitors move through four sections covering my introduction, background, skills, and contact information. A custom cursor and hover effects respond to pointer movement on desktop.",
-    tags: ["Flutter", "Dart", "Flutter Web"],
+    tags: ["Flutter Web", "Dart", "Responsive Design"],
     links: {
       github: "https://github.com/shenmareparas/Portfolio_Website_Flutter",
       demo: "https://shenmareparasflutter.vercel.app/",
@@ -962,11 +1055,17 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile", "UI Implementation"],
     title: "Flutter Job App Login UI",
-    description:
-      "A two-screen job search app prototype with a welcome page and sign-in form.",
+    description: "A job search prototype with welcome and sign-in screens.",
     fullDescription:
       "I built a Flutter prototype that takes job seekers from an illustrated welcome screen to a sign-in form. Register and Sign In open the same form, where users can show or hide their password. The Google, Apple, and Facebook buttons share a reusable widget. Authentication is outside the scope of this prototype.",
-    tags: ["Flutter", "Dart", "Material Design"],
+    tags: [
+      "Flutter",
+      "Dart",
+      "Prototype",
+      "Forms",
+      "Material Design",
+      "UI Implementation",
+    ],
     links: {
       github: "https://github.com/shenmareparas/Flutter-Job-App-Login-UI",
       video:
@@ -995,11 +1094,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile"],
     title: "Calculator",
-    description:
-      "An Android calculator with expression evaluation, local history, and customizable themes.",
+    description: "Review past calculations and customize your Android calculator.",
     fullDescription:
       "The calculator evaluates expressions with parentheses and operator precedence. It saves each expression, result, and timestamp on the device so users can revisit earlier calculations. The interface supports light, dark, and system themes, with device colors available on supported Android versions.",
-    tags: ["Flutter", "Dart", "Android", "SharedPreferences"],
+    tags: ["Flutter", "Dart", "Android", "Dynamic Color", "SharedPreferences"],
     links: {
       github: "https://github.com/shenmareparas/Calculator",
     },
@@ -1026,11 +1124,18 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile"],
     title: "E-Shop",
-    description:
-      "An Android shopping demo with guest browsing and discounts controlled through Firebase Remote Config.",
+    description: "Shop as a guest with discounts set through Firebase.",
     fullDescription:
       "E-Shop loads products from DummyJSON and lets shoppers browse as guests or sign in with Firebase. Product cards calculate discounted prices from the catalog data. A Remote Config setting controls whether shoppers see those discounts without requiring an app update.",
-    tags: ["Flutter", "Firebase", "Remote Config", "Android"],
+    tags: [
+      "Flutter",
+      "Firebase",
+      "Android",
+      "Dart",
+      "Remote Config",
+      "Firebase Auth",
+      "DummyJSON",
+    ],
     links: {
       github: "https://github.com/shenmareparas/eshop",
       video: "https://youtu.be/qthu4VJdIV0",
@@ -1058,11 +1163,10 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web"],
     title: "Ask for a Date",
-    description:
-      "A playful invitation with animated illustrations and a No button that moves away.",
+    description: "Send a playful invite with a No button that dodges the cursor.",
     fullDescription:
       "I built a two-page React invitation that responds to both mouse and touch input. Hovering over No or tapping it moves the button to a random spot. Choosing Yes opens a celebration page with a link to plan the date on WhatsApp.",
-    tags: ["React", "JavaScript", "React Router", "CSS"],
+    tags: ["React", "React Router", "JavaScript", "CSS", "WhatsApp"],
     links: {
       github: "https://github.com/shenmareparas/AskForDate",
       demo: "https://ilike.vercel.app/",
@@ -1091,7 +1195,7 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile"],
     title: "Stopwatch",
-    description: "Neumorphic Timer App",
+    description: "A Flutter timer and analog clock with light and dark themes.",
     share: {
       title: "Stopwatch - Neumorphic Timer & Analog Clock in Flutter",
       description:
@@ -1099,7 +1203,7 @@ export const projects: Project[] = [
     },
     fullDescription:
       "A beautifully designed Flutter application featuring a stopwatch and analog clock with a modern neumorphic UI design.",
-    tags: ["Flutter", "Dart", "UI Design", "Android", "iOS"],
+    tags: ["Flutter", "Dart", "Neumorphism", "Android", "iOS"],
     image: "/project/stopwatch/banner.webp",
     logo: "/project/stopwatch/logo.webp",
     accentColor: {
@@ -1135,16 +1239,15 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Mobile"],
     title: "Expense Tracker",
-    description:
-      "Expense tracking & bill splitting app with interactive charts and Supabase sync.",
+    description: "Split bills with friends and chart your spending over time.",
     fullDescription:
       "A modern expense tracker and shared bill splitting app built with Flutter and Supabase. Features 6 flexible split modes, settlement logging, inline math inputs, dynamic category management, interactive FL Chart analytics, and smart caching.",
     tags: [
       "Flutter",
-      "Dart",
       "Supabase",
-      "Provider",
       "FL Chart",
+      "Dart",
+      "Provider",
       "Material 3",
       "Android",
       "iOS",
@@ -1245,11 +1348,18 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Bots & Automation"],
     title: "NEXU5 Discord Music Bot",
-    description:
-      "A clean, modern, and performant Discord Music Bot utilizing discord.js v14, @discordjs/voice, and yt-dlp.",
+    description: "Play music in Discord voice chats and manage the queue.",
     fullDescription:
       "A high-performance Discord Music Bot built with Node.js and Bun. Leverages discord.js v14, @discordjs/voice, and yt-dlp to stream audio with an ultra-low latency pipeline. Features rich button control interfaces, dynamic queue management, interactive song searches, automatic voice channel auto-leave guards, and robust fault-tolerant networking to prevent process crashes.",
-    tags: ["Node.js", "TypeScript", "Bun", "discord.js", "yt-dlp", "FFmpeg"],
+    tags: [
+      "discord.js",
+      "Node.js",
+      "TypeScript",
+      "Bun",
+      "yt-dlp",
+      "FFmpeg",
+      "@discordjs/voice",
+    ],
     links: {
       github: "https://github.com/shenmareparas/nexu5-music-bot",
     },

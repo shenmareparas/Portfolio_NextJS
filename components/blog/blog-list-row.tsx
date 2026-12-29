@@ -61,7 +61,7 @@ export function BlogListRow({ post }: BlogListRowProps) {
         {/* Gradient cover swatch tile */}
         <div
           aria-hidden="true"
-          className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-border/60 md:h-11 md:w-11"
+          className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg border border-border/60 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105 md:h-11 md:w-11"
         >
           <div
             className="absolute inset-0 dark:hidden"

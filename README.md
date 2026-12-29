@@ -34,7 +34,9 @@ I build mobile, desktop and web apps, and write about what I learn after shippin
 | [Home](https://shenmareparas.tech)              | View my [resume](public/ParasShenmare_Resume.pdf), explore a year of GitHub activity or swipe through the looping testimonials. Reduced motion turns off automatic scrolling.                                                     |
 | [Contact](https://shenmareparas.tech/contact)   | Send a message through the contact form.                                                                                                                                                                                          |
 
-The [catalog](data/projects.ts) includes 24 projects. Each detail page shows the project license and a screenshot gallery. Six projects link to live demos and three include video walkthroughs.
+The [catalog](data/projects.ts) lists 25 projects, including [Pathwise](https://shenmareparas.tech/projects/pathwise), an Android puzzle game. The homepage and footer feature Review Desk for Google Play, InSync and QuickShare for macOS, in that order. Six projects link to live demos and three include video walkthroughs.
+
+In the default **All** view, select **View old projects** to expand 11 older entries. Search, choose a category or change the sort order to see all matches together. Going back from a project restores your scroll position and keeps the older section open if you expanded it.
 
 Projects and Blog remember your filters, search query, sort order and view while you open detail pages and return. Leaving the section or reloading restores the defaults.
 
@@ -75,12 +77,12 @@ Open [localhost:3000](http://localhost:3000). No environment variables are requi
 
 ### Add a project
 
-1. Add a [project record](types/project.ts) to [data/projects.ts](data/projects.ts) with a unique, stable slug. Keep the slug when renaming a project so existing links still work. The home page and footer show the first three featured projects in source order, falling back to the first three entries if none are featured.
+1. Add a [project record](types/project.ts) to [data/projects.ts](data/projects.ts) with a unique, stable slug. Keep the slug when renaming a project so existing links still work. To change the homepage and footer picks, edit the three entries in `featuredSlugs` and update the [display order test](tests/projects-and-metadata.test.ts). To group a project under **View old projects**, add its slug to `oldProjectSlugs` in [ProjectsClient](components/projects/projects-client.tsx).
 2. Choose one or more categories and update the [category tests](tests/projects-and-metadata.test.ts). Tags help visitors search. Categories determine filter membership. Credit the original design or upstream project where applicable.
 3. Check the source repository for its license. Set `license` to the documented identifier or `null` if unspecified. Set `links.github` and add `links.demo` for a live site or `links.video` for a walkthrough. Open each destination to confirm it shows the intended project.
 4. Keep vector logos as SVG and raster images as WebP in [public/project](public/project/). Use one 16:9 cover for both themes, with a title and subtitle on the left, the logo on the right and subtle outline illustrations along the edges. Keep a standalone logo for lists and details, plus a WebP at `assets/og/logos/<slug>.webp` for social previews. Give revised images new filenames because [project assets are cached as immutable](next.config.ts).
-5. Choose `galleryLayout: "carousel"` or `"vertical"`. Provide one `galleryMeta` entry per screenshot or theme pair. Include descriptive alt text and identify previews that use sample data.
-6. Run `bun test` to check asset paths, caption counts and category membership. Check the card and list row, then inspect the gallery and lightbox in both themes.
+5. Use [Pathwise](public/project/pathwise/) as a portrait carousel example. Choose `galleryLayout: "carousel"` or `"vertical"`. Provide one `galleryMeta` entry per screenshot or theme pair. Include descriptive alt text and identify previews that use sample data.
+6. Run `bun test` to check asset paths, caption counts and category membership. Check the card and list row, then inspect any gallery and lightbox in both themes.
 
 [QuickShare](https://shenmareparas.tech/projects/quickshare-mac) uses one gallery entry and one caption for two matching screenshots. The site selects the image for the active theme.
 
