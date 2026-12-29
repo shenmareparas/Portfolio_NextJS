@@ -67,6 +67,7 @@ describe("project-filters", () => {
       "expense-tracker",
       "job-app-login",
       "music-player",
+      "pathwise",
       "s-rocks-music",
       "stopwatch",
       "vitb-mess",

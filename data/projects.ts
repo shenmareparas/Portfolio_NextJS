@@ -2,6 +2,26 @@ import type { Project, ProjectIndexItem } from "@/types/project";
 
 export const projects: Project[] = [
   {
+    slug: "pathwise",
+    license: "GPL-3.0",
+    categories: ["Mobile"],
+    title: "Pathwise",
+    description:
+      "An Android puzzle game where one continuous path must cover every tile and connect numbered checkpoints in order.",
+    fullDescription:
+      "Start at 1 and drag through adjacent tiles to reach the final checkpoint. Players can backtrack by tracing the path in reverse or use a hint to correct a wrong turn. Pathwise includes 10,000 campaign levels for offline play, a daily set of three puzzles, and timed rounds of one, three, or five minutes. Google Play Games syncs progress across devices.",
+    tags: ["Flutter", "Dart", "Android", "Google Play Games"],
+    links: {
+      github: "https://github.com/Tabletop-Games/Pathwise",
+    },
+    image: "/project/pathwise/banner.webp",
+    logo: "/project/pathwise/logo.webp",
+    accentColor: {
+      light: "#265B49",
+      dark: "#F5CC66",
+    },
+  },
+  {
     slug: "play-store-ai-review",
     license: "MIT",
     categories: ["Web", "AI Features"],
