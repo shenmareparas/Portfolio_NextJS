@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import sharp from "sharp";
 
 interface OgFontEntry {
   name: string;
@@ -10,7 +11,7 @@ interface OgFontEntry {
 
 const FONT_DIR = join(process.cwd(), "assets", "fonts");
 const LOGO_DIR = join(process.cwd(), "assets", "og", "logos");
-const PORTRAIT_PATH = join(process.cwd(), "public", "paras-portrait.png");
+const PORTRAIT_PATH = join(process.cwd(), "public", "paras-portrait.webp");
 
 let cachedFonts: OgFontEntry[] | null = null;
 let cachedPortrait: string | null = null;
@@ -50,11 +51,16 @@ export async function getOgFonts(): Promise<OgFontEntry[]> {
   return cachedFonts;
 }
 
+// next/og can read WebP dimensions but renders the embedded pixels transparent.
+async function getPngDataUrl(path: string) {
+  const png = await sharp(path).png().toBuffer();
+  return `data:image/png;base64,${png.toString("base64")}`;
+}
+
 export async function getPortraitDataUrl(): Promise<string> {
   if (cachedPortrait) return cachedPortrait;
 
-  const buffer = await readFile(PORTRAIT_PATH);
-  cachedPortrait = `data:image/png;base64,${buffer.toString("base64")}`;
+  cachedPortrait = await getPngDataUrl(PORTRAIT_PATH);
   return cachedPortrait;
 }
 
@@ -65,8 +71,7 @@ export async function getProjectLogoDataUrl(
   if (existing) return existing;
 
   try {
-    const buffer = await readFile(join(LOGO_DIR, `${slug}.png`));
-    const dataUrl = `data:image/png;base64,${buffer.toString("base64")}`;
+    const dataUrl = await getPngDataUrl(join(LOGO_DIR, `${slug}.webp`));
     cachedLogos.set(slug, dataUrl);
     return dataUrl;
   } catch {

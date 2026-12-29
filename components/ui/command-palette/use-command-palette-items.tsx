@@ -228,7 +228,7 @@ export function useCommandPaletteItems({
         id: "act-resume",
         category: "Actions",
         title: "Download Resume",
-        subtitle: "Open PDF CV in a new tab",
+        subtitle: "Open resume PDF in a new tab",
         icon: FileDown,
         actionLabel: "Open",
         keywords: ["resume", "cv", "pdf", "download resume", "experience"],

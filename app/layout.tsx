@@ -31,6 +31,10 @@ export const metadata: Metadata = {
   title: siteConfig.metadata.title,
   description: siteConfig.metadata.description,
   keywords: siteConfig.keywords,
+  icons: {
+    apple: { url: "/apple-icon", type: "image/png", sizes: "180x180" },
+    icon: [{ url: "/icon.webp", type: "image/webp", sizes: "512x512" }],
+  },
   metadataBase: new URL(siteConfig.url),
   openGraph: {
     ...siteConfig.metadata.openGraph,

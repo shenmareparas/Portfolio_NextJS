@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Review Desk">
+<rect width="64" height="64" rx="18" fill="#1967d2"/>
+<path d="M11 22a10 10 0 0 1 10-10h22a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H29L15 56V44a10 10 0 0 1-4-8Z" fill="#ffffff"/>
+<path d="m32 15 4.2 9 9.8 1.4-7.2 7 1.7 9.6-8.5-4.7-8.5 4.7 1.7-9.6-7.2-7 9.8-1.4Z" fill="#1967d2"/>
+<path d="m26.8 29.7 3.7 3.7L39 24.9" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+</svg>

@@ -28,20 +28,34 @@ Next.js App Router pages select data on the server. Pass small, serializable rec
 - [Site configuration](../data/config.ts) supplies metadata, the canonical URL, footer copy and the Formspree destination. [Contact settings](../data/contact.ts) control copy and message length. [Profile data](../data/profile.ts) supplies personal details and `profileWebsite` for QR sharing, vCards and preview branding. These URL settings currently differ.
 - [Metadata helpers](../lib/metadata.ts) build page metadata. Route-level preview files use [shared layouts](../components/og/), [local fonts and logos](../lib/og-assets.ts) and [the image response helper](../lib/og-response.ts). A preview logo uses the project slug as its filename even when the public screenshot directory has a different name.
 
+## Returning from a detail page
+
+[The template](../app/template.tsx) chooses a [filter provider](../components/providers/index-filters.tsx) for the current section. It wraps the transition so changing the animation wrapper preserves the filters. [ProjectsClient](../components/projects/projects-client.tsx) consumes the category, query, order and view. [BlogIndexClient](../components/blog/blog-index-client.tsx) uses the same pattern with a topic. The state lives in memory and resets on section exit or reload.
+
+[NavigationProvider](../components/providers/navigation-provider.tsx) tracks the previous pathname. Returning to the matching index uses `index-return` in [globals.css](../app/globals.css) for a 380 ms fade and scale when motion is allowed. [BackButton](../components/ui/back-button.tsx) uses history when the previous path matches the destination. There is no slug-based scroll target.
+
 ## Project filters and media
 
 [Filter logic](../lib/project-filters.ts) uses the nonempty `categories` array on each project for membership and counts. Search also matches titles, descriptions and technology tags. Categories overlap, so their counts can sum to more than All. VIT Bhopal Mess ships on mobile and web. S.Rocks.Music and Apple Vision Pro UI belong to both Mobile and UI Implementation. A backend service alone does not qualify an app for Web.
 
-| Project                 | Gallery contents                                                                              | Asset directory                                   |
-| ----------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| QuickShare for macOS    | Menubar, General Preferences, Discovery and Storage in both themes                            | [QuickShare](../public/project/quickshare-mac/)   |
-| InSync                  | Room chat, shared playlist, playback and connection settings in both themes, with sample data | [InSync](../public/project/insync/)               |
-| OrbsHacker              | Offline Orion previews for quest selection and progress                                       | [Orion](../public/project/orbshacker/)            |
-| NEXU5 Discord Music Bot | Offline previews of playback controls, queue and search using sample tracks                   | [NEXU5](../public/project/nexu5_music_bot/)       |
-| S.Rocks.Music           | Flutter service list and selection screens                                                    | [S.Rocks.Music](../public/project/s_rocks_music/) |
-| Apple Vision Pro UI     | Flutter introduction and product detail screens                                               | [Vision Pro](../public/project/vision_pro/)       |
+### Assets and links
 
-Use the paths in [project data](../data/projects.ts) directly. Directory names can differ from route slugs, and dark screenshots sometimes use an unsuffixed filename. The separate [social preview logos](../assets/og/logos/) use the route slug.
+| Task                 | Source or example                                                                                                                                                                                                      |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Add a project        | [Project contract](../types/project.ts), [catalog](../data/projects.ts) and [category membership tests](../tests/projects-and-metadata.test.ts)                                                                        |
+| Build a cover        | [QuickShare](../public/project/quickshare-mac/) and [E-Shop](../public/project/eshop/) show the 16:9 layout with edge patterns, left-aligned text and a single logo on the right.                                      |
+| Update a logo        | The list and detail page use `logo`. [Social previews](../assets/og/logos/) use a WebP named after the route slug.                                                                                                     |
+| Pair screenshots     | [Review Desk](../public/project/play_store_ai_review/) keeps its original `play-store-ai-review` slug. The image paths use underscores. One caption covers both themes.                                                |
+| Identify sample data | [AI Legal Advisor](../public/project/ai-legal-advisor/) shows a sample citation response. Keep the distinction between sample and live results in captions.                                                            |
+| Expose a demo        | [ProjectLinks](../components/projects/project-detail-parts.tsx) maps `demo` to Live Demo and `video` to Watch Demo. Ask for a Date uses [the verified invitation](https://ilike.vercel.app/). E-Shop links to a video. |
+| Show license terms   | [ProjectDetailSidebar](../components/projects/project-detail-sidebar.tsx) displays the license or “Not specified” for a null value. Chess uses GPL-3.0 and InSync uses Apache-2.0.                                     |
+
+The public asset directory can differ from the slug. Follow the record’s paths. [Cache settings](../next.config.ts) make public project assets immutable, so change the filename when replacing a deployed image.
+
+## Home and contact interactions
+
+- [Home](../app/page.tsx) and the [command palette](../components/ui/command-palette/use-command-palette-items.tsx) use the PDF path in [profile data](../data/profile.ts). The visible label is Resume and the palette still accepts “cv”.
+- [Home testimonials](../components/home/testimonials.tsx) render two copies of one group through [Marquee](../components/ui/marquee.tsx). [The motion hook](../hooks/use-draggable-marquee.ts) wraps the offset by the measured group distance. Reduced motion stops autoplay and leaves manual dragging available. [Contact testimonials](../components/contact/testimonial-carousel.tsx) have a separate carousel and pause control.
 
 ## Interaction ownership
 
@@ -59,5 +73,6 @@ Use the paths in [project data](../data/projects.ts) directly. Directory names c
 Use the [project commands](AGENTS.md#key-commands) and [test suite](../tests/) (`portfolio`, `blog`, `projects-and-metadata`, `github-and-stats`, `ui-helpers`, `about-layering`, and `theme-transition`).
 
 - For publishing changes, run the production-mode tests and build. Inspect the generated search index, sitemap and page output for draft slugs.
-- For navigation changes, check search, the shortcuts dialog, Escape, focus return and back links from articles and projects.
+- For navigation changes, set a filter, type a query, change the sort and switch to list view. Open a detail page and return with browser Back. Repeat with the page’s back link. Check all four selections, then leave the section and verify that defaults return. Repeat for Blog and Projects.
+- For testimonials, drag across the first and last cards in both directions at mobile and desktop widths. Check hover, keyboard focus, reduced motion and vertical touch scrolling.
 - For gallery changes, exercise both layouts, keyboard controls, reduced motion and a touch device. Check that vertical scrolling still works during horizontal gesture detection.

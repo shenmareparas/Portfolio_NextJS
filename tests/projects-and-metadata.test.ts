@@ -60,16 +60,28 @@ describe("project-filters", () => {
 
     assert.deepEqual(slugs("Mobile"), [
       "apple-vision-pro-ui",
+      "calculator",
       "chess",
       "cropshop",
+      "eshop",
       "expense-tracker",
+      "job-app-login",
       "music-player",
       "s-rocks-music",
       "stopwatch",
       "vitb-mess",
       "yodoc",
     ]);
-    assert.deepEqual(slugs("Web"), ["play-store-ai-review", "vitb-mess"]);
+    assert.deepEqual(slugs("Web"), [
+      "ai-legal-advisor",
+      "ask-for-date",
+      "codelens-ai",
+      "flutter-portfolio",
+      "neumorphic-portfolio",
+      "nextjs-portfolio",
+      "play-store-ai-review",
+      "vitb-mess",
+    ]);
     assert.deepEqual(slugs("Desktop"), [
       "insync",
       "live-wallpaper-engine-for-macos",
@@ -79,9 +91,16 @@ describe("project-filters", () => {
       "nexu5-discord-music-bot",
       "orbshacker",
     ]);
-    assert.deepEqual(slugs("AI Features"), ["chess", "play-store-ai-review"]);
+    assert.deepEqual(slugs("AI Features"), [
+      "ai-legal-advisor",
+      "chess",
+      "codelens-ai",
+      "play-store-ai-review",
+    ]);
     assert.deepEqual(slugs("UI Implementation"), [
       "apple-vision-pro-ui",
+      "job-app-login",
+      "neumorphic-portfolio",
       "s-rocks-music",
     ]);
   });
@@ -246,12 +265,13 @@ describe("robots and manifest", () => {
     assert.equal(config.sitemap, `${siteConfig.url}/sitemap.xml`);
   });
 
-  test("manifest references existing app icon metadata files", () => {
+  test("manifest references existing WebP icons", () => {
     const m = manifest();
     assert.equal(m.start_url, "/");
     assert.ok((m.icons?.length ?? 0) > 0);
     for (const icon of m.icons ?? []) {
-      assert.ok(existsSync(`app${icon.src}`), `missing icon: app${icon.src}`);
+      assert.equal(icon.type, "image/webp");
+      assert.ok(existsSync(`public${icon.src}`), `missing icon: ${icon.src}`);
     }
   });
 });

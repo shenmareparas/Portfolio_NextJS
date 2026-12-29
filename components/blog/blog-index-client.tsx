@@ -1,6 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import {
+  useBlogFilters,
+  type BlogSortOption,
+} from "@/components/providers/index-filters";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ArrowDownWideNarrow, Search, X } from "lucide-react";
 import { BlogCard } from "@/components/blog/blog-card";
@@ -14,9 +18,6 @@ import { triggerMobileHaptic } from "@/lib/haptics";
 import { COPY_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { BlogPostSummary } from "@/types/blog";
-
-type SortOption = "newest" | "oldest" | "shortest";
-type BlogViewMode = "grid" | "list";
 
 interface BlogIndexClientProps {
   posts: BlogPostSummary[];
@@ -60,10 +61,17 @@ function BlogGrid({
 }
 
 export function BlogIndexClient({ posts }: BlogIndexClientProps) {
-  const [selectedTag, setSelectedTag] = useState<string>("All");
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [sortBy, setSortBy] = useState<SortOption>("newest");
-  const [viewMode, setViewMode] = useState<BlogViewMode>("grid");
+  const {
+    category: selectedTag,
+    setCategory: setSelectedTag,
+    searchQuery,
+    setSearchQuery,
+    sortBy,
+    setSortBy,
+    viewMode,
+    setViewMode,
+    resetFilters,
+  } = useBlogFilters();
   const reduce = Boolean(useReducedMotion());
 
   const tagEntries = useMemo(() => {
@@ -119,9 +127,7 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
 
   function handleResetFilters() {
     triggerMobileHaptic("selection");
-    setSelectedTag("All");
-    setSearchQuery("");
-    setSortBy("newest");
+    resetFilters();
   }
 
   return (
@@ -199,7 +205,7 @@ export function BlogIndexClient({ posts }: BlogIndexClientProps) {
                 value={sortBy}
                 onChange={(event) => {
                   triggerMobileHaptic("selection");
-                  setSortBy(event.target.value as SortOption);
+                  setSortBy(event.target.value as BlogSortOption);
                 }}
                 className="h-10 rounded-xl border border-border/70 bg-background px-3 text-base sm:text-sm font-medium text-foreground transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >

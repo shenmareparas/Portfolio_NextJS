@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Scale } from "lucide-react";
 import { BackButton } from "@/components/ui/back-button";
 import { Badge } from "@/components/ui/badge";
 import { FadeIn } from "@/components/motion/fade-in";
@@ -73,6 +73,14 @@ export function ProjectDetailSidebar({
 
         <p className="max-w-[54ch] text-base leading-relaxed text-muted-foreground md:max-w-[62ch] xl:max-w-[54ch] xl:text-[1.05rem] 2xl:text-[1.125rem]">
           {project.fullDescription}
+        </p>
+
+        <p className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Scale className="size-4" aria-hidden="true" />
+          License
+          <span className="font-medium text-foreground">
+            {project.license ?? "Not specified"}
+          </span>
         </p>
 
         <div className="pt-1 md:flex md:justify-center xl:justify-start">

@@ -15,12 +15,14 @@ export interface Project {
   title: string;
   description: string;
   fullDescription: string;
+  license: string | null;
   featured?: boolean;
   categories: [ProjectGroup, ...ProjectGroup[]];
   tags: string[];
   links: {
     github?: string;
     demo?: string;
+    video?: string;
     playStore?: string;
     appStore?: string;
     githubAdmin?: string;

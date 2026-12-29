@@ -289,6 +289,24 @@ html[data-os="mac"] .shortcut-other {
   animation: review-progress 5s ease-in-out forwards;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes index-return {
+    from {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .index-return {
+    transform-origin: center 25vh;
+    animation: index-return 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-marquee-vertical {

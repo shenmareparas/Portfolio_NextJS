@@ -82,7 +82,7 @@ export function useDraggableMarquee({
 
       const P = period;
       const isPaused =
-        paused || isFocused || (pauseOnHover && isHovered && !isDragging);
+        paused || isFocused || isDragging || (pauseOnHover && isHovered);
       const baseSpeed =
         speedProp ?? (parsedDuration && P > 0 ? P / parsedDuration : 45);
       const target =
@@ -139,7 +139,7 @@ export function useDraggableMarquee({
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === "touch" || e.button !== 0) return;
+      if (!e.isPrimary || e.button !== 0) return;
       dragId = e.pointerId;
       dragStartX = e.clientX;
       dragStartY = e.clientY;
@@ -203,6 +203,8 @@ export function useDraggableMarquee({
     };
 
     const onPointerUp = (e: PointerEvent) => {
+      // A touch target loses implicit capture when the track takes over.
+      if (e.type === "lostpointercapture" && e.target !== root) return;
       if (dragId !== e.pointerId) return;
 
       if (dragActive) {
@@ -249,8 +251,9 @@ export function useDraggableMarquee({
       }
     };
 
-    const onFocusIn = () => {
-      isFocused = true;
+    const onFocusIn = (event: FocusEvent) => {
+      isFocused =
+        event.target instanceof Element && event.target.matches(":focus-visible");
       wake();
     };
 

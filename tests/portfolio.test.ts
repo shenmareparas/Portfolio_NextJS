@@ -88,9 +88,13 @@ test("dynamic preview logos and project media exist with matching metadata", () 
       typeof image === "string" ? [image] : [image.light, image.dark],
     );
     for (const src of [project.image, project.logo, ...images]) {
+      assert.ok(
+        src.endsWith(".webp") || (src === project.logo && src.endsWith(".svg")),
+        src,
+      );
       assert.ok(existsSync(`public${src}`), src);
     }
-    assert.ok(existsSync(`assets/og/logos/${project.slug}.png`), project.slug);
+    assert.ok(existsSync(`assets/og/logos/${project.slug}.webp`), project.slug);
     assert.equal(
       project.gallery?.length,
       project.galleryMeta?.length,

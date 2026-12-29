@@ -9,7 +9,6 @@ import { Card } from "@/components/ui/card";
 import { useNavigation } from "@/components/providers/navigation-provider";
 import { getProjectStyles } from "./project-styles";
 import { triggerMobileHaptic } from "@/lib/haptics";
-import { cn } from "@/lib/utils";
 import type { ProjectIndexItem } from "@/types/project";
 
 const MAX_VISIBLE_TAGS = 4;
@@ -28,7 +27,7 @@ export function ProjectShowcaseCard({
   const { previousPath } = useNavigation();
   const shouldAnimate =
     previousPath !== null && !previousPath.startsWith("/projects/");
-  const { logoIsSvg, badgeStyle, accentStyle } = getProjectStyles(project);
+  const { badgeStyle, accentStyle } = getProjectStyles(project);
   const visibleTags = project.tags.slice(0, MAX_VISIBLE_TAGS);
   const overflowCount = Math.max(0, project.tags.length - MAX_VISIBLE_TAGS);
 
@@ -66,7 +65,7 @@ export function ProjectShowcaseCard({
         </Link>
 
         {/* Flexible cover visual */}
-        <div className="relative min-h-[13rem] overflow-hidden bg-muted sm:min-h-[14rem]">
+        <div className="relative aspect-video shrink-0 overflow-hidden bg-muted">
           <Image
             src={project.image}
             alt={`${project.title} — ${project.description}`}
@@ -76,31 +75,6 @@ export function ProjectShowcaseCard({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105 group-focus-within:scale-105"
           />
-
-          {/* Subtle gradient scrim for logo badge contrast */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
-          />
-
-          {/* Floating app logo */}
-          <div className="pointer-events-none absolute bottom-3.5 left-3.5 sm:bottom-4 sm:left-4">
-            <div className="relative h-10 w-10">
-              <Image
-                src={project.logo}
-                alt=""
-                aria-hidden="true"
-                fill
-                sizes="40px"
-                className={cn(
-                  logoIsSvg ? "object-contain" : "rounded-lg object-cover",
-                  project.slug === "apple-vision-pro-ui" &&
-                    "rounded-lg bg-zinc-950 p-1.5 brightness-125",
-                  project.slug === "music-player" && "rounded-full bg-black",
-                )}
-              />
-            </div>
-          </div>
         </div>
 
         {/* Supporting details */}

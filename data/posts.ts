@@ -194,7 +194,7 @@ const rawPosts: BlogPost[] = [
       title: "Portfolio (Next.js)",
       description:
         "Open source portfolio built with Next.js 16, React 19, and Tailwind CSS.",
-      icon: "/logo.png",
+      icon: "/logo.webp",
       href: "https://github.com/shenmareparas/Portfolio_NextJS",
       ctaLabel: "GitHub",
     },

@@ -8,7 +8,7 @@ export interface BadgeTextures {
 
 const CARD_W = 640;
 const CARD_H = 900;
-const PORTRAIT_SRC = "/paras-portrait.png";
+const PORTRAIT_SRC = "/paras-portrait.webp";
 
 let portraitPromise: Promise<HTMLImageElement | null> | null = null;
 let texturesPromise: Promise<BadgeTextures> | null = null;

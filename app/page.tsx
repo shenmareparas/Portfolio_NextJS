@@ -65,7 +65,7 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View My CV <FileText className="h-4 w-4" />
+                  View My Resume <FileText className="h-4 w-4" />
                 </a>
               </HapticSlot>
             </Button>

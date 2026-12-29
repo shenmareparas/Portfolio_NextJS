@@ -24,7 +24,8 @@ export function BlogCard({
   index = 0,
 }: BlogCardProps) {
   const { previousPath } = useNavigation();
-  const shouldAnimate = previousPath !== null;
+  const shouldAnimate =
+    previousPath !== null && !previousPath.startsWith("/blog/");
   const isFeatured = variant === "featured";
   const { primary, lightTint, soft, vivid } = getCoverColors(post);
 

@@ -1,4 +1,4 @@
-import { Github, Smartphone, Globe } from "lucide-react";
+import { Github, Smartphone, Globe, Play } from "lucide-react";
 import { siGoogleplay } from "simple-icons/icons";
 import { SimpleIconComponent } from "@/components/ui/simple-icon";
 import { Button } from "@/components/ui/button";
@@ -50,6 +50,15 @@ export function ProjectLinks({ links }: { links?: Project["links"] }) {
           <HapticSlot haptic="medium">
             <a href={links.appStore} target="_blank" rel="noopener noreferrer">
               <Smartphone className="h-4 w-4" aria-hidden="true" /> App Store
+            </a>
+          </HapticSlot>
+        </Button>
+      )}
+      {links.video && (
+        <Button asChild className="gap-2 rounded-xl">
+          <HapticSlot haptic="medium">
+            <a href={links.video} target="_blank" rel="noopener noreferrer">
+              <Play className="h-4 w-4" aria-hidden="true" /> Watch Demo
             </a>
           </HapticSlot>
         </Button>

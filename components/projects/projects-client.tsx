@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo } from "react";
+import { useProjectFilters } from "@/components/providers/index-filters";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,7 +10,6 @@ import {
 } from "@/components/projects/project-list-row";
 import { ProjectShowcaseCard } from "@/components/projects/project-showcase-card";
 import { ProjectsToolbar } from "@/components/projects/projects-toolbar";
-import { useNavigation } from "@/components/providers/navigation-provider";
 import { getGlobalKeyboardNav } from "@/lib/keyboard-navigation";
 import {
   filterAndSortProjects,
@@ -18,26 +18,21 @@ import {
 import { triggerMobileHaptic } from "@/lib/haptics";
 import { COPY_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
-import type {
-  ProjectCategory,
-  ProjectIndexItem,
-  ProjectSortOption,
-  ProjectViewMode,
-} from "@/types/project";
+import type { ProjectIndexItem } from "@/types/project";
 
 export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
-  const { previousPath } = useNavigation();
-  const hasMountedRef = useRef(false);
   const reduce = Boolean(useReducedMotion());
-  const [isRestoring, setIsRestoring] = useState(
-    () =>
-      previousPath?.startsWith("/projects/") && previousPath !== "/projects",
-  );
-  const [selectedCategory, setSelectedCategory] =
-    useState<ProjectCategory>("All");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [sortBy, setSortBy] = useState<ProjectSortOption>("default");
-  const [viewMode, setViewMode] = useState<ProjectViewMode>("grid");
+  const {
+    category: selectedCategory,
+    setCategory: setSelectedCategory,
+    searchQuery,
+    setSearchQuery,
+    sortBy,
+    setSortBy,
+    viewMode,
+    setViewMode,
+    resetFilters,
+  } = useProjectFilters();
 
   const categoryCounts = useMemo(() => getCategoryCounts(projects), [projects]);
 
@@ -57,69 +52,27 @@ export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
     sortBy !== "default";
 
   useEffect(() => {
-    let restoreTimer: ReturnType<typeof setTimeout> | null = null;
-    let resetTimer: ReturnType<typeof setTimeout> | null = null;
-    let focusTimer: ReturnType<typeof setTimeout> | null = null;
+    if (!getGlobalKeyboardNav()) return;
 
-    if (isRestoring) {
-      const slug = previousPath?.split(/[?#]/)[0].split("/").pop();
-      if (slug) {
-        restoreTimer = setTimeout(() => {
-          const element = document.getElementById(slug);
-          if (element) {
-            element.scrollIntoView({
-              behavior: "instant",
-              block: "center",
-            });
-            if (getGlobalKeyboardNav()) {
-              const link = element.querySelector("a");
-              if (link) {
-                link.focus({ preventScroll: true });
-              }
-            }
-          }
-          setIsRestoring(false);
-        }, 0);
-      } else {
-        resetTimer = setTimeout(() => setIsRestoring(false), 0);
+    const focusTimer = setTimeout(() => {
+      if (document.querySelector('[role="dialog"], [aria-modal="true"]')) return;
+
+      const main = document.getElementById("main-content");
+      if (main && !main.contains(document.activeElement)) {
+        main.focus({ preventScroll: true });
       }
-    } else if (!hasMountedRef.current && getGlobalKeyboardNav()) {
-      focusTimer = setTimeout(() => {
-        const hasOpenDialog =
-          document.querySelector('[role="dialog"]') !== null ||
-          document.querySelector('[aria-modal="true"]') !== null;
-        if (hasOpenDialog) return;
+    }, 50);
 
-        const main = document.getElementById("main-content");
-        if (main && !main.contains(document.activeElement)) {
-          main.focus({ preventScroll: true });
-        }
-      }, 50);
-    }
-
-    hasMountedRef.current = true;
-
-    return () => {
-      if (restoreTimer) clearTimeout(restoreTimer);
-      if (resetTimer) clearTimeout(resetTimer);
-      if (focusTimer) clearTimeout(focusTimer);
-    };
-  }, [previousPath, isRestoring]);
+    return () => clearTimeout(focusTimer);
+  }, []);
 
   function handleResetFilters() {
     triggerMobileHaptic("selection");
-    setSelectedCategory("All");
-    setSearchQuery("");
-    setSortBy("default");
+    resetFilters();
   }
 
   return (
-    <div
-      className={cn(
-        "container mx-auto max-w-7xl space-y-10 px-4 py-12 transition-opacity duration-300 md:py-16",
-        isRestoring ? "opacity-0" : "opacity-100",
-      )}
-    >
+    <div className="container mx-auto max-w-7xl space-y-10 px-4 py-12 md:py-16">
       <header className="space-y-6 border-b border-border/60 pb-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-2">

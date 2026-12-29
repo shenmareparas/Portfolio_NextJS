@@ -1,7 +1,5 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-
 import { Testimonial } from "@/types/testimonial";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -55,61 +53,30 @@ function StarRating({
 
 function TestimonialCard({
   testimonial,
-  variant,
 }: {
   testimonial: Testimonial;
-  variant: "mobile" | "desktop";
 }) {
-  const isDesktop = variant === "desktop";
-
   return (
     <Card
-      tabIndex={isDesktop ? 0 : undefined}
-      className={cn(
-        "flex-none border border-zinc-200/50 dark:border-white/5 bg-white/50 dark:bg-zinc-900/40 backdrop-blur-md shadow-xl",
-        isDesktop
-          ? "w-[450px] mx-6 transition-[border-color,background-color] duration-300 hover:border-zinc-300/50 dark:hover:border-white/10 hover:bg-white/80 dark:hover:bg-zinc-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          : "w-[85vw] max-w-[350px] snap-center snap-always",
-      )}
+      tabIndex={0}
+      className="w-[85vw] max-w-[350px] flex-none border border-zinc-200/50 dark:border-white/5 bg-white/50 dark:bg-zinc-900/40 backdrop-blur-md shadow-xl md:mx-6 md:w-[450px] md:max-w-none transition-[border-color,background-color] duration-300 hover:border-zinc-300/50 dark:hover:border-white/10 hover:bg-white/80 dark:hover:bg-zinc-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <CardHeader className={isDesktop ? "pb-5" : "pb-4"}>
+      <CardHeader className="pb-4 md:pb-5">
         <div className="flex items-start justify-between">
-          <div
-            className={cn("flex items-center", isDesktop ? "gap-4" : "gap-3")}
-          >
-            <Avatar
-              className={cn(
-                "border border-zinc-200 dark:border-white/10",
-                isDesktop ? "h-11 w-11" : "h-10 w-10",
-              )}
-            >
+          <div className="flex items-center gap-3 md:gap-4">
+            <Avatar className="border border-zinc-200 dark:border-white/10 h-10 w-10 md:h-11 md:w-11">
               {testimonial.image && (
                 <AvatarImage src={testimonial.image} alt={testimonial.name} />
               )}
-              <AvatarFallback
-                className={cn(
-                  "bg-primary/5 text-primary font-medium",
-                  isDesktop ? "text-sm" : "text-xs",
-                )}
-              >
+              <AvatarFallback className="bg-primary/5 text-primary font-medium text-xs md:text-sm">
                 {getInitials(testimonial.name)}
               </AvatarFallback>
             </Avatar>
             <div>
-              <h3
-                className={cn(
-                  "font-semibold leading-none mb-1.5",
-                  isDesktop ? "text-base" : "text-sm",
-                )}
-              >
+              <h3 className="font-semibold leading-none mb-1.5 text-sm md:text-base">
                 {testimonial.name}
               </h3>
-              <div
-                className={cn(
-                  "flex items-center text-muted-foreground font-medium",
-                  isDesktop ? "gap-2 text-xs" : "gap-1.5 text-[11px]",
-                )}
-              >
+              <div className="flex items-center text-muted-foreground font-medium gap-1.5 text-[11px] md:gap-2 md:text-xs">
                 <span>{testimonial.project}</span>
                 {testimonial.platform && (
                   <>
@@ -124,25 +91,13 @@ function TestimonialCard({
               </div>
             </div>
           </div>
-          <div
-            className={cn(
-              "flex flex-col items-end",
-              isDesktop ? "gap-2" : "gap-1.5",
-            )}
-          >
+          <div className="flex flex-col items-end gap-1.5 md:gap-2">
             <StarRating stars={testimonial.stars} />
           </div>
         </div>
       </CardHeader>
-      <CardContent className={cn("pt-0", isDesktop && "pb-6")}>
-        <p
-          className={cn(
-            "text-[15px] font-normal",
-            isDesktop
-              ? "text-foreground/80 leading-7 tracking-wide"
-              : "text-foreground/90 leading-relaxed",
-          )}
-        >
+      <CardContent className="pt-0 md:pb-6">
+        <p className="text-[15px] font-normal text-foreground/90 leading-relaxed md:text-foreground/80 md:leading-7 md:tracking-wide">
           {testimonial.content}
         </p>
       </CardContent>
@@ -155,33 +110,6 @@ interface TestimonialsProps {
 }
 
 export function Testimonials({ testimonials }: TestimonialsProps) {
-  const [isMobilePaused, setIsMobilePaused] = useState(false);
-
-  const scrollRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (isMobilePaused || testimonials.length <= 1) return;
-    const timer = setInterval(() => {
-      if (scrollRef.current && window.innerWidth < 768) {
-        const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
-        if (Math.ceil(scrollLeft + clientWidth) >= scrollWidth - 20) {
-          scrollRef.current.scrollTo({ left: 0, behavior: "smooth" });
-        } else {
-          const firstChild = scrollRef.current.children[0] as HTMLElement;
-          const itemWidth = firstChild
-            ? firstChild.offsetWidth + 16
-            : clientWidth * 0.85;
-          scrollRef.current.scrollBy({
-            left: itemWidth,
-            behavior: "smooth",
-          });
-        }
-      }
-    }, 3500);
-
-    return () => clearInterval(timer);
-  }, [testimonials.length, isMobilePaused]);
-
   if (testimonials.length === 0) return null;
 
   return (
@@ -205,46 +133,19 @@ export function Testimonials({ testimonials }: TestimonialsProps) {
         </p>
       </div>
 
-      {/* Mobile View - Native Auto/Manual Scroll Container */}
-      <div
-        className="md:hidden w-full max-w-full relative overflow-hidden"
-        onMouseEnter={() => setIsMobilePaused(true)}
-        onMouseLeave={() => setIsMobilePaused(false)}
-        onTouchStart={() => setIsMobilePaused(true)}
-        onTouchEnd={() => setIsMobilePaused(false)}
-      >
-        <div
-          ref={scrollRef}
-          className="flex w-full overflow-x-auto snap-x snap-mandatory gap-4 px-4 py-8 motion-safe:scroll-smooth no-scrollbar"
-        >
-          {testimonials.map((testimonial) => (
-            <TestimonialCard
-              key={testimonial.name}
-              testimonial={testimonial}
-              variant="mobile"
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Desktop View - Marquee */}
-      <div className="hidden md:flex relative w-full max-w-full flex-col items-center justify-center overflow-hidden">
+      <div className="relative w-full overflow-hidden">
         <Marquee
           draggable
           pauseOnHover
           repeat={2}
-          className="[--duration:40s] py-12"
+          className="[--duration:40s] px-4 py-8 md:px-2 md:py-12"
         >
           {testimonials.map((testimonial) => (
-            <TestimonialCard
-              key={testimonial.name}
-              testimonial={testimonial}
-              variant="desktop"
-            />
+            <TestimonialCard key={testimonial.name} testimonial={testimonial} />
           ))}
         </Marquee>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-background dark:from-background" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-linear-to-l from-background dark:from-background" />
+        <div className="pointer-events-none absolute hidden md:block inset-y-0 left-0 w-1/3 bg-linear-to-r from-background dark:from-background" />
+        <div className="pointer-events-none absolute hidden md:block inset-y-0 right-0 w-1/3 bg-linear-to-l from-background dark:from-background" />
       </div>
     </section>
   );

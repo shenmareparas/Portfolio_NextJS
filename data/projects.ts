@@ -3,60 +3,144 @@ import type { Project, ProjectIndexItem } from "@/types/project";
 export const projects: Project[] = [
   {
     slug: "play-store-ai-review",
+    license: "MIT",
     categories: ["Web", "AI Features"],
-    title: "Play Store AI Console",
+    title: "Review Desk for Google Play",
     description:
-      "Developer console for fetching Google Play reviews, translating feedback, and publishing Gemini AI replies.",
+      "An inbox for Android teams to manage Google Play reviews, draft replies with Gemini, and track ratings across releases.",
     fullDescription:
-      "A developer console for managing Google Play reviews in one place. Pulls live feedback from the Google Play Developer API, imports historical CSV exports from Google Cloud Storage, and translates multilingual reviews at zero API cost. Generates on-brand replies with Gemini using custom prompts, per-review instructions, and 350-character guardrails, then publishes straight to the Play Console in one click.",
+      "Review Desk brings live Google Play reviews, CSV uploads, and historical reports from Cloud Storage into one inbox. Teams can filter by rating, language, app version, or reply status, then select release notes to guide Gemini’s drafts. Developers can edit each reply within Google Play’s 350-character limit and confirm it before publishing. Analytics show how ratings and review volume change across releases.",
     featured: true,
     tags: ["Next.js", "Gemini AI", "Google Play API", "TypeScript"],
     links: {
-      github: "https://github.com/shenmareparas/play-store-ai-review",
+      github: "https://github.com/shenmareparas/review-desk-for-google-play",
+      demo: "https://play-store-ai-review.vercel.app/",
     },
-    image: "/project/play_store_ai_review/banner.webp",
-    logo: "/project/play_store_ai_review/logo.webp",
+    image: "/project/play_store_ai_review/review-desk.webp",
+    logo: "/project/play_store_ai_review/logo.svg",
     accentColor: {
-      light: "#171717",
-      dark: "#F5F5F5",
+      light: "#1749B5",
+      dark: "#96ADFF",
     },
     share: {
-      title: "Play Store AI Console - Google Play Reviews with Gemini AI",
+      title: "Review Desk for Google Play",
       description:
-        "Specialized developer console for fetching Google Play reviews and automating contextual replies using Gemini AI.",
+        "Organize Google Play reviews, draft replies with Gemini, and compare feedback across app releases.",
     },
     galleryLayout: "vertical",
     gallery: [
       {
-        light: "/project/play_store_ai_review/1a.webp",
-        dark: "/project/play_store_ai_review/1b.webp",
+        light: "/project/play_store_ai_review/inbox-light.webp",
+        dark: "/project/play_store_ai_review/inbox-dark.webp",
       },
       {
-        light: "/project/play_store_ai_review/2a.webp",
-        dark: "/project/play_store_ai_review/2b.webp",
+        light: "/project/play_store_ai_review/analytics-light.webp",
+        dark: "/project/play_store_ai_review/analytics-dark.webp",
       },
       {
-        light: "/project/play_store_ai_review/3a.webp",
-        dark: "/project/play_store_ai_review/3b.webp",
+        light: "/project/play_store_ai_review/product-light.webp",
+        dark: "/project/play_store_ai_review/product-dark.webp",
       },
     ],
     galleryMeta: [
       {
-        title: "Live Reviews & AI Replies",
-        alt: "Play Store AI Console showing live Google Play reviews, automatic Japanese to English translation, and a published Gemini reply",
+        title: "Review Inbox",
+        alt: "Review Desk inbox with rating and language filters, a selected review requesting offline access, and an editable developer reply",
       },
       {
-        title: "Patch Notes & Release Context",
-        alt: "Play Store AI Console patch notes screen used to supply release highlights and bug fixes as context for Gemini replies",
+        title: "Review Analytics",
+        alt: "Analytics dashboard showing average rating, reply rate, monthly review volume, and breakdowns by app version and language",
       },
       {
-        title: "System Settings & AI Config",
-        alt: "Play Store AI Console settings screen for Google Play service account credentials, Cloud Storage URI, and Gemini AI model selection",
+        title: "Product Page",
+        alt: "Review Desk product page with a sample review, a suggested reply, and options to import a CSV or connect Google Play",
+      },
+    ],
+  },
+  {
+    slug: "codelens-ai",
+    license: "MIT",
+    categories: ["Web", "AI Features"],
+    title: "CodeLens AI",
+    description:
+      "Explore a GitHub repository with architecture diagrams, code complexity metrics, and an AI assistant.",
+    fullDescription:
+      "CodeLens AI helps developers find their way around an unfamiliar codebase. It reads a GitHub archive in memory and combines code complexity with commit history to highlight files that change often and are hard to maintain. Developers can explore an interactive architecture diagram, ask Gemini questions about the code, and export a Markdown onboarding guide.",
+    tags: ["React", "TypeScript", "ASP.NET Core", "Gemini AI", "Azure"],
+    links: {
+      github: "https://github.com/shenmareparas/CodeLens-AI",
+    },
+    image: "/project/codelens-ai/banner.webp",
+    logo: "/project/codelens-ai/logo.svg",
+    accentColor: {
+      light: "#A34B05",
+      dark: "#FFBA54",
+    },
+    galleryLayout: "vertical",
+    gallery: [
+      {
+        light: "/project/codelens-ai/preview-light.webp",
+        dark: "/project/codelens-ai/preview-dark.webp",
+      },
+      {
+        light: "/project/codelens-ai/pipeline-light.webp",
+        dark: "/project/codelens-ai/pipeline-dark.webp",
+      },
+      {
+        light: "/project/codelens-ai/features-light.webp",
+        dark: "/project/codelens-ai/features-dark.webp",
+      },
+    ],
+    galleryMeta: [
+      {
+        title: "Interactive Repository Demo",
+        alt: "CodeLens AI demo showing complexity, language distribution, and a Gemini summary for a sample repository",
+      },
+      {
+        title: "Repository Analysis",
+        alt: "Four stages of repository analysis from in-memory streaming to hotspot scoring and architecture documentation",
+      },
+      {
+        title: "Developer Tools",
+        alt: "Overview of code hotspots, architecture reports, interactive system maps, and cached audits",
+      },
+    ],
+  },
+  {
+    slug: "ai-legal-advisor",
+    license: "MIT",
+    categories: ["Web", "AI Features"],
+    title: "AI Legal Advisor",
+    description:
+      "A legal research prototype that matches housing and contract questions to official sources by jurisdiction.",
+    fullDescription:
+      "I built a React chat interface where people can choose a jurisdiction, ask follow-up questions, and open citations to read the original source. A Spring Boot API matches questions to a small sample catalog for California and Maharashtra and flags gaps in coverage. The prototype shows references by default. AI explanations require reviewed sources and a configured Vertex AI model.",
+    tags: ["React", "TypeScript", "Spring Boot", "Vertex AI", "Java", ".NET"],
+    links: {
+      github: "https://github.com/shenmareparas/ai-legal-advisor",
+    },
+    image: "/project/ai-legal-advisor/banner.webp",
+    logo: "/project/ai-legal-advisor/logo.webp",
+    accentColor: { light: "#244936", dark: "#B2DDA3" },
+    galleryLayout: "vertical",
+    gallery: [
+      "/project/ai-legal-advisor/workspace.webp",
+      "/project/ai-legal-advisor/citations.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Legal Research Workspace",
+        alt: "Renter help in California with a jurisdiction selector and suggested questions about deposits and repairs",
+      },
+      {
+        title: "Citation Cards (Sample Data)",
+        alt: "A sample deposit question with an expanded California Civil Code citation, a pending review label, and a link to the official source",
       },
     ],
   },
   {
     slug: "chess",
+    license: "GPL-3.0",
     categories: ["Mobile", "AI Features"],
     title: "Chess Offline: Play 2 Player",
     description:
@@ -143,6 +227,7 @@ export const projects: Project[] = [
   },
   {
     slug: "live-wallpaper-engine-for-macos",
+    license: "MIT",
     categories: ["Desktop"],
     title: "Live Wallpaper Engine for macOS",
     description:
@@ -227,6 +312,7 @@ export const projects: Project[] = [
   },
   {
     slug: "quickshare-mac",
+    license: "MIT",
     categories: ["Desktop"],
     title: "QuickShare for macOS",
     description:
@@ -240,8 +326,8 @@ export const projects: Project[] = [
     image: "/project/quickshare-mac/banner.webp",
     logo: "/project/quickshare-mac/logo.webp",
     accentColor: {
-      light: "#1376ce",
-      dark: "#76c7ff",
+      light: "#00746F",
+      dark: "#55DCCD",
     },
     galleryLayout: "vertical",
     gallery: [
@@ -283,6 +369,7 @@ export const projects: Project[] = [
   },
   {
     slug: "insync",
+    license: "Apache-2.0",
     categories: ["Desktop"],
     title: "InSync",
     description:
@@ -296,8 +383,8 @@ export const projects: Project[] = [
     image: "/project/insync/banner.webp",
     logo: "/project/insync/logo.webp",
     accentColor: {
-      light: "#7043d2",
-      dark: "#bda5ff",
+      light: "#7135B8",
+      dark: "#D0A6FF",
     },
     galleryLayout: "vertical",
     gallery: [
@@ -339,6 +426,7 @@ export const projects: Project[] = [
   },
   {
     slug: "orbshacker",
+    license: "MIT",
     categories: ["Bots & Automation"],
     title: "OrbsHacker",
     description:
@@ -352,8 +440,8 @@ export const projects: Project[] = [
     image: "/project/orbshacker/banner.webp",
     logo: "/project/orbshacker/orion-bolt.webp",
     accentColor: {
-      light: "#ab4278",
-      dark: "#ff99cd",
+      light: "#2352C7",
+      dark: "#80B7FF",
     },
     galleryLayout: "vertical",
     gallery: [
@@ -373,6 +461,7 @@ export const projects: Project[] = [
   },
   {
     slug: "vitb-mess",
+    license: "MIT",
     categories: ["Mobile", "Web"],
     title: "VIT Bhopal Mess",
     description:
@@ -474,6 +563,7 @@ export const projects: Project[] = [
   },
   {
     slug: "yodoc",
+    license: "MIT",
     categories: ["Mobile"],
     title: "YoDoc",
     description: "Symptom checker & first-aid recommendation mobile app.",
@@ -528,6 +618,7 @@ export const projects: Project[] = [
   },
   {
     slug: "cropshop",
+    license: "MIT",
     categories: ["Mobile"],
     title: "CropShop",
     description:
@@ -621,6 +712,7 @@ export const projects: Project[] = [
   },
   {
     slug: "s-rocks-music",
+    license: "MIT",
     categories: ["Mobile", "UI Implementation"],
     title: "S.Rocks.Music",
     description:
@@ -630,6 +722,8 @@ export const projects: Project[] = [
     tags: ["Flutter", "Dart", "UI Implementation", "Firebase", "Provider"],
     links: {
       github: "https://github.com/shenmareparas/S.Rocks.Music",
+      video:
+        "https://github.com/user-attachments/assets/9f6b0939-a049-4993-b8bb-13cff8b553ea",
     },
     image: "/project/s_rocks_music/banner.webp",
     logo: "/project/s_rocks_music/logo.webp",
@@ -648,6 +742,7 @@ export const projects: Project[] = [
   },
   {
     slug: "apple-vision-pro-ui",
+    license: "MIT",
     categories: ["Mobile", "UI Implementation"],
     title: "Apple Vision Pro UI",
     description:
@@ -683,6 +778,7 @@ export const projects: Project[] = [
   },
   {
     slug: "music-player",
+    license: "MIT",
     categories: ["Mobile"],
     title: "Music Player",
     description: "Native Android music streaming app with adaptive UI.",
@@ -724,7 +820,258 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "nextjs-portfolio",
+    license: "MIT",
+    categories: ["Web"],
+    title: "Next.js Portfolio",
+    description:
+      "My current portfolio brings searchable projects, engineering articles, and GitHub activity together in one site.",
+    fullDescription:
+      "I built this site with the Next.js App Router and TypeScript. Visitors can search projects by technology, filter articles by topic, and switch between grid and list views. Project galleries pair light and dark screenshots, while articles include interactive charts and code examples. A command palette provides keyboard shortcuts for navigating the site.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    links: {
+      github: "https://github.com/shenmareparas/Portfolio_NextJS",
+      demo: "https://shenmareparas.tech/",
+    },
+    image: "/project/nextjs-portfolio/banner.webp",
+    logo: "/project/nextjs-portfolio/logo.webp",
+    accentColor: { light: "#24272F", dark: "#D3D8E4" },
+    galleryLayout: "vertical",
+    gallery: [
+      {
+        light: "/project/nextjs-portfolio/home-light.webp",
+        dark: "/project/nextjs-portfolio/home-dark.webp",
+      },
+      {
+        light: "/project/nextjs-portfolio/projects-light.webp",
+        dark: "/project/nextjs-portfolio/projects-dark.webp",
+      },
+    ],
+    galleryMeta: [
+      {
+        title: "Home",
+        alt: "Personal introduction with navigation and links to projects and contact information",
+      },
+      {
+        title: "Project Browser",
+        alt: "Search and category filters above the Review Desk, CodeLens AI, and Chess project cards",
+      },
+    ],
+  },
+  {
+    slug: "neumorphic-portfolio",
+    license: "MIT",
+    categories: ["Web", "UI Implementation"],
+    title: "Neumorphic Portfolio",
+    description:
+      "An earlier single-page portfolio with raised cards, soft shadows, and a custom cursor.",
+    fullDescription:
+      "I used paired highlights and shadows to give the buttons and project cards a raised appearance. Visitors can browse skills, open project details, and read my résumé and testimonials on one page. The site follows the device color scheme and includes a manual theme switch.",
+    tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    links: {
+      github: "https://github.com/shenmareparas/Portfolio_Website_Neumorphism",
+      demo: "https://shenmareparasold.vercel.app/",
+    },
+    image: "/project/neumorphic-portfolio/banner.webp",
+    logo: "/project/neumorphic-portfolio/logo.webp",
+    accentColor: { light: "#B33E2A", dark: "#FFA08A" },
+    galleryLayout: "vertical",
+    gallery: [
+      {
+        light: "/project/neumorphic-portfolio/home-light.webp",
+        dark: "/project/neumorphic-portfolio/home-dark.webp",
+      },
+      {
+        light: "/project/neumorphic-portfolio/projects-light.webp",
+        dark: "/project/neumorphic-portfolio/projects-dark.webp",
+      },
+    ],
+    galleryMeta: [
+      {
+        title: "Introduction",
+        alt: "Introduction beside a laptop illustration with raised social and skills buttons",
+      },
+      {
+        title: "Project Gallery",
+        alt: "Raised cards for VIT Bhopal Mess, Chess, and Apple Vision Pro UI",
+      },
+    ],
+  },
+  {
+    slug: "flutter-portfolio",
+    license: "MIT",
+    categories: ["Web"],
+    title: "Flutter Portfolio Website",
+    description:
+      "A responsive personal portfolio with a custom cursor and interactive typography.",
+    fullDescription:
+      "I built an earlier version of my portfolio in Flutter for the web. Visitors move through four sections covering my introduction, background, skills, and contact information. A custom cursor and hover effects respond to pointer movement on desktop.",
+    tags: ["Flutter", "Dart", "Flutter Web"],
+    links: {
+      github: "https://github.com/shenmareparas/Portfolio_Website_Flutter",
+      demo: "https://shenmareparasflutter.vercel.app/",
+    },
+    image: "/project/flutter-portfolio/pattern.webp",
+    logo: "/project/flutter-portfolio/mark.webp",
+    accentColor: { light: "#006F79", dark: "#57DDDD" },
+    galleryLayout: "vertical",
+    gallery: [
+      "/project/flutter-portfolio/1.webp",
+      "/project/flutter-portfolio/2.webp",
+      "/project/flutter-portfolio/3.webp",
+      "/project/flutter-portfolio/4.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Introduction",
+        alt: "An introduction to Paras in large white type on a dark background",
+      },
+      {
+        title: "About",
+        alt: "About section with a short biography and oversized lettering",
+      },
+      {
+        title: "Skills",
+        alt: "Technology names grouped beside the Skills heading",
+      },
+      {
+        title: "Contact",
+        alt: "Contact section with a red invitation to start a conversation",
+      },
+    ],
+  },
+  {
+    slug: "job-app-login",
+    license: "MIT",
+    categories: ["Mobile", "UI Implementation"],
+    title: "Flutter Job App Login UI",
+    description:
+      "A two-screen job search app prototype with a welcome page and sign-in form.",
+    fullDescription:
+      "I built a Flutter prototype that takes job seekers from an illustrated welcome screen to a sign-in form. Register and Sign In open the same form, where users can show or hide their password. The Google, Apple, and Facebook buttons share a reusable widget. Authentication is outside the scope of this prototype.",
+    tags: ["Flutter", "Dart", "Material Design"],
+    links: {
+      github: "https://github.com/shenmareparas/Flutter-Job-App-Login-UI",
+      video:
+        "https://github.com/shenmareparas/Flutter-Job-App-Login-UI/assets/112749923/cccc8982-e6cc-46b2-8c3b-24c24c30e030",
+    },
+    image: "/project/job-app-login/pattern.webp",
+    logo: "/project/job-app-login/mark.webp",
+    accentColor: { light: "#B33649", dark: "#FF99A2" },
+    gallery: [
+      "/project/job-app-login/1.webp",
+      "/project/job-app-login/2.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Welcome",
+        alt: "Job search illustration above Register and Sign In buttons",
+      },
+      {
+        title: "Sign In",
+        alt: "Username and password fields with a visibility toggle and three social sign-in buttons",
+      },
+    ],
+  },
+  {
+    slug: "calculator",
+    license: "MIT",
+    categories: ["Mobile"],
+    title: "Calculator",
+    description:
+      "An Android calculator with expression evaluation, local history, and customizable themes.",
+    fullDescription:
+      "The calculator evaluates expressions with parentheses and operator precedence. It saves each expression, result, and timestamp on the device so users can revisit earlier calculations. The interface supports light, dark, and system themes, with device colors available on supported Android versions.",
+    tags: ["Flutter", "Dart", "Android", "SharedPreferences"],
+    links: {
+      github: "https://github.com/shenmareparas/Calculator",
+    },
+    image: "/project/calculator/banner.webp",
+    logo: "/project/calculator/logo.webp",
+    accentColor: { light: "#52552D", dark: "#CDD795" },
+    gallery: [
+      "/project/calculator/1.webp",
+      "/project/calculator/2.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Standard Calculator",
+        alt: "Calculator keypad with the expression 2 + 3 × 4 in the display",
+      },
+      {
+        title: "Appearance",
+        alt: "Theme settings for system, light, and dark modes and a system color switch",
+      },
+    ],
+  },
+  {
+    slug: "eshop",
+    license: "MIT",
+    categories: ["Mobile"],
+    title: "E-Shop",
+    description:
+      "An Android shopping demo with guest browsing and discounts controlled through Firebase Remote Config.",
+    fullDescription:
+      "E-Shop loads products from DummyJSON and lets shoppers browse as guests or sign in with Firebase. Product cards calculate discounted prices from the catalog data. A Remote Config setting controls whether shoppers see those discounts without requiring an app update.",
+    tags: ["Flutter", "Firebase", "Remote Config", "Android"],
+    links: {
+      github: "https://github.com/shenmareparas/eshop",
+      video: "https://youtu.be/qthu4VJdIV0",
+    },
+    image: "/project/eshop/pattern.webp",
+    logo: "/project/eshop/mark.webp",
+    accentColor: { light: "#244CB5", dark: "#93B8FF" },
+    gallery: [
+      "/project/eshop/1.webp",
+      "/project/eshop/2.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Sign In",
+        alt: "E-Shop login form with password recovery and a guest browsing option",
+      },
+      {
+        title: "Registration",
+        alt: "Account creation form with a profile photo picker and password confirmation",
+      },
+    ],
+  },
+  {
+    slug: "ask-for-date",
+    license: "MIT",
+    categories: ["Web"],
+    title: "Ask for a Date",
+    description:
+      "A playful invitation with animated illustrations and a No button that moves away.",
+    fullDescription:
+      "I built a two-page React invitation that responds to both mouse and touch input. Hovering over No or tapping it moves the button to a random spot. Choosing Yes opens a celebration page with a link to plan the date on WhatsApp.",
+    tags: ["React", "JavaScript", "React Router", "CSS"],
+    links: {
+      github: "https://github.com/shenmareparas/AskForDate",
+      demo: "https://ilike.vercel.app/",
+    },
+    image: "/project/ask-for-date/pattern.webp",
+    logo: "/project/ask-for-date/mark.webp",
+    accentColor: { light: "#AF235D", dark: "#FF95C4" },
+    galleryLayout: "vertical",
+    gallery: [
+      "/project/ask-for-date/invitation.webp",
+      "/project/ask-for-date/confirmation.webp",
+    ],
+    galleryMeta: [
+      {
+        title: "Invitation",
+        alt: "Animated character above Yes and No buttons on a turquoise gradient",
+      },
+      {
+        title: "Confirmation",
+        alt: "Celebration page with a character illustration and a button to plan the date",
+      },
+    ],
+  },
+  {
     slug: "stopwatch",
+    license: "MIT",
     categories: ["Mobile"],
     title: "Stopwatch",
     description: "Neumorphic Timer App",
@@ -768,6 +1115,7 @@ export const projects: Project[] = [
   },
   {
     slug: "expense-tracker",
+    license: "MIT",
     categories: ["Mobile"],
     title: "Expense Tracker",
     description:
@@ -877,6 +1225,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nexu5-discord-music-bot",
+    license: "MIT",
     categories: ["Bots & Automation"],
     title: "NEXU5 Discord Music Bot",
     description:
