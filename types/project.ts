@@ -16,7 +16,6 @@ export interface Project {
   description: string;
   fullDescription: string;
   license: string | null;
-  featured?: boolean;
   categories: [ProjectGroup, ...ProjectGroup[]];
   tags: string[];
   links: {

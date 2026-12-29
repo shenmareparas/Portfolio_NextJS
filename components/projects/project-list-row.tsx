@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { rememberProjectScroll } from "@/components/providers/smooth-scroll-provider";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +31,7 @@ export function ProjectListRow({ project }: ProjectListRowProps) {
       />
 
       <Link
+        onNavigate={rememberProjectScroll}
         href={`/projects/${project.slug}`}
         onClick={() => triggerMobileHaptic("light")}
         className={cn(
@@ -38,7 +40,7 @@ export function ProjectListRow({ project }: ProjectListRowProps) {
         )}
       >
         {/* Project logo */}
-        <div className="relative h-10 w-10 shrink-0 md:h-11 md:w-11">
+        <div className="relative h-10 w-10 shrink-0 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105 motion-safe:group-focus-within:scale-105 md:h-11 md:w-11">
           <Image
             src={project.logo}
             alt=""

@@ -30,7 +30,6 @@ export const projects: Project[] = [
       "An inbox for Android teams to manage Google Play reviews, draft replies with Gemini, and track ratings across releases.",
     fullDescription:
       "Review Desk brings live Google Play reviews, CSV uploads, and historical reports from Cloud Storage into one inbox. Teams can filter by rating, language, app version, or reply status, then select release notes to guide Gemini’s drafts. Developers can edit each reply within Google Play’s 350-character limit and confirm it before publishing. Analytics show how ratings and review volume change across releases.",
-    featured: true,
     tags: ["Next.js", "Gemini AI", "Google Play API", "TypeScript"],
     links: {
       github: "https://github.com/shenmareparas/review-desk-for-google-play",
@@ -167,7 +166,6 @@ export const projects: Project[] = [
       "Feature-rich offline chess game with Stockfish AI and pass-and-play 2-player mode.",
     fullDescription:
       "Built a high-performance cross-platform chess game using Flutter and the Flame engine. Features the Stockfish 19 AI engine across 5 difficulty levels, offline pass-and-play multiplayer, timed matches, and customizable board themes. Gained 961k+ downloads and maintained a 4+ star rating on the Play Store.",
-    featured: true,
     tags: ["Flutter", "Dart", "Flame Engine", "Chess AI", "Android", "iOS"],
     links: {
       github: "https://github.com/shenmareparas/Chess",
@@ -254,7 +252,6 @@ export const projects: Project[] = [
       "Native macOS dynamic desktop & lock screen wallpaper engine built with Swift and SwiftUI.",
     fullDescription:
       "A native macOS menu bar app built in pure Swift, AppKit, and SwiftUI to render smooth, animated wallpapers on the desktop and lock screen. Features hardware-accelerated HEVC playback, an integrated YouTube video downloader, multi-monitor support, and zero-CPU occlusion pausing when windows are covered.",
-    featured: true,
     tags: [
       "Swift",
       "SwiftUI",
@@ -881,7 +878,7 @@ export const projects: Project[] = [
   {
     slug: "neumorphic-portfolio",
     license: "MIT",
-    categories: ["Web", "UI Implementation"],
+    categories: ["Web"],
     title: "Neumorphic Portfolio",
     description:
       "An earlier single-page portfolio with raised cards, soft shadows, and a custom cursor.",
@@ -1313,7 +1310,8 @@ function toProjectIndexItem({
 }
 
 export const projectIndex = projects.map(toProjectIndexItem);
-const featured = projects.filter((project) => project.featured);
-export const featuredProjects = (featured.length ? featured : projects)
-  .slice(0, 3)
-  .map(toProjectIndexItem);
+
+const featuredSlugs = ["play-store-ai-review", "insync", "quickshare-mac"];
+export const featuredProjects = featuredSlugs.flatMap((slug) =>
+  projectIndex.filter((project) => project.slug === slug),
+);

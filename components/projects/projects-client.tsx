@@ -3,6 +3,7 @@
 import { useEffect, useMemo } from "react";
 import { useProjectFilters } from "@/components/providers/index-filters";
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   PROJECT_LIST_COLUMNS,
@@ -20,9 +21,25 @@ import { COPY_EASE } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import type { ProjectIndexItem } from "@/types/project";
 
+const oldProjectSlugs = [
+  "s-rocks-music",
+  "flutter-portfolio",
+  "neumorphic-portfolio",
+  "ask-for-date",
+  "stopwatch",
+  "eshop",
+  "calculator",
+  "job-app-login",
+  "apple-vision-pro-ui",
+  "music-player",
+  "yodoc",
+];
+
 export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
-  const reduce = Boolean(useReducedMotion());
+  const reduce = useReducedMotion();
   const {
+    showOld,
+    setShowOld,
     category: selectedCategory,
     setCategory: setSelectedCategory,
     searchQuery,
@@ -50,6 +67,17 @@ export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
     selectedCategory !== "All" ||
     searchQuery.trim().length > 0 ||
     sortBy !== "default";
+
+  const visibleProjects = hasActiveFilter
+    ? filteredProjects
+    : filteredProjects.filter((project) => !oldProjectSlugs.includes(project.slug));
+  const older = hasActiveFilter
+    ? []
+    : filteredProjects
+        .filter((project) => oldProjectSlugs.includes(project.slug))
+        .sort(
+          (a, b) => oldProjectSlugs.indexOf(a.slug) - oldProjectSlugs.indexOf(b.slug),
+        );
 
   useEffect(() => {
     if (!getGlobalKeyboardNav()) return;
@@ -125,56 +153,117 @@ export function ProjectsClient({ projects }: { projects: ProjectIndexItem[] }) {
           </Button>
         </div>
       ) : (
-        <AnimatePresence mode="wait" initial={false}>
-          {viewMode === "list" ? (
-            <m.section
-              key="list"
-              aria-label="Projects list"
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
-            >
-              <div
-                aria-hidden="true"
-                className={cn(
-                  "hidden items-center gap-5 border-b border-border/60 px-3 pb-3 text-xs font-medium text-muted-foreground md:grid",
-                  PROJECT_LIST_COLUMNS,
-                )}
-              >
-                <span />
-                <span>Project</span>
-                <span>Stack</span>
-                <span className="w-4" />
-              </div>
-              <div className="divide-y divide-border/40 border-b border-border/40">
-                {filteredProjects.map((project) => (
-                  <ProjectListRow key={project.slug} project={project} />
-                ))}
-              </div>
-            </m.section>
-          ) : (
-            <m.section
-              key="grid"
-              aria-label="Projects grid"
-              initial={reduce ? false : { opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? undefined : { opacity: 0, y: -6 }}
-              transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
-              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {filteredProjects.map((project, index) => (
-                <ProjectShowcaseCard
-                  key={project.slug}
-                  project={project}
-                  index={index}
-                  preload={index < 2}
-                />
-              ))}
-            </m.section>
+        <>
+          {visibleProjects.length > 0 && (
+            <ProjectResults projects={visibleProjects} viewMode={viewMode} />
           )}
-        </AnimatePresence>
+          {older.length > 0 && (
+            <div>
+              <div className="flex items-center gap-4">
+                <div className="h-px flex-1 bg-border/60" />
+                <Button
+                  variant="outline"
+                  aria-expanded={showOld}
+                  aria-controls="old-projects"
+                  onClick={() => {
+                    triggerMobileHaptic("selection");
+                    setShowOld((open) => !open);
+                  }}
+                >
+                  {showOld ? "Hide old projects" : "View old projects"}
+                  <span className="text-muted-foreground">{older.length}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={cn("size-4 motion-safe:transition-transform", showOld && "rotate-180")}
+                  />
+                </Button>
+                <div className="h-px flex-1 bg-border/60" />
+              </div>
+              <div id="old-projects" inert={!showOld}>
+                <AnimatePresence initial={false}>
+                  {showOld && (
+                    <m.div
+                      key="older"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reduce ? 0 : 0.32, ease: COPY_EASE }}
+                      className="overflow-clip"
+                    >
+                      <div className="pt-8">
+                        <ProjectResults projects={older} viewMode={viewMode} old />
+                      </div>
+                    </m.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          )}
+        </>
       )}
     </div>
+  );
+}
+
+function ProjectResults({
+  projects,
+  viewMode,
+  old = false,
+}: {
+  projects: ProjectIndexItem[];
+  viewMode: "list" | "grid";
+  old?: boolean;
+}) {
+  const reduce = Boolean(useReducedMotion());
+  return (
+    <AnimatePresence mode="wait" initial={false}>
+      {viewMode === "list" ? (
+        <m.section
+          key="list"
+          aria-label={old ? "Old projects list" : "Projects list"}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
+        >
+          <div
+            aria-hidden="true"
+            className={cn(
+              "hidden items-center gap-5 border-b border-border/60 px-3 pb-3 text-xs font-medium text-muted-foreground md:grid",
+              PROJECT_LIST_COLUMNS,
+            )}
+          >
+            <span />
+            <span>Project</span>
+            <span>Stack</span>
+            <span className="w-4" />
+          </div>
+          <div className="divide-y divide-border/40 border-b border-border/40">
+            {projects.map((project) => (
+              <ProjectListRow key={project.slug} project={project} />
+            ))}
+          </div>
+        </m.section>
+      ) : (
+        <m.section
+          key="grid"
+          aria-label={old ? "Old projects grid" : "Projects grid"}
+          initial={reduce ? false : { opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduce ? undefined : { opacity: 0, y: -6 }}
+          transition={{ duration: reduce ? 0 : 0.22, ease: COPY_EASE }}
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {projects.map((project, index) => (
+            <ProjectShowcaseCard
+              key={project.slug}
+              project={project}
+              index={index}
+              preload={!old && index < 2}
+            />
+          ))}
+        </m.section>
+      )}
+    </AnimatePresence>
   );
 }

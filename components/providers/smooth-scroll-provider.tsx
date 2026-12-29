@@ -33,6 +33,14 @@ export function useSmoothScroll() {
 
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
+export function rememberProjectScroll() {
+  if (window.location.pathname !== "/projects") return;
+  window.history.replaceState(
+    { ...window.history.state, projectScrollY: window.scrollY },
+    "",
+  );
+}
+
 export function SmoothScrollProvider({
   children,
 }: {
@@ -75,12 +83,16 @@ export function SmoothScrollProvider({
   useEffect(() => {
     // Only reset scroll on client-side route changes so browser refreshes restore position
     if (prevPathnameRef.current === pathname) return;
+    const returning = pathname === "/projects" &&
+      prevPathnameRef.current.startsWith("/projects/");
+    const top = returning ? window.history.state?.projectScrollY ?? 0 : 0;
     prevPathnameRef.current = pathname;
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
+      lenisRef.current.resize();
+      lenisRef.current.scrollTo(top, { immediate: true });
     } else {
-      window.scrollTo(0, 0);
+      window.scrollTo(0, top);
     }
   }, [pathname]);
 

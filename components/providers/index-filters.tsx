@@ -13,6 +13,7 @@ function createIndexFilters<Category extends string, Sort extends string>(
     const [category, setCategory] = useState(initialCategory);
     const [searchQuery, setSearchQuery] = useState("");
     const [sortBy, setSortBy] = useState(initialSort);
+    const [showOld, setShowOld] = useState(false);
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
     function resetFilters() {
@@ -28,6 +29,8 @@ function createIndexFilters<Category extends string, Sort extends string>(
       setSearchQuery,
       sortBy,
       setSortBy,
+      showOld,
+      setShowOld,
       viewMode,
       setViewMode,
       resetFilters,

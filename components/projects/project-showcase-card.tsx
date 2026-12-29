@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { rememberProjectScroll } from "@/components/providers/smooth-scroll-provider";
 import Link from "next/link";
 import { m } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -57,6 +58,7 @@ export function ProjectShowcaseCard({
         </div>
 
         <Link
+          onNavigate={rememberProjectScroll}
           href={`/projects/${project.slug}`}
           onClick={() => triggerMobileHaptic("light")}
           className="absolute inset-0 z-10 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--project-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-background dark:focus-visible:ring-[var(--project-accent-dark)]"

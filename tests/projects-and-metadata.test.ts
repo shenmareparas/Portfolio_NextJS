@@ -101,7 +101,6 @@ describe("project-filters", () => {
     assert.deepEqual(slugs("UI Implementation"), [
       "apple-vision-pro-ui",
       "job-app-login",
-      "neumorphic-portfolio",
       "s-rocks-music",
     ]);
   });
@@ -195,6 +194,14 @@ describe("getProjectStyles", () => {
 });
 
 describe("featuredProjects", () => {
+  test("keeps the homepage selection in display order", () => {
+    assert.deepEqual(featuredProjects.map((project) => project.slug), [
+      "play-store-ai-review",
+      "insync",
+      "quickshare-mac",
+    ]);
+  });
+
   test("selects at most three unique projects present in projects", () => {
     assert.ok(featuredProjects.length >= 1 && featuredProjects.length <= 3);
     const allSlugs = new Set(projects.map((p) => p.slug));
