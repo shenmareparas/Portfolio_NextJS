@@ -34,7 +34,7 @@ I build mobile, desktop and web apps, and write about what I learn after shippin
 | [Home](https://shenmareparas.tech)              | View my [resume](public/ParasShenmare_Resume.pdf), explore a year of GitHub activity or swipe through the looping testimonials. Reduced motion turns off automatic scrolling.                                                     |
 | [Contact](https://shenmareparas.tech/contact)   | Send a message through the contact form.                                                                                                                                                                                          |
 
-The [catalog](data/projects.ts) lists 25 projects, including [Pathwise](https://shenmareparas.tech/projects/pathwise), an Android puzzle game. The homepage and footer feature Review Desk for Google Play, InSync and QuickShare for macOS, in that order. Six projects link to live demos and three include video walkthroughs.
+The [catalog](data/projects.ts) lists 25 projects, including [Pathwise](https://shenmareparas.tech/projects/pathwise), an Android puzzle game. The homepage and footer feature Review Desk for Google Play, InSync and QuickShare for macOS, in that order. Seven projects link to live demos and three include video walkthroughs.
 
 In the default **All** view, select **View old projects** to expand 11 older entries. Search, choose a category or change the sort order to see all matches together. Going back from a project restores your scroll position and keeps the older section open if you expanded it.
 
@@ -68,7 +68,7 @@ bun dev
 
 Open [localhost:3000](http://localhost:3000). No environment variables are required for local development.
 
-- **GitHub activity** uses public contribution data by default. To enable GraphQL, set the optional server-side `GITHUB_TOKEN` in `.env.local`. The [route](app/api/github-contributions/route.ts) revalidates hourly.
+- **GitHub activity** uses public contribution data by default. To enable GraphQL, set the optional server-side `GITHUB_TOKEN` in `.env.local`. The [route](app/api/github-contributions/route.ts) revalidates hourly. The annual total counts up when it enters view. Hover over the number or replay the graph to see it again. With reduced motion enabled, the final total appears immediately.
 - **Contact form** submissions go to the Formspree URL in [data/config.ts](data/config.ts), including from local builds. If you fork the site, configure your own endpoint before submitting a test message.
 
 ## Update content
@@ -76,6 +76,10 @@ Open [localhost:3000](http://localhost:3000). No environment variables are requi
 [Add a project](#add-a-project) · [Publish an article](#publish-an-article) · [Edit profile and site settings](#edit-profile-and-site-settings) · [Run checks](#checks-and-production-builds)
 
 ### Add a project
+
+Lead with what visitors can do. Use the short description for the main task and the full description for concrete interactions and limitations. Verify feature tags against the running app.
+
+The [Flutter](https://flutter.shenmareparas.tech/) and [Neumorphic](https://old.shenmareparas.tech/) galleries use desktop captures from their live sites. [AI Legal Advisor](https://legal.shenmareparas.tech/) shows the homepage, a sample conversation and two chat views in both themes.
 
 1. Add a [project record](types/project.ts) to [data/projects.ts](data/projects.ts) with a unique, stable slug. Keep the slug when renaming a project so existing links still work. To change the homepage and footer picks, edit the three entries in `featuredSlugs` and update the [display order test](tests/projects-and-metadata.test.ts). To group a project under **View old projects**, add its slug to `oldProjectSlugs` in [ProjectsClient](components/projects/projects-client.tsx).
 2. Choose one or more categories and update the [category tests](tests/projects-and-metadata.test.ts). Tags help visitors search. Categories determine filter membership. Credit the original design or upstream project where applicable.

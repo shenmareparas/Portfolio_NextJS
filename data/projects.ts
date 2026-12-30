@@ -198,20 +198,20 @@ export const projects: Project[] = [
     galleryLayout: "vertical",
     gallery: [
       {
-        light: "/project/ai-legal-advisor/landing-light.webp",
-        dark: "/project/ai-legal-advisor/landing-dark.webp",
+        light: "/project/ai-legal-advisor/desktop-landing-light.webp",
+        dark: "/project/ai-legal-advisor/desktop-landing-dark.webp",
       },
       {
-        light: "/project/ai-legal-advisor/example-light.webp",
-        dark: "/project/ai-legal-advisor/example-dark.webp",
+        light: "/project/ai-legal-advisor/desktop-example-light.webp",
+        dark: "/project/ai-legal-advisor/desktop-example-dark.webp",
       },
       {
-        light: "/project/ai-legal-advisor/chat-light.webp",
-        dark: "/project/ai-legal-advisor/chat-dark.webp",
+        light: "/project/ai-legal-advisor/desktop-chat-light.webp",
+        dark: "/project/ai-legal-advisor/desktop-chat-dark.webp",
       },
       {
-        light: "/project/ai-legal-advisor/contract-light.webp",
-        dark: "/project/ai-legal-advisor/contract-dark.webp",
+        light: "/project/ai-legal-advisor/desktop-contract-light.webp",
+        dark: "/project/ai-legal-advisor/desktop-contract-dark.webp",
       },
     ],
     galleryMeta: [
@@ -990,12 +990,12 @@ export const projects: Project[] = [
     galleryLayout: "vertical",
     gallery: [
       {
-        light: "/project/neumorphic-portfolio/home-light.webp",
-        dark: "/project/neumorphic-portfolio/home-dark.webp",
+        light: "/project/neumorphic-portfolio/desktop-home-light.webp",
+        dark: "/project/neumorphic-portfolio/desktop-home-dark.webp",
       },
       {
-        light: "/project/neumorphic-portfolio/projects-light.webp",
-        dark: "/project/neumorphic-portfolio/projects-dark.webp",
+        light: "/project/neumorphic-portfolio/desktop-projects-light.webp",
+        dark: "/project/neumorphic-portfolio/desktop-projects-dark.webp",
       },
     ],
     galleryMeta: [
@@ -1027,10 +1027,10 @@ export const projects: Project[] = [
     accentColor: { light: "#006F79", dark: "#57DDDD" },
     galleryLayout: "vertical",
     gallery: [
-      "/project/flutter-portfolio/1.webp",
-      "/project/flutter-portfolio/2.webp",
-      "/project/flutter-portfolio/3.webp",
-      "/project/flutter-portfolio/4.webp",
+      "/project/flutter-portfolio/desktop-intro.webp",
+      "/project/flutter-portfolio/desktop-about.webp",
+      "/project/flutter-portfolio/desktop-projects.webp",
+      "/project/flutter-portfolio/desktop-experience.webp",
     ],
     galleryMeta: [
       {

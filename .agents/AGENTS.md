@@ -59,6 +59,9 @@ Read the relevant guide in `node_modules/next/dist/docs/` before writing code. U
 
 ### Projects
 
+- Lead descriptions with the main task or interaction. Avoid first-person build summaries and verify tags against the deployed product.
+- Refresh Flutter Portfolio and Neumorphic Portfolio from their live desktop sites at 1440 × 850. Keep mobile screenshots out of these two galleries. Check both themes for Neumorphic Portfolio and AI Legal Advisor. Give replacements new filenames because the project image cache lasts a year.
+
 - Edit [projects.ts](../data/projects.ts) for project content. Use `featuredProjects` on the homepage and `projectIndex` on the projects page. Reuse `getProjectStyles` from `components/projects/project-styles.ts` for grid and list styles. Keep category rules and counts in `lib/project-filters.ts`.
   - Keep `role` and `timeline` out of project records. Select three unique slugs in `featuredSlugs` for the homepage and footer. Update the display order test when changing the picks. Keep the catalog order independent and omit featured badges and filters on `/projects`.
   - [ProjectShowcaseCard](../components/projects/project-showcase-card.tsx) renders a single 16:9 cover, a wrapping title, a two-line summary and up to four tags with an overflow count. The artwork includes the logo. Keep the card free of duplicate logo overlays and shading. [ProjectListRow](../components/projects/project-list-row.tsx) uses the separate logo and up to three tags. Match the blog list swatch zoom on hover and keyboard focus (105% over 500 ms). Respect reduced motion.
