@@ -2,6 +2,7 @@
 
 import { useEffect, useReducer, useRef } from "react";
 import { ArrowUpRight, RotateCcw } from "lucide-react";
+import CountUp from "@/components/ui/count-up";
 import { githubProfile } from "@/data/github-profile";
 import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
 import type { GithubContributionData } from "@/types/github";
@@ -127,8 +128,19 @@ export function GitHubActivity() {
           <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
             {state.data ? (
               <>
-                <span className="font-mono font-semibold text-[#1a7f37] dark:text-[#39d353] tabular-nums">
-                  {state.data.totalContributions.toLocaleString("en-US")}
+                <span className="inline-grid font-mono font-semibold text-[#1a7f37] dark:text-[#39d353] tabular-nums">
+                  <span className="text-transparent col-start-1 row-start-1 select-none">
+                    {state.data.totalContributions.toLocaleString("en-US")}
+                  </span>
+                  <span aria-hidden="true" className="col-start-1 row-start-1 text-right">
+                    <CountUp
+                      key={state.replayKey}
+                      to={state.data.totalContributions}
+                      duration={1}
+                      separator=","
+                      replayOnHover
+                    />
+                  </span>
                 </span>{" "}
                 contributions in the past year.
               </>

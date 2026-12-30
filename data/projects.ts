@@ -184,12 +184,13 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web", "AI Features"],
     title: "AI Legal Advisor",
-    description: "Explore rental and contract questions with linked sources.",
+    description: "Explore rental and contract questions with links to official legal sources.",
     fullDescription:
-      "I built AI Legal Advisor to help people trace a legal question back to its source. The homepage walks through sample conversations, and the chat lets you choose a location, ask follow-up questions and open citations. A Spring Boot API matches questions to a small, unreviewed sample catalog covering rentals and contracts in California and contracts in Maharashtra. When a topic falls outside that catalog, the app flags the gap. AI explanations require reviewed sources and a configured Vertex AI model.",
+      "AI Legal Advisor pairs answers to legal questions with excerpts from official sources. Choose California or Maharashtra, then ask about a rental issue, explore a contract clause or look up a law. The chat remembers the selected location for follow-up questions. Each citation links to the original government source. The prototype uses a limited, unreviewed source catalog.",
     tags: ["React", "Spring Boot", "Vertex AI", "Java", "TypeScript", "Bun"],
     links: {
       github: "https://github.com/shenmareparas/ai-legal-advisor",
+      demo: "https://legal.shenmareparas.tech/",
     },
     image: "/project/ai-legal-advisor/scales-banner.webp",
     logo: "/project/ai-legal-advisor/scales-icon.webp",
@@ -228,7 +229,7 @@ export const projects: Project[] = [
       },
       {
         title: "Contract Review",
-        alt: "The Maharashtra workspace offers prompts about agreements and termination clauses.",
+        alt: "Contract review chat with prompts about agreements and termination clauses.",
       },
     ],
   },
@@ -239,7 +240,7 @@ export const projects: Project[] = [
     title: "Chess Offline: Play 2 Player",
     description: "Play offline against Stockfish or pass the phone to a friend.",
     fullDescription:
-      "Built a high-performance cross-platform chess game using Flutter and the Flame engine. Features the Stockfish 19 AI engine across 5 difficulty levels, offline pass-and-play multiplayer, timed matches, and customizable board themes. Gained 961k+ downloads and maintained a 4+ star rating on the Play Store.",
+      "Chess Offline lets players share a device for a match or challenge Stockfish 19 at five difficulty levels. Players can set a match timer and customize the board theme. The Flutter and Flame game has over 961,000 downloads and a rating of at least four stars on Google Play.",
     tags: [
       "Flutter",
       "Stockfish",
@@ -415,7 +416,7 @@ export const projects: Project[] = [
     title: "QuickShare for macOS",
     description: "Send files and links between Mac and Android over Wi-Fi.",
     fullDescription:
-      "QuickShare builds on the NearDrop protocol core. I added a native macOS transfer panel with accept and decline controls, integrated notifications, and improved Wi-Fi transfers with pipelining and loopback tests.",
+      "QuickShare brings nearby file transfers to macOS. A native panel shows incoming requests with options to accept or decline, and system notifications alert users to new transfers. QuickShare uses the NearDrop protocol core and pipelines data over Wi-Fi. Loopback tests cover the transfer logic.",
     tags: ["Swift", "macOS", "Android", "Wi-Fi", "NearDrop", "Quick Share"],
     links: {
       github: "https://github.com/shenmareparas/QuickShare-Mac",
@@ -471,7 +472,7 @@ export const projects: Project[] = [
     title: "InSync",
     description: "Sync video playback with friends on macOS and Windows.",
     fullDescription:
-      "InSync is an unofficial fork of Syncplay. I built native interfaces with SwiftUI for macOS and WinUI 3 for Windows. Both communicate with the Python playback engine through a JSON bridge. I also added automated tests that run without a graphical interface.",
+      "InSync keeps video playback in sync across macOS and Windows so groups can watch together. This unofficial Syncplay fork pairs a SwiftUI interface on macOS and a WinUI 3 interface on Windows with a shared Python playback engine. Both communicate with the engine through a JSON bridge. Automated tests run without a graphical interface.",
     tags: [
       "SwiftUI",
       "WinUI 3",
@@ -535,7 +536,7 @@ export const projects: Project[] = [
     title: "OrbsHacker",
     description: "Track Discord Quest progress and claim rewards in one place.",
     fullDescription:
-      "OrbsHacker runs inside the Discord desktop client on macOS and Windows. My work on its Orion dashboard focused on keeping the panel open while idle, refreshing quest availability, and showing a clear error with a retry option when a reward claim fails.",
+      "OrbsHacker runs inside the Discord desktop client on macOS and Windows. Its Orion dashboard stays open when idle, refreshes the list of available quests and offers a retry option if a reward claim fails.",
     tags: ["JavaScript", "Discord", "Windows", "macOS"],
     links: {
       github: "https://github.com/shenmareparas/orbshacker",
@@ -569,7 +570,7 @@ export const projects: Project[] = [
     title: "VIT Bhopal Mess",
     description: "Search live dining hall menus at VIT Bhopal from any device.",
     fullDescription:
-      "Engineered a Flutter-based cross-platform mobile application (Android/iOS) and responsive website that allows VIT students to instantly check available mess food items. Reduced food waste by 20% and cut average food-search time by 15% for over 10,000 daily users. Achieved 4,000+ Play Store downloads with 4.8★ rating and 3,000+ daily website visits.",
+      "VIT Bhopal Mess lets students check dining hall menus on Android, iOS and the web. The service reaches over 10,000 daily users, with a 20% reduction in food waste and a 15% drop in average search time. The app has over 4,000 downloads and a 4.8-star rating on Google Play. The website receives over 3,000 visits a day.",
     tags: [
       "Flutter",
       "Firebase",
@@ -670,7 +671,7 @@ export const projects: Project[] = [
     title: "YoDoc",
     description: "Check symptoms and find first aid tips on your phone.",
     fullDescription:
-      "Developed a health-tech mobile application that enables users to input symptoms and receive instant first-aid and over-the-counter medication suggestions. Focused on clean UI/UX and reliable medical data presentation. Reduced user-reported bugs by 25% through rigorous code audits.",
+      "YoDoc suggests first-aid steps and over-the-counter medications based on symptoms entered in the app. Code audits helped reduce user-reported bugs by 25%.",
     tags: ["Flutter", "Android", "iOS", "Dart", "First Aid"],
     links: {
       github: "https://github.com/shenmareparas/yodoc",
@@ -818,7 +819,7 @@ export const projects: Project[] = [
     title: "S.Rocks.Music",
     description: "A Flutter catalog of music services based on a mobile design.",
     fullDescription:
-      "I turned a reference design into a working Flutter app. I built reusable widgets for the search bar, promotional banner, service cards, and bottom navigation. Tapping a card opens a screen that confirms the selected service. The app uses Firebase for data and Provider for state management.",
+      "S.Rocks.Music presents music services as a collection of tappable cards. Selecting a card opens a screen confirming the chosen service. The Flutter app translates a reference design into reusable widgets for search, promotions, service cards and navigation. Firebase supplies the data and Provider manages app state.",
     tags: ["Flutter", "Firebase", "Provider", "Dart", "UI Implementation"],
     links: {
       github: "https://github.com/shenmareparas/S.Rocks.Music",
@@ -847,7 +848,7 @@ export const projects: Project[] = [
     title: "Apple Vision Pro UI",
     description: "Browse an Apple Vision Pro storefront recreated in Flutter.",
     fullDescription:
-      "I built a working Flutter app from a reference design for Apple Vision Pro. I implemented the product introduction and detail screens, including the headset imagery, pricing, and preorder button.",
+      "Apple Vision Pro UI takes visitors from a headset introduction to a product page with detailed imagery, pricing and a preorder button. The Flutter prototype recreates both screens from a reference design.",
     tags: [
       "Flutter",
       "Dart",
@@ -930,9 +931,9 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web"],
     title: "Next.js Portfolio",
-    description: "Explore my projects, engineering blog and GitHub activity.",
+    description: "Browse projects, engineering articles and GitHub activity.",
     fullDescription:
-      "I built this site with the Next.js App Router and TypeScript. Visitors can search projects by technology, filter articles by topic, and switch between grid and list views. Project galleries pair light and dark screenshots, while articles include interactive charts and code examples. A command palette provides keyboard shortcuts for navigating the site.",
+      "This Next.js portfolio brings projects, engineering articles and GitHub activity together. Visitors can search projects by technology, filter articles by topic and switch between grid and list views. Project galleries pair light and dark screenshots, while articles include interactive charts and code examples. A command palette supports keyboard navigation throughout the site.",
     tags: [
       "Next.js",
       "TypeScript",
@@ -975,13 +976,13 @@ export const projects: Project[] = [
     license: "MIT",
     categories: ["Web"],
     title: "Neumorphic Portfolio",
-    description: "Explore an earlier portfolio with soft shadows and raised cards.",
+    description: "A single-page portfolio with raised project cards and light and dark themes.",
     fullDescription:
-      "I used paired highlights and shadows to give the buttons and project cards a raised appearance. Visitors can browse skills, open project details, and read my résumé and testimonials on one page. The site follows the device color scheme and includes a manual theme switch.",
+      "Neumorphic Portfolio uses highlights and soft shadows to give buttons and project cards a raised appearance. Visitors can browse projects, explore work history and download a résumé on one page. The site follows the device’s color scheme and includes a manual theme switch.",
     tags: ["JavaScript", "Bootstrap", "CSS", "HTML", "Neumorphism"],
     links: {
-      github: "https://github.com/shenmareparas/Portfolio_Website_Neumorphism",
-      demo: "https://shenmareparasold.vercel.app/",
+      github: "https://github.com/shenmareparas/Portfolio_Neumorphism",
+      demo: "https://old.shenmareparas.tech/",
     },
     image: "/project/neumorphic-portfolio/banner.webp",
     logo: "/project/neumorphic-portfolio/logo.webp",
@@ -1004,7 +1005,7 @@ export const projects: Project[] = [
       },
       {
         title: "Project Gallery",
-        alt: "Raised cards for VIT Bhopal Mess, Chess, and Apple Vision Pro UI",
+        alt: "Raised cards for Pathwise, Review Desk for Google Play and CodeLens AI",
       },
     ],
   },
@@ -1012,14 +1013,14 @@ export const projects: Project[] = [
     slug: "flutter-portfolio",
     license: "MIT",
     categories: ["Web"],
-    title: "Flutter Portfolio Website",
-    description: "A Flutter portfolio with interactive type and a custom cursor.",
+    title: "Flutter Portfolio",
+    description: "A Flutter Web portfolio with oversized headings and vertical navigation.",
     fullDescription:
-      "I built an earlier version of my portfolio in Flutter for the web. Visitors move through four sections covering my introduction, background, skills, and contact information. A custom cursor and hover effects respond to pointer movement on desktop.",
-    tags: ["Flutter Web", "Dart", "Responsive Design"],
+      "Flutter Portfolio uses oversized headings, turquoise shapes and red punctuation to mark each section of a scrolling page. Vertical navigation on desktop links to projects, work experience, skills, certifications and contact details. On phones, the introduction stacks the headline above a short bio.",
+    tags: ["Flutter Web", "Dart", "Responsive Design", "SVG", "Google Fonts"],
     links: {
-      github: "https://github.com/shenmareparas/Portfolio_Website_Flutter",
-      demo: "https://shenmareparasflutter.vercel.app/",
+      github: "https://github.com/shenmareparas/Portfolio_Flutter",
+      demo: "https://flutter.shenmareparas.tech/",
     },
     image: "/project/flutter-portfolio/pattern.webp",
     logo: "/project/flutter-portfolio/mark.webp",
@@ -1034,19 +1035,19 @@ export const projects: Project[] = [
     galleryMeta: [
       {
         title: "Introduction",
-        alt: "An introduction to Paras in large white type on a dark background",
+        alt: "Large white “Hello. I am Paras” headline beside vertical navigation on a dark background",
       },
       {
         title: "About",
-        alt: "About section with a short biography and oversized lettering",
+        alt: "Short biography and a Know More link beside an oversized About heading",
       },
       {
-        title: "Skills",
-        alt: "Technology names grouped beside the Skills heading",
+        title: "Projects",
+        alt: "Project cards for Pathwise, Review Desk for Google Play and CodeLens AI",
       },
       {
-        title: "Contact",
-        alt: "Contact section with a red invitation to start a conversation",
+        title: "Experience",
+        alt: "Work history and technology stacks beside an oversized Experience heading",
       },
     ],
   },
@@ -1057,7 +1058,7 @@ export const projects: Project[] = [
     title: "Flutter Job App Login UI",
     description: "A job search prototype with welcome and sign-in screens.",
     fullDescription:
-      "I built a Flutter prototype that takes job seekers from an illustrated welcome screen to a sign-in form. Register and Sign In open the same form, where users can show or hide their password. The Google, Apple, and Facebook buttons share a reusable widget. Authentication is outside the scope of this prototype.",
+      "This Flutter prototype takes job seekers from an illustrated welcome screen to a sign-in form. Register and Sign In open the same form, where users can show or hide their password. The Google, Apple and Facebook buttons share a reusable widget. The prototype covers the interface only and does not authenticate users.",
     tags: [
       "Flutter",
       "Dart",
@@ -1165,7 +1166,7 @@ export const projects: Project[] = [
     title: "Ask for a Date",
     description: "Send a playful invite with a No button that dodges the cursor.",
     fullDescription:
-      "I built a two-page React invitation that responds to both mouse and touch input. Hovering over No or tapping it moves the button to a random spot. Choosing Yes opens a celebration page with a link to plan the date on WhatsApp.",
+      "Ask for a Date is a playful two-page invitation built with React. The No button jumps to a random spot when someone hovers over it or taps it. Choosing Yes opens a celebration page with a WhatsApp link to plan the date.",
     tags: ["React", "React Router", "JavaScript", "CSS", "WhatsApp"],
     links: {
       github: "https://github.com/shenmareparas/AskForDate",
