@@ -3,7 +3,6 @@
 import { ProjectIndexItem } from "@/types/project";
 import { ProjectShowcaseCard } from "@/components/projects/project-showcase-card";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { triggerMobileHaptic } from "@/lib/haptics";
 
@@ -13,16 +12,22 @@ export function FeaturedProjects({
   projects: ProjectIndexItem[];
 }) {
   return (
-    <section className="container mx-auto px-4 py-12 md:py-24 lg:py-32">
-      <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-          Featured Projects
+    <section className="mx-auto w-full max-w-6xl px-5 py-12 md:px-10 md:py-16">
+      <div className="mb-8 flex items-center justify-between gap-3">
+        <h2 className="text-2xl min-[380px]:text-3xl font-bold tracking-tighter sm:text-4xl">
+          Selected work
         </h2>
-        <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-          Here&apos;s a curated selection showcasing my expertise
-        </p>
+        <Link
+          className="group inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 text-sm font-medium no-underline"
+          href="/projects"
+          onClick={() => triggerMobileHaptic("medium")}
+        >
+          All projects{" "}
+          <ArrowRight className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+        </Link>
       </div>
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+      <div className="grid gap-6 md:grid-cols-3 md:gap-4 lg:gap-6">
         {projects.map((project, index) => (
           <ProjectShowcaseCard
             key={project.slug}
@@ -30,13 +35,6 @@ export function FeaturedProjects({
             index={index}
           />
         ))}
-      </div>
-      <div className="flex justify-center mt-12">
-        <Button asChild variant="outline" size="lg" className="gap-2">
-          <Link href="/projects" onClick={() => triggerMobileHaptic("medium")}>
-            View All Projects <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Button>
       </div>
     </section>
   );

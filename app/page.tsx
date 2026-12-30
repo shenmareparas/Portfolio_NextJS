@@ -2,14 +2,13 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HapticSlot } from "@/components/ui/haptic-slot";
 import { ArrowRight, FileText } from "lucide-react";
-import { ScrollHint } from "@/components/ui/scroll-hint";
 import { Metadata } from "next";
 import { profile } from "@/data/profile";
 import { siteConfig } from "@/data/config";
 import { buildPageMetadata } from "@/lib/metadata";
 
 import { FeaturedProjects } from "@/components/home/featured-projects";
-import { featuredProjects } from "@/data/projects";
+import { featuredProjects, projectIndex } from "@/data/projects";
 import { TechStackLoop } from "@/components/home/tech-stack-loop";
 
 import { Testimonials } from "@/components/home/testimonials";
@@ -31,25 +30,42 @@ export const metadata: Metadata = {
   },
 };
 
+const reviewProjects: Record<string, string> = {
+  "VIT Bhopal Mess": "vitb-mess",
+  Chess: "chess",
+  YoDoc: "yodoc",
+};
+
+const reviews = testimonials.flatMap((review) => {
+  const app = projectIndex.find(
+    ({ slug }) => slug === reviewProjects[review.project],
+  );
+  return app ? [{ ...review, slug: app.slug, logo: app.logo }] : [];
+});
+
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col items-center w-full max-w-full overflow-x-clip">
-      <section className="space-y-6 pb-20 pt-6 md:pb-12 md:pt-10 lg:py-24 [@media(max-height:750px)]:py-8 min-h-[calc(100svh-5rem)] sm:min-h-[calc(100svh-5.5rem)] lg:min-h-[calc(100svh-6rem)] flex flex-col justify-center relative w-full">
-        <div className="container mx-auto px-4 flex max-w-[64rem] flex-col items-center gap-6 text-center">
-          <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight">
-            Hi, I&apos;m <span className="text-primary">{profile.name}</span>
-          </h1>
-          <h2 className="font-heading text-2xl sm:text-2xl md:text-3xl text-primary">
-            Software Developer
-          </h2>
-          <p className="max-w-[42rem] leading-normal text-muted-foreground sm:text-xl sm:leading-8">
-            {profile.description}
+      <section className="mx-auto w-full max-w-6xl px-5 py-16 text-center md:py-24">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-[.18em] text-muted-foreground">
+            {profile.title}
           </p>
-          <div className="flex flex-col gap-4 sm:flex-row">
-            <Button asChild size="lg" className="w-full sm:w-auto gap-2">
+          <h1 className="mt-5 text-[clamp(3.5rem,9vw,7.5rem)] font-bold leading-none tracking-[-.07em] text-balance">
+            {profile.fullName}
+          </h1>
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground md:text-xl">
+            I build fast, accessible web, mobile, and desktop apps.
+          </p>
+          <div className="mt-8 flex justify-center gap-3">
+            <Button
+              asChild
+              size="lg"
+              className="h-12 rounded-full px-3 min-[360px]:px-5"
+            >
               <HapticSlot haptic="medium">
                 <Link href="/projects">
-                  View Projects <ArrowRight className="h-4 w-4" />
+                  View projects <ArrowRight />
                 </Link>
               </HapticSlot>
             </Button>
@@ -57,7 +73,7 @@ export default function Home() {
               asChild
               variant="outline"
               size="lg"
-              className="w-full sm:w-auto gap-2"
+              className="h-12 rounded-full px-3 min-[360px]:px-5"
             >
               <HapticSlot haptic="light">
                 <a
@@ -65,24 +81,15 @@ export default function Home() {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View My Resume <FileText className="h-4 w-4" />
+                  <FileText /> Resume
                 </a>
               </HapticSlot>
             </Button>
           </div>
         </div>
-
-        {/* Scroll Hint */}
-        <div className="absolute inset-x-0 bottom-[calc(1.5rem+env(safe-area-inset-bottom,0px))] md:bottom-6 flex justify-center [@media(max-height:500px)]:hidden md:[@media(max-height:750px)]:hidden">
-          <ScrollHint
-            label="Scroll"
-            targetId="tech-stack"
-            ariaLabel="Scroll to content"
-          />
-        </div>
       </section>
 
-      {/* Technologies / Tools Logo Loop */}
+      {/* Technologies */}
       <TechStackLoop />
 
       {/* Featured Projects */}
@@ -95,7 +102,7 @@ export default function Home() {
       <GitHubActivity />
 
       {/* Testimonials Section */}
-      <Testimonials testimonials={testimonials} />
+      <Testimonials testimonials={reviews} />
     </div>
   );
 }

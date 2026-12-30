@@ -24,6 +24,7 @@ export interface CanvasPalette {
 
 export interface SceneDrawArgs {
   ctx: CanvasRenderingContext2D;
+  compact: boolean;
   width: number;
   height: number;
   data: GithubContributionData;

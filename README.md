@@ -31,8 +31,12 @@ I build mobile, desktop and web apps, and write about what I learn after shippin
 | [Projects](https://shenmareparas.tech/projects) | Search by name, category or technology. Switch between grid and list views, then open [QuickShare for Mac](https://shenmareparas.tech/projects/quickshare-mac) and toggle the theme to compare screenshots.                       |
 | [Blog](https://shenmareparas.tech/blog)         | Explore the interactive charts in [my chess app analytics](https://shenmareparas.tech/blog/chess-app-analytics-deep-dive) or read [how I built this portfolio](https://shenmareparas.tech/blog/fast-accessible-nextjs-portfolio). |
 | [About](https://shenmareparas.tech/about)       | Drag and flip the 3D developer badge, or open my [digital business card](https://shenmareparas.tech/qr) to save a vCard.                                                                                                          |
-| [Home](https://shenmareparas.tech)              | View my [resume](public/ParasShenmare_Resume.pdf), explore a year of GitHub activity or swipe through the looping testimonials. Reduced motion turns off automatic scrolling.                                                     |
+| [Home](https://shenmareparas.tech)              | View my [resume](public/ParasShenmare_Resume.pdf), explore projects by skill and filter Google Play reviews by app.                                                                                                               |
 | [Contact](https://shenmareparas.tech/contact)   | Send a message through the contact form.                                                                                                                                                                                          |
+
+The homepage shows one review per app. Choose **View all** to browse every review or filter by app without leaving the page. The review panel opens as a bottom sheet on phones and a centered dialog on larger screens. Its transitions respect reduced motion.
+
+The GitHub contribution count covers the past year. The graph shows the latest 28 weeks on phones and the full year on wider screens, where it also shows streaks and active days.
 
 The [catalog](data/projects.ts) lists 25 projects, including [Pathwise](https://shenmareparas.tech/projects/pathwise), an Android puzzle game. The homepage and footer feature Review Desk for Google Play, InSync and QuickShare for macOS, in that order. Seven projects link to live demos and three include video walkthroughs.
 
@@ -122,7 +126,7 @@ Production pages, previews and search use `visiblePosts`, which excludes drafts 
 | Social links and GitHub account                        | [Social profiles](data/socials.tsx)                                                        |
 | Work, education and credentials                        | [Experience](data/experience.ts) and [education](data/education.ts)                        |
 | Skills, technologies and focus areas                   | [Skills](data/skills.tsx), [logos](data/tech-logos.tsx) and [expertise](data/expertise.ts) |
-| Endorsements and article charts                        | [Testimonials](data/testimonials.ts) and [chess analytics](data/chess-analytics.ts)        |
+| App reviews and article charts                         | [Reviews](data/testimonials.ts) and [chess analytics](data/chess-analytics.ts)             |
 
 ## Architecture
 

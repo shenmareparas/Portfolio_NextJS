@@ -1,99 +1,63 @@
-"use client";
-
-import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { expertise } from "@/data/expertise";
-import {
-  ChevronDown,
-  Smartphone,
-  Code,
-  Globe,
-  Palette,
-  LucideIcon,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
-import { useMobileHaptics } from "@/hooks/use-mobile-haptics";
-
-const iconMap: Record<string, LucideIcon> = {
-  smartphone: Smartphone,
-  code: Code,
-  globe: Globe,
-  palette: Palette,
-};
+import { projectIndex } from "@/data/projects";
 
 export function Expertise() {
-  const [openItem, setOpenItem] = useState<string | null>(null);
-  const haptic = useMobileHaptics();
-
-  const toggleItem = (id: string) => {
-    haptic.trigger("selection");
-    setOpenItem(openItem === id ? null : id);
-  };
-
   return (
-    <section className="container mx-auto px-4 py-12 md:py-24 lg:py-32">
-      <div className="flex flex-col items-center justify-center space-y-4 text-center mb-12">
-        <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">
-          Area of Expertise
-        </h2>
-        <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-          My technical skills and professional focus areas.
-        </p>
-      </div>
-      <div className="mx-auto max-w-3xl space-y-4">
-        {expertise.map((item) => {
-          const Icon = iconMap[item.icon];
-          const isOpen = openItem === item.id;
-          const panelId = `expertise-panel-${item.id}`;
+    <section className="mx-auto w-full max-w-6xl px-5 py-8 md:px-10 md:py-16">
+      <h2 className="mb-4 md:mb-8 text-3xl font-bold tracking-tighter sm:text-4xl">
+        Expertise
+      </h2>
+      <div className="border-b border-border">
+        {expertise.map(({ title, tools, description, project }) => {
+          const example = projectIndex.find(({ slug }) => slug === project);
+          const projectName =
+            project === "chess"
+              ? "Chess"
+              : project === "play-store-ai-review"
+                ? "Review Desk"
+                : example?.title;
           return (
-            <div
-              key={item.id}
-              className="border border-zinc-200 dark:border-white/10 rounded-xl bg-card text-card-foreground shadow-sm overflow-hidden"
+            <article
+              key={project}
+              className="relative grid grid-cols-[2.5rem_1fr] items-center gap-x-3 gap-y-2 border-t border-border py-5 md:grid-cols-[12rem_1fr_10rem] md:gap-5 md:py-8 lg:grid-cols-[16rem_1fr_13rem] lg:gap-10"
             >
-              <button
-                type="button"
-                aria-expanded={isOpen}
-                aria-controls={panelId}
-                onClick={() => toggleItem(item.id)}
-                className="flex w-full items-center justify-between p-6 text-left font-medium transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset"
-              >
-                <div className="flex items-center gap-3">
-                  {Icon && (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                      <Icon
-                        className="h-5 w-5 text-primary"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  )}
-                  <span className="text-lg md:text-xl font-semibold">
-                    {item.title}
-                  </span>
-                </div>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={cn(
-                    "h-5 w-5 text-muted-foreground transition-transform duration-200",
-                    isOpen && "rotate-180",
-                  )}
-                />
-              </button>
-              <div
-                id={panelId}
-                inert={!isOpen}
-                className={cn(
-                  "grid transition-[grid-template-rows,opacity] duration-300 ease-in-out",
-                  isOpen
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0",
-                )}
-              >
-                <div className="overflow-hidden">
-                  <div className="px-6 pb-6 pt-0 text-muted-foreground leading-relaxed pl-[4.5rem]">
-                    {item.description}
-                  </div>
-                </div>
+              <div className="col-start-2 pr-5 md:col-auto md:pr-0">
+                <h3 className="text-base font-semibold min-[360px]:text-lg lg:text-xl tracking-tight">
+                  {title}
+                </h3>
+                <p className="mt-0.5 text-xs md:mt-2 md:text-sm text-muted-foreground">
+                  {tools}
+                </p>
               </div>
-            </div>
+              <p className="hidden md:block leading-relaxed text-muted-foreground">
+                {description}
+              </p>
+              {example && (
+                <Link
+                  href={`/projects/${project}`}
+                  className="group col-span-2 pl-[3.25rem] text-sm font-medium no-underline after:absolute after:inset-0 md:col-auto md:grid md:min-h-11 md:grid-cols-[2.25rem_1fr_auto] md:items-center md:gap-3 md:pl-0 md:after:hidden"
+                >
+                  {example.logo && (
+                    <Image
+                      src={example.logo}
+                      alt=""
+                      width={34}
+                      height={34}
+                      className="absolute top-6 left-0 size-10 rounded-xl md:static md:size-9 md:rounded-lg"
+                    />
+                  )}
+                  <span>{projectName}</span>
+                  <span className="font-normal leading-relaxed text-muted-foreground md:hidden">
+                    {" · "}
+                    {example.description}
+                  </span>
+                  <ArrowUpRight className="absolute top-6 right-0 size-4 shrink-0 md:static motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                </Link>
+              )}
+            </article>
           );
         })}
       </div>

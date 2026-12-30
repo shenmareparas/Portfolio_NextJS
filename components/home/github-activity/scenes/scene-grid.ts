@@ -17,6 +17,7 @@ export const GRID_DURATION_MS = 1450;
 
 export function drawGridScene({
   ctx,
+  compact,
   width,
   height,
   data,
@@ -24,17 +25,16 @@ export function drawGridScene({
   progress,
   pointer,
 }: SceneDrawArgs): HoverHit | null {
-  const weeks = data.weeks;
+  const weeks = compact ? data.weeks.slice(-28) : data.weeks;
   const cols = Math.max(1, weeks.length);
-  const labelColW = width < 520 ? 0 : 34;
-  const padX = 2;
-  const padTop = 24;
-  const padBottom = 26;
+  const labelColW = compact ? 0 : 34;
+  const padX = compact ? 0 : 2;
+  const padTop = compact ? 0 : 24;
+  const padBottom = compact ? 0 : 26;
 
   const availW = width - padX * 2 - labelColW;
   const availH = height - padTop - padBottom;
-  const gap =
-    width < 520 ? 1.5 : Math.max(2, Math.min(6, availW / (cols * 5.8)));
+  const gap = compact ? 2.5 : Math.max(2, Math.min(6, availW / (cols * 5.8)));
   const cellW = (availW - gap * (cols - 1)) / cols;
   const cellH = (availH - gap * 6) / 7;
   const cell = Math.max(3, Math.min(cellW, cellH));
@@ -45,7 +45,7 @@ export function drawGridScene({
   const radius = Math.max(1.25, cell * 0.36);
 
   const labelFontSize =
-    width < 520 ? 9 : Math.max(10, Math.min(12, cell * 0.72));
+    width < 520 ? 11 : Math.max(10, Math.min(12, cell * 0.72));
   ctx.font = `500 ${labelFontSize}px "JetBrains Mono", ui-monospace, monospace`;
   ctx.textBaseline = "middle";
 
@@ -57,12 +57,15 @@ export function drawGridScene({
   ctx.textAlign = "left";
   weeks.forEach((week, col) => {
     const first = week.days[0];
-    if (!first) return;
+    if (compact || !first) return;
     const date = new Date(`${first.date}T00:00:00Z`);
     const month = date.getUTCMonth();
     if (month !== prevMonth) {
       const x = originX + col * (cell + gap);
-      if (x - lastLabelX >= minMonthGap) {
+      if (
+        x - lastLabelX >= minMonthGap &&
+        x + ctx.measureText(MONTH_FMT.format(date)).width <= width
+      ) {
         ctx.globalAlpha = easeOutCubic(clamp01(progress * 2.2 - col * 0.01));
         ctx.fillText(
           MONTH_FMT.format(date),
@@ -135,12 +138,14 @@ export function drawGridScene({
     });
   });
 
+  if (compact) return hover;
+
   // Subtle bottom-right legend
   const legY = Math.min(
-    height - 20,
-    originY + gridH + Math.max(18, cell * 1.1),
+    height - (width < 520 ? 8 : 20),
+    originY + gridH + (width < 520 ? 20 : Math.max(18, cell * 1.1)),
   );
-  const sw = Math.max(8, Math.min(11, cell * 0.72));
+  const sw = width < 520 ? 5 : Math.max(8, Math.min(11, cell * 0.72));
   ctx.globalAlpha = easeOutCubic(clamp01(progress * 1.5 - 0.3));
   ctx.font = `500 10px "JetBrains Mono", ui-monospace, monospace`;
   const lessW = ctx.measureText("LESS").width;

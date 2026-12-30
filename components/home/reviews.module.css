@@ -1,0 +1,61 @@
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    --rest: translateY(100%);
+    opacity: 0;
+    transform: var(--rest);
+    transition:
+      opacity 180ms ease,
+      transform 220ms cubic-bezier(0.4, 0, 1, 1),
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
+  }
+
+  @media (min-width: 40rem) {
+    .dialog {
+      --rest: translateY(10px) scale(0.97);
+    }
+  }
+
+  .dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 200ms ease,
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
+  }
+
+  .dialog[open] {
+    opacity: 1;
+    transform: none;
+    transition-timing-function:
+      ease, cubic-bezier(0.2, 0.8, 0.2, 1), ease, ease;
+  }
+
+  .dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      transform: var(--rest);
+    }
+
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+
+@media (width < 40rem) and (prefers-reduced-motion: no-preference) {
+  .reviewList {
+    animation: revealReviews 180ms ease-out;
+  }
+}
+
+@keyframes revealReviews {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

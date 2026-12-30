@@ -115,24 +115,27 @@ export function GitHubActivity() {
     <section
       ref={sectionRef}
       aria-labelledby="github-activity-heading"
-      className="defer-offscreen-section container mx-auto px-4 py-12 md:py-24 lg:py-32"
+      className="defer-offscreen-section mx-auto w-full max-w-6xl px-5 py-7 md:px-10 md:py-16"
     >
       <div className="w-full space-y-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center mb-8">
+        <div className="mb-4 flex flex-col gap-1.5 md:mb-8 md:gap-3 lg:flex-row lg:items-center lg:justify-between">
           <h2
             id="github-activity-heading"
-            className="text-3xl font-bold tracking-tighter sm:text-5xl"
+            className="text-3xl font-bold tracking-tighter sm:text-4xl"
           >
-            GitHub Activity
+            GitHub activity
           </h2>
-          <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+          <p className="text-sm text-muted-foreground md:text-base">
             {state.data ? (
               <>
                 <span className="inline-grid font-mono font-semibold text-[#1a7f37] dark:text-[#39d353] tabular-nums">
                   <span className="text-transparent col-start-1 row-start-1 select-none">
                     {state.data.totalContributions.toLocaleString("en-US")}
                   </span>
-                  <span aria-hidden="true" className="col-start-1 row-start-1 text-right">
+                  <span
+                    aria-hidden="true"
+                    className="col-start-1 row-start-1 text-right"
+                  >
                     <CountUp
                       key={state.replayKey}
                       to={state.data.totalContributions}
@@ -153,7 +156,7 @@ export function GitHubActivity() {
         {(state.status === "idle" || state.status === "loading") && (
           <div
             aria-hidden="true"
-            className="w-full aspect-[16/5.2] sm:aspect-[16/3.9] md:aspect-[16/3.5] rounded-xl bg-muted/40 animate-pulse"
+            className="w-full aspect-[4/1] md:aspect-[16/3.5] rounded-xl bg-muted/40 animate-pulse"
           />
         )}
 
@@ -180,14 +183,19 @@ export function GitHubActivity() {
 
         {state.status === "ready" && state.data && (
           <div className="space-y-3">
-            <ContributionCanvas
-              data={state.data}
-              replayKey={state.replayKey}
-              isInView={state.inView}
-            />
+            <div className="w-full">
+              <p className="mb-2 text-xs text-muted-foreground md:hidden">
+                Last 28 weeks
+              </p>
+              <ContributionCanvas
+                data={state.data}
+                replayKey={state.replayKey}
+                isInView={state.inView}
+              />
+            </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-2.5 text-muted-foreground">
-              <p className="col-span-2 md:col-span-1 md:order-2 text-center font-mono text-xs tabular-nums">
+            <div className="grid grid-cols-2 md:grid-cols-[auto_1fr_auto] items-center gap-x-4 text-muted-foreground">
+              <p className="hidden text-center font-mono text-xs tabular-nums md:order-2 md:block">
                 {state.data.currentStreak}d current streak ·{" "}
                 {state.data.longestStreak}d longest · {state.data.activeDays}{" "}
                 active days
@@ -200,7 +208,7 @@ export function GitHubActivity() {
                   haptics.trigger("selection");
                   dispatch({ type: "REPLAY" });
                 }}
-                className="justify-self-start md:order-1 inline-flex items-center gap-1.5 rounded-full py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
+                className="min-h-11 justify-self-start md:min-h-0 md:order-1 inline-flex items-center gap-1.5 rounded-full py-1 text-sm md:text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Replay</span>
@@ -211,7 +219,7 @@ export function GitHubActivity() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => haptics.trigger("light")}
-                className="justify-self-end md:order-3 group inline-flex items-center gap-1.5 rounded-md py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary no-underline"
+                className="min-h-11 justify-self-end md:min-h-0 md:order-3 group inline-flex items-center gap-1.5 rounded-md py-1 text-sm md:text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary no-underline"
               >
                 <span>GitHub</span>
                 <ArrowUpRight

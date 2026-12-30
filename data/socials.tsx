@@ -1,4 +1,4 @@
-import { siGithub, siGoogleplay, siInstagram, siX } from "simple-icons";
+import { siGithub, siGoogleplay, siX } from "simple-icons";
 import { Linkedin } from "lucide-react";
 
 export const socials = [
@@ -25,11 +25,5 @@ export const socials = [
     handle: "@shenmareparas",
     href: "https://github.com/shenmareparas",
     icon: siGithub,
-  },
-  {
-    name: "Instagram",
-    handle: "@parasshenmare",
-    href: "https://www.instagram.com/parasshenmare/",
-    icon: siInstagram,
   },
 ];

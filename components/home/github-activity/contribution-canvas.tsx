@@ -112,6 +112,7 @@ export function ContributionCanvas({
       startTimeRef.current = performance.now();
     }
 
+    const mobile = window.matchMedia("(width < 48rem)");
     const resizeCanvas = () => {
       const rect = stage.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -151,6 +152,7 @@ export function ContributionCanvas({
 
       ctx.clearRect(0, 0, width, height);
       const hit = drawGridScene({
+        compact: mobile.matches,
         ctx,
         width,
         height,
@@ -246,11 +248,11 @@ export function ContributionCanvas({
   return (
     <div
       ref={stageRef}
-      className="relative w-full aspect-[16/5.2] sm:aspect-[16/3.9] md:aspect-[16/3.5]"
+      className="relative w-full aspect-[4/1] md:aspect-[16/3.5]"
     >
       <canvas
         ref={canvasRef}
-        aria-label="GitHub contribution heatmap for the past year"
+        aria-label="GitHub contribution heatmap"
         className="absolute inset-0 h-full w-full block md:cursor-crosshair touch-pan-y"
       />
       <span
